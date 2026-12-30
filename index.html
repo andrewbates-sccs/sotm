@@ -1,0 +1,2328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student of the Month — St. Colmcille's</title>
+  <style>
+    :root {
+      --bg: #f5f7f6;
+      --surface: #ffffff;
+      --surface-soft: #eef3f0;
+      --text: #16241d;
+      --muted: #566860;
+      --line: #d7e1dc;
+      --primary: #14533c;
+      --primary-hover: #0f402e;
+      --primary-soft: #e3f0ea;
+      --danger: #b42318;
+      --danger-soft: #fef3f2;
+      --warn: #8a5300;
+      --warn-soft: #fff8e6;
+      --radius: 16px;
+      --shadow: 0 8px 28px rgba(20, 83, 60, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      min-height: 100vh;
+    }
+
+    .hidden { display: none !important; }
+    .container { max-width: 980px; margin: 0 auto; padding: 18px 16px 56px; }
+    .narrow { max-width: 700px; margin: 0 auto; }
+
+    /* Header */
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .header-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1rem; }
+    .crest {
+      width: 36px; height: 36px; border-radius: 10px;
+      background: var(--primary); color: #fff;
+      display: grid; place-items: center; font-size: 0.9rem; letter-spacing: 0.03em; flex-shrink: 0;
+    }
+    .nav-tabs { display: flex; gap: 6px; background: var(--surface-soft); padding: 4px; border-radius: 12px; }
+    .tab-btn {
+      border: 0; background: transparent; color: var(--muted);
+      padding: 8px 14px; border-radius: 9px; font-weight: 600; font-size: 0.9rem; cursor: pointer;
+    }
+    .tab-btn.active { background: var(--surface); color: var(--primary); box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
+    .user-area { display: flex; align-items: center; gap: 10px; font-size: 0.88rem; color: var(--muted); }
+
+    /* Cards & Controls */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 24px;
+    }
+    .card + .card { margin-top: 20px; }
+
+    button, input, select, textarea { font: inherit; }
+    button { cursor: pointer; }
+    input[type="text"], input[type="email"], input[type="date"], select, textarea {
+      width: 100%;
+      border: 1.5px solid var(--line);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 1rem;
+      background: #fff;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.15s;
+    }
+    input:focus, select:focus, textarea:focus { border-color: var(--primary); }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      min-height: 46px; padding: 10px 18px;
+      border-radius: 12px; border: 1.5px solid transparent;
+      font-weight: 600; font-size: 0.95rem; transition: background 0.15s, transform 0.05s;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-primary:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-secondary { background: var(--surface-soft); color: var(--text); border-color: var(--line); }
+    .btn-secondary:hover { background: #e1eae5; }
+    .btn-danger-ghost { background: transparent; color: var(--danger); border: 0; min-height: 36px; padding: 6px 10px; font-size: 0.85rem; font-weight: 600; }
+    .btn-link { background: transparent; border: 0; color: var(--primary); font-weight: 600; padding: 6px 4px; text-decoration: underline; text-underline-offset: 3px; }
+    .btn-sm { min-height: 36px; padding: 6px 12px; font-size: 0.86rem; border-radius: 9px; }
+
+    /* Alerts */
+    .alert { padding: 12px 14px; border-radius: 12px; font-size: 0.92rem; margin-top: 12px; }
+    .alert-error { background: var(--danger-soft); color: var(--danger); border: 1px solid #f4c7c3; }
+    .alert-warn { background: var(--warn-soft); color: var(--warn); border: 1px solid #f1d9a7; }
+    .alert-ok { background: var(--primary-soft); color: var(--primary); border: 1px solid #bfd8cc; }
+
+    /* Auth Views */
+    .auth-wrap { min-height: 100vh; display: grid; place-items: center; padding: 24px 16px; }
+    .auth-card { width: 100%; max-width: 420px; text-align: center; padding: 36px 28px; }
+    .auth-card .crest { width: 54px; height: 54px; font-size: 1.25rem; border-radius: 16px; margin: 0 auto 16px; }
+    .auth-card h1 { margin: 0 0 6px; font-size: 1.5rem; }
+    .auth-card p { margin: 0 0 24px; color: var(--muted); }
+
+    /* Teacher Smart Bar */
+    .hero { text-align: center; padding: 36px 0 18px; }
+    .hero h1 { font-size: 1.75rem; margin: 0 0 6px; letter-spacing: -0.02em; }
+    .hero p { color: var(--muted); margin: 0 0 22px; font-size: 1rem; }
+
+    .smart-bar {
+      display: flex; align-items: center; gap: 8px;
+      background: #fff;
+      border: 2px solid var(--line);
+      border-radius: 999px;
+      padding: 8px 10px 8px 20px;
+      box-shadow: 0 10px 28px rgba(20, 83, 60, 0.08);
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .smart-bar:focus-within {
+      border-color: var(--primary);
+      box-shadow: 0 12px 32px rgba(20, 83, 60, 0.14);
+    }
+    .smart-bar input {
+      border: 0; padding: 10px 4px; font-size: 1.03rem; flex: 1; background: transparent;
+    }
+    .smart-bar input:focus { border: 0; outline: none; }
+
+    .icon-btn {
+      width: 46px; height: 46px; border-radius: 999px; border: 0; flex-shrink: 0;
+      display: grid; place-items: center; transition: background 0.15s;
+    }
+    .mic-btn { background: var(--surface-soft); color: var(--primary); }
+    .mic-btn:hover { background: #dbe8e2; }
+    .mic-btn.listening {
+      background: var(--danger); color: #fff;
+      animation: pulse 1.2s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(180, 35, 24, 0.35); }
+      50% { box-shadow: 0 0 0 10px rgba(180, 35, 24, 0); }
+    }
+    .go-btn { background: var(--primary); color: #fff; }
+    .go-btn:hover { background: var(--primary-hover); }
+
+    .helper-line { margin-top: 10px; font-size: 0.9rem; color: var(--muted); min-height: 22px; }
+    .example-hint { margin-top: 6px; font-size: 0.84rem; color: var(--muted); }
+    .fallback-trigger { margin-top: 16px; text-align: center; }
+
+    /* Class Picker Fallback (Multi-select) */
+    .class-picker { margin-top: 14px; text-align: left; }
+    .student-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
+      gap: 8px; margin-top: 12px; max-height: 270px; overflow-y: auto;
+    }
+    .student-chip {
+      text-align: left; padding: 10px 12px; border-radius: 10px;
+      border: 1.5px solid var(--line); background: #fff; font-size: 0.93rem;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .student-chip:hover { border-color: var(--primary); background: var(--primary-soft); }
+    .student-chip.picked { border-color: var(--primary); background: var(--primary-soft); }
+    .student-chip small { display: block; color: var(--muted); font-size: 0.8rem; }
+    .check-badge {
+      width: 22px; height: 22px; border-radius: 999px; background: var(--primary); color: #fff;
+      display: grid; place-items: center; font-size: 0.78rem; font-weight: 700; flex-shrink: 0;
+    }
+    .selected-tray {
+      margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line);
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .mini-chip {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 5px 10px; border-radius: 999px;
+      background: var(--primary-soft); color: var(--primary);
+      font-size: 0.84rem; font-weight: 600;
+    }
+    .mini-chip button {
+      border: 0; background: transparent; color: var(--primary); font-weight: 800;
+      padding: 0 2px; line-height: 1; font-size: 1rem;
+    }
+
+    /* Confirm Card (Single or Multi-Student) */
+    .selected-students-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 12px; }
+    .selected-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 12px 14px; border: 1.5px solid var(--line); border-radius: 12px; background: #fafcfb;
+    }
+    .match-name { font-size: 1.15rem; font-weight: 700; margin: 0; }
+    .match-meta { color: var(--primary); font-weight: 600; font-size: 0.88rem; margin-top: 1px; }
+    .selected-row-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .icon-remove {
+      width: 34px; height: 34px; border-radius: 8px; border: 1px solid var(--line);
+      background: #fff; color: var(--muted); font-size: 1.1rem; line-height: 1;
+    }
+    .icon-remove:hover { color: var(--danger); border-color: #f4c7c3; background: var(--danger-soft); }
+
+    .field-label { display: block; font-size: 0.88rem; font-weight: 600; color: var(--muted); margin: 14px 0 6px; }
+    .tag-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tag-chip {
+      padding: 7px 13px; border-radius: 999px; border: 1.5px solid var(--line);
+      background: #fff; color: var(--text); font-size: 0.88rem; font-weight: 500;
+    }
+    .tag-chip.selected { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .alt-panel {
+      background: var(--surface-soft); border-radius: 12px; padding: 14px; margin: 12px 0 16px;
+    }
+    .confirm-actions { display: flex; gap: 10px; align-items: center; margin-top: 20px; flex-wrap: wrap; }
+    .confirm-actions .btn-primary { flex: 1; min-width: 200px; }
+
+    /* Success */
+    .success-card { text-align: center; padding: 38px 24px; }
+    .check-circle {
+      width: 60px; height: 60px; border-radius: 999px; background: var(--primary-soft); color: var(--primary);
+      display: grid; place-items: center; font-size: 1.8rem; margin: 0 auto 14px; font-weight: 700;
+    }
+
+    /* Year Head Dashboard */
+    .filter-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 14px; }
+    .preset-btn {
+      padding: 7px 12px; border-radius: 999px; border: 1.5px solid var(--line);
+      background: #fff; color: var(--text); font-size: 0.86rem; font-weight: 600;
+    }
+    .preset-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .controls-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 10px; align-items: end;
+    }
+    .stats-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 18px 0;
+    }
+    .stat-box { background: var(--surface-soft); border-radius: 12px; padding: 14px; text-align: center; }
+    .stat-val { font-size: 1.65rem; font-weight: 800; color: var(--primary); }
+    .stat-lbl { font-size: 0.82rem; color: var(--muted); font-weight: 600; }
+
+    .lb-item { border: 1px solid var(--line); border-radius: 12px; margin-bottom: 10px; overflow: hidden; background: #fff; }
+    .lb-row {
+      width: 100%; border: 0; background: #fff; padding: 14px 16px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; text-align: left;
+    }
+    .lb-row:hover { background: var(--bg); }
+    .lb-left { display: flex; align-items: center; gap: 12px; }
+    .lb-rank {
+      width: 30px; height: 30px; border-radius: 999px; background: var(--surface-soft);
+      color: var(--primary); display: grid; place-items: center; font-weight: 700; font-size: 0.88rem; flex-shrink: 0;
+    }
+    .lb-name { font-weight: 700; font-size: 1rem; }
+    .lb-sub { font-size: 0.84rem; color: var(--muted); }
+    .lb-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+    .pill {
+      padding: 4px 10px; border-radius: 999px; font-size: 0.8rem; font-weight: 600;
+      background: var(--primary-soft); color: var(--primary); white-space: nowrap;
+    }
+    .pill-muted { background: var(--surface-soft); color: var(--muted); }
+    .pill-legacy {
+      padding: 2px 7px; border-radius: 999px; font-size: 0.72rem; font-weight: 600;
+      background: #eceff1; color: #526068;
+    }
+    .lb-details { border-top: 1px solid var(--line); background: #fafcfb; padding: 12px 16px; }
+    .nom-entry { padding: 10px 0; border-bottom: 1px solid #e6ece8; }
+    .nom-entry:last-child { border-bottom: 0; padding-bottom: 2px; }
+    .nom-meta { font-size: 0.82rem; color: var(--muted); margin-bottom: 3px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .nom-reason { font-size: 0.95rem; }
+    .muted-italic { color: var(--muted); font-style: italic; }
+
+    /* Admin */
+    .table-wrap { overflow-x: auto; margin-top: 14px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+    .staff-form { display: grid; grid-template-columns: 1.4fr 1.2fr 0.9fr 0.9fr auto; gap: 8px; align-items: end; margin-top: 12px; }
+    .preview-box { margin-top: 16px; background: var(--surface-soft); border-radius: 12px; padding: 16px; }
+    .checkbox-row { display: inline-flex; align-items: center; gap: 8px; font-size: 0.9rem; margin-top: 10px; cursor: pointer; }
+    .checkbox-row input { width: auto; accent-color: var(--primary); }
+
+    @media (max-width: 720px) {
+      .stats-grid { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+      .stat-val { font-size: 1.3rem; }
+      .staff-form { grid-template-columns: 1fr; }
+      .header-inner { gap: 8px; }
+      .hero h1 { font-size: 1.4rem; }
+      .smart-bar { padding: 6px 8px 6px 14px; }
+      .selected-row { flex-direction: column; align-items: flex-start; }
+      .selected-row-actions { width: 100%; justify-content: flex-end; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Loading -->
+  <div id="loading-view" class="auth-wrap">
+    <p style="color: var(--muted); font-weight: 600;">Loading…</p>
+  </div>
+
+  <!-- Login -->
+  <div id="login-view" class="auth-wrap hidden">
+    <div class="card auth-card">
+      <div class="crest">SC</div>
+      <h1>Student of the Month</h1>
+      <p>St. Colmcille's staff portal for quick positive nominations.</p>
+      <button id="btn-google-login" class="btn btn-primary" style="width: 100%;">
+        Sign in with Google
+      </button>
+      <p style="margin: 14px 0 0; font-size: 0.83rem;">Use your <strong>@stcolmcilles.ie</strong> staff account.</p>
+      <div id="login-error" class="alert alert-error hidden"></div>
+    </div>
+  </div>
+
+  <!-- Blocked -->
+  <div id="blocked-view" class="auth-wrap hidden">
+    <div class="card auth-card">
+      <div class="crest" style="background: var(--danger);">!</div>
+      <h1>Staff access only</h1>
+      <p id="blocked-msg">This tool is only available to St. Colmcille's staff accounts.</p>
+      <button id="btn-blocked-signout" class="btn btn-secondary" style="width: 100%;">Sign out</button>
+    </div>
+  </div>
+
+  <!-- Main App -->
+  <div id="app-shell" class="hidden">
+    <header>
+      <div class="header-inner">
+        <div class="brand">
+          <div class="crest">SC</div>
+          <span>Student of the Month</span>
+        </div>
+        <nav id="nav-tabs" class="nav-tabs hidden">
+          <button class="tab-btn active" data-tab="nominate">Nominate</button>
+          <button id="tab-yearhead" class="tab-btn hidden" data-tab="yearhead">Year Head</button>
+          <button id="tab-admin" class="tab-btn hidden" data-tab="admin">Admin</button>
+        </nav>
+        <div class="user-area">
+          <span id="user-display"></span>
+          <button id="btn-signout" class="btn btn-secondary btn-sm">Sign out</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <!-- TEACHER NOMINATION VIEW -->
+      <section id="view-nominate" class="narrow">
+        <div id="roster-empty-banner" class="alert alert-warn hidden">
+          No student list has been uploaded yet. An admin can upload the CSV roster in the <strong>Admin</strong> tab.
+        </div>
+
+        <!-- Step 1: Speak or Type -->
+        <div id="step-input">
+          <div class="hero">
+            <h1 id="teacher-greeting">Who did something great today?</h1>
+            <p>Say or type one or more students and why you're nominating them.</p>
+          </div>
+
+          <div class="smart-bar">
+            <input
+              id="smart-input"
+              type="text"
+              autocomplete="off"
+              placeholder='e.g. "Cian Murphy and Aoife Byrne for great teamwork"'
+            />
+            <button id="btn-mic" class="icon-btn mic-btn hidden" type="button" title="Tap to speak" aria-label="Tap to speak">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
+                <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+                <line x1="12" y1="19" x2="12" y2="22"/>
+              </svg>
+            </button>
+            <button id="btn-parse" class="icon-btn go-btn" type="button" title="Continue" aria-label="Continue">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12"/>
+                <polyline points="12 5 19 12 12 19"/>
+              </svg>
+            </button>
+          </div>
+
+          <div style="text-align: center;">
+            <div id="voice-status" class="helper-line"></div>
+            <div class="example-hint">Single or group: <em>"Cian Murphy for excellent questioning"</em> or <em>"Cian Murphy and Aoife Byrne for helping tidy the lab"</em></div>
+          </div>
+
+          <div id="input-error" class="alert alert-error hidden"></div>
+
+          <div class="fallback-trigger">
+            <button id="btn-open-class" class="btn-link" type="button">Or pick from a class list</button>
+          </div>
+
+          <div id="class-picker" class="card class-picker hidden">
+            <label class="field-label" for="class-select" style="margin-top: 0;">Choose a class (tap one or more students — you can switch classes too)</label>
+            <select id="class-select"></select>
+            <div id="class-student-list" class="student-grid"></div>
+            <div id="class-selected-bar" class="selected-tray hidden">
+              <div id="class-selected-chips" class="tag-row"></div>
+              <button id="btn-class-continue" class="btn btn-primary" type="button">Continue</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 2: Confirm Card -->
+        <div id="step-confirm" class="card hidden" style="margin-top: 26px;">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; flex-wrap: wrap;">
+            <h2 id="confirm-heading" style="margin: 0; font-size: 1.15rem;">Check nomination</h2>
+            <button id="btn-add-student" class="btn btn-secondary btn-sm" type="button">+ Add student</button>
+          </div>
+
+          <div id="selected-students-list" class="selected-students-list"></div>
+
+          <div id="student-search-panel" class="alt-panel hidden">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+              <label id="student-search-label" class="field-label" for="alt-search" style="margin: 0;">Search or tap a student</label>
+              <button id="btn-close-search" class="btn-link" type="button" style="font-size: 0.85rem; text-decoration: none;">Done</button>
+            </div>
+            <input id="alt-search" type="text" placeholder="Type name or class (e.g. Murphy or 2B)" />
+            <div id="alts-list" class="student-grid"></div>
+          </div>
+
+          <div id="confirm-warn" class="alert alert-warn hidden"></div>
+
+          <label class="field-label" for="confirm-reason">Why are you nominating them?</label>
+          <textarea id="confirm-reason" rows="2" maxlength="500" placeholder="One short sentence is plenty…"></textarea>
+
+          <label class="field-label">Quick tag <span style="font-weight: 400;">(optional)</span></label>
+          <div id="tag-chips" class="tag-row"></div>
+
+          <div style="max-width: 210px;">
+            <label class="field-label" for="confirm-date">Date of nomination</label>
+            <input id="confirm-date" type="date" />
+          </div>
+
+          <div id="confirm-error" class="alert alert-error hidden"></div>
+
+          <div class="confirm-actions">
+            <button id="btn-save" class="btn btn-primary" type="button">Confirm &amp; Save</button>
+            <button id="btn-cancel-confirm" class="btn btn-secondary" type="button">Start over</button>
+          </div>
+        </div>
+
+        <!-- Step 3: Success -->
+        <div id="step-success" class="card success-card hidden" style="margin-top: 26px;">
+          <div class="check-circle">✓</div>
+          <h2 id="success-title" style="margin: 0 0 6px;">Nomination saved!</h2>
+          <p id="success-summary" style="color: var(--muted); margin: 0 0 22px;"></p>
+          <button id="btn-nominate-another" class="btn btn-primary">Nominate another student</button>
+        </div>
+      </section>
+
+      <!-- YEAR HEAD DASHBOARD -->
+      <section id="view-yearhead" class="hidden">
+        <div class="card">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 14px;">
+            <h2 style="margin: 0;">Nominations Overview</h2>
+            <button id="btn-yh-export" class="btn btn-secondary btn-sm" type="button">Export CSV</button>
+          </div>
+
+          <div class="filter-row" id="preset-row">
+            <button class="preset-btn active" data-preset="thisMonth" type="button">This Month</button>
+            <button class="preset-btn" data-preset="lastMonth" type="button">Last Month</button>
+            <button class="preset-btn" data-preset="thisTerm" type="button">This Term</button>
+            <button class="preset-btn" data-preset="schoolYear" type="button">School Year</button>
+            <button class="preset-btn" data-preset="custom" type="button">Custom</button>
+          </div>
+
+          <div class="controls-grid">
+            <div>
+              <label class="field-label" for="yh-start" style="margin-top: 0;">From</label>
+              <input id="yh-start" type="date" />
+            </div>
+            <div>
+              <label class="field-label" for="yh-end" style="margin-top: 0;">To</label>
+              <input id="yh-end" type="date" />
+            </div>
+            <div>
+              <label class="field-label" for="yh-year-filter" style="margin-top: 0;">Year Group</label>
+              <select id="yh-year-filter"></select>
+            </div>
+            <div>
+              <label class="field-label" for="yh-class-filter" style="margin-top: 0;">Class</label>
+              <select id="yh-class-filter"></select>
+            </div>
+            <button id="btn-yh-refresh" class="btn btn-primary" type="button">Refresh</button>
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat-box">
+              <div class="stat-val" id="stat-total">0</div>
+              <div class="stat-lbl">Nominations</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-val" id="stat-students">0</div>
+              <div class="stat-lbl">Students</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-val" id="stat-teachers">0</div>
+              <div class="stat-lbl">Teachers</div>
+            </div>
+          </div>
+
+          <div id="yh-error" class="alert alert-error hidden"></div>
+          <div id="yh-leaderboard"></div>
+        </div>
+      </section>
+
+      <!-- ADMIN VIEW -->
+      <section id="view-admin" class="hidden">
+        <!-- 1. Roster Upload -->
+        <div class="card">
+          <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 10px;">
+            <div>
+              <h2 style="margin: 0 0 4px;">Upload Student Roster (CSV)</h2>
+              <p style="margin: 0; color: var(--muted); font-size: 0.92rem;">
+                Upload a CSV with <strong>Name</strong> (or <strong>First Name</strong> + <strong>Last Name</strong>), <strong>Class</strong>, and optional <strong>Year Group</strong>.
+              </p>
+            </div>
+            <button id="btn-download-sample" class="btn btn-secondary btn-sm" type="button">Download sample CSV</button>
+          </div>
+
+          <p id="current-roster-info" style="margin: 14px 0 10px; font-size: 0.9rem; color: var(--primary); font-weight: 600;"></p>
+
+          <input id="csv-file" type="file" accept=".csv,.tsv,text/csv,text/tab-separated-values" style="padding: 10px;" />
+
+          <div id="csv-preview" class="preview-box hidden">
+            <div id="csv-preview-summary" style="font-weight: 600;"></div>
+            <div id="csv-preview-tags" class="tag-row" style="margin-top: 10px;"></div>
+            <div id="csv-warnings" class="alert alert-warn hidden"></div>
+            <button id="btn-save-roster" class="btn btn-primary" style="margin-top: 14px;" type="button">Save roster to school database</button>
+          </div>
+          <div id="roster-msg" class="alert hidden"></div>
+        </div>
+
+        <!-- 2. Legacy Old-System CSV Import & Merge -->
+        <div class="card">
+          <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 10px;">
+            <div>
+              <h2 style="margin: 0 0 4px;">Import &amp; Merge Old System Data (CSV)</h2>
+              <p style="margin: 0; color: var(--muted); font-size: 0.92rem;">
+                Reads headers from <strong>row 5</strong> (<em>Student Name, Class, Year Group, Incident Date, Incident Details, Raised By</em>).
+                <strong>Behaviour Type</strong> and <strong>Behaviour</strong> are ignored automatically, blank <strong>Incident Details</strong> are allowed, and duplicates are skipped.
+              </p>
+            </div>
+            <button id="btn-download-legacy-sample" class="btn btn-secondary btn-sm" type="button">Download sample export</button>
+          </div>
+
+          <div style="margin-top: 14px;">
+            <input id="legacy-file" type="file" accept=".csv,.tsv,text/csv,text/tab-separated-values" style="padding: 10px;" />
+          </div>
+
+          <label class="checkbox-row">
+            <input id="legacy-auto-tag" type="checkbox" checked />
+            <span>Auto-suggest quick tags from Incident Details</span>
+          </label>
+
+          <div id="legacy-preview" class="preview-box hidden">
+            <div id="legacy-preview-summary" style="font-weight: 700; font-size: 1rem;"></div>
+            <div id="legacy-preview-meta" style="font-size: 0.88rem; color: var(--muted); margin-top: 4px;"></div>
+            <div id="legacy-preview-tags" class="tag-row" style="margin-top: 10px;"></div>
+            <div id="legacy-preview-warnings" class="alert alert-warn hidden"></div>
+
+            <div class="table-wrap" style="background: #fff; border-radius: 10px; border: 1px solid var(--line); padding: 0 10px;">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Date</th>
+                    <th>Student</th>
+                    <th>Class / Year</th>
+                    <th>Raised By</th>
+                    <th>Details</th>
+                    <th>Tag</th>
+                  </tr>
+                </thead>
+                <tbody id="legacy-preview-tbody"></tbody>
+              </table>
+            </div>
+
+            <div style="display: flex; align-items: center; gap: 12px; margin-top: 14px; flex-wrap: wrap;">
+              <button id="btn-merge-legacy" class="btn btn-primary" type="button">Merge into nominations</button>
+              <span id="legacy-progress" style="font-size: 0.88rem; color: var(--muted); font-weight: 600;"></span>
+            </div>
+          </div>
+
+          <div id="legacy-msg" class="alert hidden"></div>
+        </div>
+
+        <!-- 3. Staff Roles -->
+        <div class="card">
+          <h2 style="margin: 0 0 4px;">Staff Roles &amp; Display Names</h2>
+          <p style="margin: 0; color: var(--muted); font-size: 0.92rem;">
+            Regular teachers can nominate automatically once signed in. Add someone here to grant <strong>Year Head</strong> or <strong>Admin</strong> access, fix their display name (e.g. O'Brien), or allow an edge-case staff email ending in digits.
+          </p>
+
+          <form id="staff-form" class="staff-form">
+            <div>
+              <label class="field-label" for="st-email">Staff email</label>
+              <input id="st-email" type="email" required placeholder="name@stcolmcilles.ie" />
+            </div>
+            <div>
+              <label class="field-label" for="st-name">Display name</label>
+              <input id="st-name" type="text" required placeholder="e.g. Mairéad O'Brien" />
+            </div>
+            <div>
+              <label class="field-label" for="st-role">Role</label>
+              <select id="st-role">
+                <option value="teacher">Teacher</option>
+                <option value="yearHead">Year Head</option>
+                <option value="admin">Admin</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label" for="st-year">Default year</label>
+              <select id="st-year">
+                <option value="All">All</option>
+                <option value="1st Year">1st Year</option>
+                <option value="2nd Year">2nd Year</option>
+                <option value="3rd Year">3rd Year</option>
+                <option value="TY">TY</option>
+                <option value="5th Year">5th Year</option>
+                <option value="6th Year">6th Year</option>
+              </select>
+            </div>
+            <button class="btn btn-primary" type="submit">Save</button>
+          </form>
+
+          <div id="staff-msg" class="alert hidden"></div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Email</th>
+                  <th>Role</th>
+                  <th>Year</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="staff-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+    import {
+      getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+    import {
+      getFirestore, doc, getDoc, setDoc, deleteDoc, collection,
+      getDocs, query, where, orderBy, serverTimestamp, writeBatch
+    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+    // =========================================================================
+    // 1. FIREBASE CONFIG (Analytics intentionally not initialized for GDPR)
+    // =========================================================================
+    const FIREBASE_CONFIG = {
+      apiKey: "AIzaSyAH1FBUTM-MUKy2MiID8T06YMw3t2tdlyE",
+      authDomain: "student-of-the-month-f948c.firebaseapp.com",
+      projectId: "student-of-the-month-f948c",
+      storageBucket: "student-of-the-month-f948c.firebasestorage.app",
+      messagingSenderId: "397696290980",
+      appId: "1:397696290980:web:0a5d66af64457d12ed5631",
+      measurementId: "G-2W0ZGRBM8Z"
+    };
+
+    const SCHOOL_DOMAIN = "stcolmcilles.ie";
+    const QUICK_TAGS = [
+      "Kindness", "Effort", "Leadership", "Class Contribution", "Positive Attitude"
+    ];
+    const YEAR_ORDER = ["1st Year", "2nd Year", "3rd Year", "TY", "5th Year", "6th Year", "Unassigned"];
+    const FIRESTORE_BATCH_LIMIT = 400; // safely below 500 hard cap
+
+    const app = initializeApp(FIREBASE_CONFIG);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    // State
+    let currentUser = null;        // { email, displayName, role, yearGroup }
+    let roster = [];               // decorated students (index is stable while loaded)
+    let staffCache = [];           // [{ email, displayName, role, yearGroup }]
+    let classSelected = new Set(); // roster indices selected in class picker
+    let selectedEntries = [];      // [{ rIdx, alts: [rIdx...] }]
+    let searchMode = null;         // null | { kind: 'add' } | { kind: 'replace', pos: number }
+    let selectedTag = "";
+    let pendingCsvRoster = null;
+    let pendingLegacyRows = [];    // rows ready to merge (unique, non-duplicate)
+    let pendingLegacyMeta = null;  // stats summary for preview
+    let lastLoadedNominations = [];
+    let recognition = null;
+    let isListening = false;
+
+    const $ = (id) => document.getElementById(id);
+
+    // =========================================================================
+    // 2. HELPERS (SECURITY, DATES, HASHING)
+    // =========================================================================
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function getLocalISODate(d = new Date()) {
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, "0");
+      const day = String(d.getDate()).padStart(2, "0");
+      return `${y}-${m}-${day}`;
+    }
+
+    function formatDisplayDate(iso) {
+      if (!iso || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) return iso || "";
+      const [y, m, d] = iso.split("-").map(Number);
+      return new Date(y, m - 1, d).toLocaleDateString("en-IE", {
+        day: "numeric", month: "short", year: "numeric"
+      });
+    }
+
+    function emailToDisplayName(email) {
+      const local = (email || "").split("@")[0].replace(/\d+$/, "");
+      return local
+        .split(/[._-]+/)
+        .filter(Boolean)
+        .map((p) => p.charAt(0).toUpperCase() + p.slice(1))
+        .join(" ");
+    }
+
+    function showBanner(el, msg, kind = "error") {
+      el.className = `alert alert-${kind}`;
+      el.textContent = msg;
+      el.classList.remove("hidden");
+    }
+
+    function hideBanner(el) {
+      el.classList.add("hidden");
+      el.textContent = "";
+    }
+
+    function showView(viewId) {
+      ["loading-view", "login-view", "blocked-view", "app-shell"].forEach((id) => {
+        $(id).classList.toggle("hidden", id !== viewId);
+      });
+    }
+
+    async function deterministicIdHash(str) {
+      if (window.crypto && window.crypto.subtle) {
+        const buf = await window.crypto.subtle.digest("SHA-256", new TextEncoder().encode(str));
+        return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join("").slice(0, 24);
+      }
+      // Simple fallback if Web Crypto is unavailable
+      let h1 = 0xdeadbeef, h2 = 0x41c6ce57;
+      for (let i = 0; i < str.length; i++) {
+        const ch = str.charCodeAt(i);
+        h1 = Math.imul(h1 ^ ch, 2654435761);
+        h2 = Math.imul(h2 ^ ch, 1597334677);
+      }
+      h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+      h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+      return (h2 >>> 0).toString(16).padStart(8, "0") + (h1 >>> 0).toString(16).padStart(8, "0");
+    }
+
+    // =========================================================================
+    // 3. IRISH PHONETIC & FUZZY NAME MATCHING
+    // =========================================================================
+    const IRISH_GROUPS = {
+      cian: "kian", kian: "kian", keane: "kian", kean: "kian", keen: "kian", kyan: "kian", keyan: "kian",
+      ciara: "kira", keera: "kira", kira: "kira", kiera: "kira", kiara: "kira",
+      ciaran: "kieran", kieran: "kieran", keeran: "kieran", keran: "kieran",
+      niamh: "neve", neve: "neve", neeve: "neve", neev: "neve", neav: "neve",
+      aoife: "eefa", eefa: "eefa", efa: "eefa", eifa: "eefa", ifa: "eefa",
+      saoirse: "sersha", sersha: "sersha", seersha: "sersha", sursa: "sersha", soersha: "sersha",
+      siobhan: "shivon", shivon: "shivon", chevonne: "shivon", shavon: "shivon", shevonne: "shivon", shivawn: "shivon",
+      caoimhe: "keeva", keeva: "keeva", kiva: "keeva", kweva: "keeva", kweefa: "keeva",
+      caoimhin: "keevin", kevin: "keevin",
+      oisin: "osheen", osheen: "osheen", usheen: "osheen", ocean: "osheen", oshin: "osheen",
+      eoin: "owen", eoghan: "owen", owen: "owen",
+      tadhg: "tige", tadgh: "tige", tige: "tige", teige: "tige", teague: "tige", tiger: "tige",
+      roisin: "rosheen", rosheen: "rosheen", rosin: "rosheen",
+      sean: "shawn", shawn: "shawn", shaun: "shawn",
+      orla: "orla", orlaith: "orla",
+      eimear: "emer", emer: "emer", eimer: "emer",
+      fionn: "finn", finn: "finn",
+      fionnuala: "finola", finola: "finola", nuala: "finola",
+      conor: "conor", connor: "conor",
+      padraig: "padraig", paraic: "padraig", patrick: "padraig", pawric: "padraig",
+      aisling: "ashling", ashling: "ashling", ashleen: "ashling",
+      ruairi: "rory", rory: "rory", ruaidhri: "rory",
+      grainne: "granya", granya: "granya", grania: "granya", gronya: "granya",
+      maeve: "maeve", meadhbh: "maeve", meabh: "maeve", maebh: "maeve", mave: "maeve",
+      darragh: "dara", daragh: "dara", darah: "dara", dara: "dara",
+      cathal: "cahal", cahal: "cahal", kahal: "cahal",
+      cormac: "cormac", cormack: "cormac",
+      donncha: "donough", donnacha: "donough", donough: "donough",
+      laoise: "leesha", leesha: "leesha", lisha: "leesha",
+      clodagh: "cloda", cloda: "cloda",
+      sinead: "shinade", shinade: "shinade", shinaid: "shinade",
+      mairead: "maraid", maraid: "maraid", marade: "maraid",
+      byrne: "burn", burn: "burn", berne: "burn", birn: "burn",
+      gallagher: "galaher", gallaher: "galaher"
+    };
+
+    function normalizeText(s) {
+      return (s || "")
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/[’'`]/g, "")
+        .replace(/[^a-z0-9\s]/g, " ")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    function phonToken(word) {
+      const w = normalizeText(word);
+      if (!w) return "";
+      if (IRISH_GROUPS[w]) return IRISH_GROUPS[w];
+      return w
+        .replace(/^mac/, "mc")
+        .replace(/ph/g, "f")
+        .replace(/ck/g, "k")
+        .replace(/c([eiy])/g, "s$1")
+        .replace(/c/g, "k")
+        .replace(/(mh|bh)/g, "v")
+        .replace(/gh$/g, "")
+        .replace(/dh/g, "d")
+        .replace(/(.)\1+/g, "$1")
+        .replace(/y$/g, "i");
+    }
+
+    function levenshtein(a, b) {
+      if (a === b) return 0;
+      const m = a.length, n = b.length;
+      if (!m) return n;
+      if (!n) return m;
+      const dp = Array.from({ length: m + 1 }, () => new Array(n + 1).fill(0));
+      for (let i = 0; i <= m; i++) dp[i][0] = i;
+      for (let j = 0; j <= n; j++) dp[0][j] = j;
+      for (let i = 1; i <= m; i++) {
+        for (let j = 1; j <= n; j++) {
+          const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+          dp[i][j] = Math.min(dp[i - 1][j] + 1, dp[i][j - 1] + 1, dp[i - 1][j - 1] + cost);
+        }
+      }
+      return dp[m][n];
+    }
+
+    function sim(a, b) {
+      if (!a || !b) return 0;
+      if (a === b) return 1;
+      return 1 - levenshtein(a, b) / Math.max(a.length, b.length);
+    }
+
+    function decorateStudent(s) {
+      const norm = normalizeText(s.name);
+      const tokens = norm.split(" ").filter(Boolean);
+      return {
+        name: s.name,
+        studentClass: s.studentClass,
+        yearGroup: s.yearGroup,
+        _norm: norm,
+        _tokens: tokens,
+        _phonTokens: tokens.map(phonToken),
+        _classNorm: normalizeText(s.studentClass)
+      };
+    }
+
+    function scoreStudent(queryRaw, st) {
+      const q = normalizeText(queryRaw);
+      if (!q) return 0;
+      if (st._norm === q) return 1.0;
+
+      const qTokens = q.split(" ").filter(Boolean);
+      const qPhonTokens = qTokens.map(phonToken);
+      let best = Math.max(sim(q, st._norm), sim(qPhonTokens.join(" "), st._phonTokens.join(" ")));
+
+      if (qTokens.length >= 1) {
+        let tokenSum = 0;
+        for (let i = 0; i < qTokens.length; i++) {
+          let tBest = 0;
+          for (let j = 0; j < st._tokens.length; j++) {
+            const rawS = sim(qTokens[i], st._tokens[j]);
+            const phS = sim(qPhonTokens[i], st._phonTokens[j]);
+            const prefBonus = st._tokens[j].startsWith(qTokens[i]) && qTokens[i].length >= 2 ? 0.9 : 0;
+            tBest = Math.max(tBest, rawS, phS, prefBonus);
+          }
+          tokenSum += tBest;
+        }
+        const tokenAvg = tokenSum / qTokens.length;
+        const fullMatch = qTokens.length === st._tokens.length ? tokenAvg : tokenAvg * 0.93;
+        best = Math.max(best, fullMatch);
+      }
+
+      if (st._classNorm && q.includes(st._classNorm)) {
+        best = Math.min(1, best + 0.08);
+      }
+      return best;
+    }
+
+    function matchStudentIndices(queryRaw, limit = 8) {
+      if (!roster.length) return [];
+      return roster
+        .map((st, rIdx) => ({ rIdx, score: scoreStudent(queryRaw, st) }))
+        .filter((x) => x.score >= 0.45)
+        .sort((a, b) => b.score - a.score || roster[a.rIdx].name.localeCompare(roster[b.rIdx].name))
+        .slice(0, limit);
+    }
+
+    function splitNameFragments(nameBlock) {
+      return (nameBlock || "")
+        .split(/\s+(?:and|&)\s+|[,;]+|\s*&\s*/i)
+        .map((p) => p.replace(/^(?:and|&)\s+/i, "").replace(/[.,;]+$/, "").trim())
+        .filter(Boolean);
+    }
+
+    function formatReason(text) {
+      const r = (text || "").trim().replace(/^[,.\-–—:]+\s*/, "");
+      if (!r) return "";
+      return r.charAt(0).toUpperCase() + r.slice(1);
+    }
+
+    function parseSentence(rawText) {
+      const cleaned = rawText.trim().replace(/\s+/g, " ");
+      // 1. Explicit connector words / dash / colon
+      const patterns = [
+        /^(.+?)\s+(?:for|because|who)\s+(.+)$/i,
+        /^(.+?)\s*[-–—:]\s*(.+)$/
+      ];
+      for (const rx of patterns) {
+        const m = cleaned.match(rx);
+        if (m) {
+          return {
+            nameFragments: splitNameFragments(m[1]),
+            reasonPart: formatReason(m[2])
+          };
+        }
+      }
+      // 2. Multiple names separated by "and", "&", or commas with no reason yet
+      const maybeMulti = splitNameFragments(cleaned);
+      if (maybeMulti.length >= 2) {
+        return { nameFragments: maybeMulti, reasonPart: "" };
+      }
+      // 3. Single student without explicit "for": match leading 3 or 2 words
+      const words = cleaned.split(" ");
+      if (words.length >= 3 && roster.length) {
+        for (const len of [3, 2]) {
+          if (words.length > len) {
+            const candidate = words.slice(0, len).join(" ");
+            const top = matchStudentIndices(candidate, 1)[0];
+            if (top && top.score >= 0.80) {
+              return {
+                nameFragments: [candidate],
+                reasonPart: formatReason(words.slice(len).join(" "))
+              };
+            }
+          }
+        }
+      }
+      // 4. Name only
+      return { nameFragments: [cleaned], reasonPart: "" };
+    }
+
+    function suggestTag(reason) {
+      const r = normalizeText(reason);
+      if (!r) return "";
+      const rules = [
+        ["Kindness", ["kind", "help", "tidy", "clean", "friend", "care", "include", "buddy", "share", "support"]],
+        ["Leadership", ["lead", "organis", "captain", "mentor", "team", "volunteer", "initiative", "role model"]],
+        ["Class Contribution", ["question", "answer", "contribut", "participat", "discuss", "insight", "explain", "idea"]],
+        ["Effort", ["effort", "hard", "tried", "improve", "focus", "determin", "homework", "study", "resilien", "persever", "progress"]],
+        ["Positive Attitude", ["positive", "attitude", "smile", "cheer", "enthusias", "energy", "great mood", "encourag", "polite", "manners"]]
+      ];
+      for (const [tag, words] of rules) {
+        if (words.some((w) => r.includes(w))) return tag;
+      }
+      return "";
+    }
+
+    // =========================================================================
+    // 4. AUTH & ROLE ROUTING
+    // =========================================================================
+    $("btn-google-login").addEventListener("click", async () => {
+      hideBanner($("login-error"));
+      const provider = new GoogleAuthProvider();
+      provider.setCustomParameters({ hd: SCHOOL_DOMAIN });
+      try {
+        await signInWithPopup(auth, provider);
+      } catch (err) {
+        if (err.code === "auth/popup-closed-by-user") return;
+        let msg = "Sign-in failed. Please try again with your @stcolmcilles.ie account.";
+        if (err.code === "auth/popup-blocked") {
+          msg = "Your browser blocked the sign-in window. Please allow pop-ups and try again.";
+        } else if (err.code === "auth/unauthorized-domain") {
+          msg = "This website domain is not yet listed under Authorized domains in Firebase Authentication.";
+        }
+        showBanner($("login-error"), msg);
+      }
+    });
+
+    const handleSignOut = () => signOut(auth);
+    $("btn-signout").addEventListener("click", handleSignOut);
+    $("btn-blocked-signout").addEventListener("click", handleSignOut);
+
+    onAuthStateChanged(auth, async (user) => {
+      if (!user) {
+        currentUser = null;
+        showView("login-view");
+        return;
+      }
+
+      const email = (user.email || "").toLowerCase();
+      const validDomain = user.emailVerified && /^[^@]+@stcolmcilles\.ie$/.test(email);
+
+      if (!validDomain) {
+        $("blocked-msg").textContent = `Please sign in with your @${SCHOOL_DOMAIN} staff account (currently signed in as ${email}).`;
+        showView("blocked-view");
+        return;
+      }
+
+      let staffDoc = null;
+      try {
+        const snap = await getDoc(doc(db, "staff", email));
+        if (snap.exists()) staffDoc = snap.data();
+      } catch (e) {
+        console.warn("Staff lookup skipped:", e);
+      }
+
+      const looksLikeStudent = /\d{2}@stcolmcilles\.ie$/.test(email);
+      if (looksLikeStudent && !staffDoc) {
+        $("blocked-msg").textContent = `Student accounts cannot access this staff tool (${email}).`;
+        showView("blocked-view");
+        return;
+      }
+
+      currentUser = {
+        email,
+        displayName: (staffDoc && staffDoc.displayName) || user.displayName || emailToDisplayName(email),
+        role: (staffDoc && staffDoc.role) || "teacher",
+        yearGroup: (staffDoc && staffDoc.yearGroup) || "All"
+      };
+
+      setupUiForUser();
+      showView("app-shell");
+      await loadRoster();
+      if (currentUser.role === "yearHead" || currentUser.role === "admin") {
+        initYearHeadDefaults();
+      }
+      if (currentUser.role === "admin") {
+        loadStaffList();
+      }
+    });
+
+    function setupUiForUser() {
+      const firstName = currentUser.displayName.split(" ")[0];
+      $("user-display").textContent = currentUser.displayName;
+      $("teacher-greeting").textContent = `Hi ${firstName} — who did something great today?`;
+
+      const isYH = currentUser.role === "yearHead" || currentUser.role === "admin";
+      const isAdmin = currentUser.role === "admin";
+
+      $("nav-tabs").classList.toggle("hidden", !isYH && !isAdmin);
+      $("tab-yearhead").classList.toggle("hidden", !isYH);
+      $("tab-admin").classList.toggle("hidden", !isAdmin);
+
+      switchTab("nominate");
+      renderTagChips();
+    }
+
+    function switchTab(tab) {
+      document.querySelectorAll(".tab-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.tab === tab);
+      });
+      $("view-nominate").classList.toggle("hidden", tab !== "nominate");
+      $("view-yearhead").classList.toggle("hidden", tab !== "yearhead");
+      $("view-admin").classList.toggle("hidden", tab !== "admin");
+
+      if (tab === "yearhead") loadYearHeadData();
+      if (tab === "admin") loadStaffList();
+    }
+
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+    });
+
+    // =========================================================================
+    // 5. ROSTER LOADING & TEACHER MULTI-STUDENT FLOW
+    // =========================================================================
+    async function loadRoster() {
+      try {
+        const snap = await getDoc(doc(db, "rosters", "current"));
+        if (snap.exists() && Array.isArray(snap.data().students)) {
+          const data = snap.data();
+          roster = data.students.map(decorateStudent);
+          $("current-roster-info").textContent =
+            `Current roster: ${roster.length} students (updated ${data.updatedAt ? new Date(data.updatedAt.seconds * 1000).toLocaleDateString("en-IE") : "recently"}).`;
+        } else {
+          roster = [];
+          $("current-roster-info").textContent = "No roster uploaded yet.";
+        }
+      } catch (err) {
+        console.error(err);
+        roster = [];
+      }
+      classSelected.clear();
+      $("roster-empty-banner").classList.toggle("hidden", roster.length > 0);
+      populateClassPicker();
+    }
+
+    function populateClassPicker() {
+      const classes = [...new Set(roster.map((s) => s.studentClass))].sort((a, b) =>
+        a.localeCompare(b, undefined, { numeric: true })
+      );
+      const sel = $("class-select");
+      sel.innerHTML = `<option value="">Select a class…</option>` +
+        classes.map((c) => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join("");
+      $("class-student-list").innerHTML = "";
+      renderClassSelectedBar();
+    }
+
+    $("btn-open-class").addEventListener("click", () => {
+      $("class-picker").classList.toggle("hidden");
+    });
+
+    function renderClassStudentGrid() {
+      const cls = $("class-select").value;
+      const listEl = $("class-student-list");
+      if (!cls) { listEl.innerHTML = ""; return; }
+      const students = roster
+        .map((s, rIdx) => ({ s, rIdx }))
+        .filter((x) => x.s.studentClass === cls)
+        .sort((a, b) => a.s.name.localeCompare(b.s.name));
+
+      listEl.innerHTML = students.map(({ s, rIdx }) => {
+        const picked = classSelected.has(rIdx);
+        return `<button type="button" class="student-chip ${picked ? "picked" : ""}" data-ridx="${rIdx}">
+          <span>${escapeHtml(s.name)}<small>${escapeHtml(s.studentClass)} · ${escapeHtml(s.yearGroup)}</small></span>
+          ${picked ? `<span class="check-badge">✓</span>` : ""}
+        </button>`;
+      }).join("");
+
+      listEl.querySelectorAll(".student-chip").forEach((chip) => {
+        chip.addEventListener("click", () => {
+          const rIdx = Number(chip.dataset.ridx);
+          if (classSelected.has(rIdx)) classSelected.delete(rIdx);
+          else classSelected.add(rIdx);
+          renderClassStudentGrid();
+          renderClassSelectedBar();
+        });
+      });
+    }
+
+    function renderClassSelectedBar() {
+      const bar = $("class-selected-bar");
+      const chipsWrap = $("class-selected-chips");
+      const items = [...classSelected].filter((idx) => roster[idx]);
+      if (!items.length) {
+        bar.classList.add("hidden");
+        return;
+      }
+      bar.classList.remove("hidden");
+      chipsWrap.innerHTML = items.map((rIdx) => `
+        <span class="mini-chip">
+          ${escapeHtml(roster[rIdx].name)} (${escapeHtml(roster[rIdx].studentClass)})
+          <button type="button" data-unpick="${rIdx}" aria-label="Remove">×</button>
+        </span>
+      `).join("");
+      chipsWrap.querySelectorAll("[data-unpick]").forEach((b) => {
+        b.addEventListener("click", () => {
+          classSelected.delete(Number(b.dataset.unpick));
+          renderClassStudentGrid();
+          renderClassSelectedBar();
+        });
+      });
+      $("btn-class-continue").textContent =
+        items.length === 1 ? "Continue with 1 student →" : `Continue with ${items.length} students →`;
+    }
+
+    $("class-select").addEventListener("change", renderClassStudentGrid);
+
+    $("btn-class-continue").addEventListener("click", () => {
+      const entries = [...classSelected]
+        .filter((idx) => roster[idx])
+        .map((rIdx) => ({ rIdx, alts: [] }));
+      if (!entries.length) return;
+      openConfirmCard(entries, "", []);
+    });
+
+    function handleParse() {
+      hideBanner($("input-error"));
+      const raw = $("smart-input").value.trim();
+      if (!raw) {
+        showBanner($("input-error"), 'Type or say a student\'s name and reason, e.g. "Cian Murphy for helping a classmate".');
+        return;
+      }
+      if (!roster.length) {
+        showBanner($("input-error"), "No student list is loaded yet. Please ask an admin to upload the CSV roster.");
+        return;
+      }
+      const { nameFragments, reasonPart } = parseSentence(raw);
+      const entries = [];
+      const seen = new Set();
+      const unmatched = [];
+
+      for (const frag of nameFragments) {
+        const matches = matchStudentIndices(frag, 8);
+        if (!matches.length) {
+          unmatched.push(frag);
+          continue;
+        }
+        // Pick highest match not already picked if possible
+        const pick = matches.find((m) => !seen.has(m.rIdx)) || matches[0];
+        if (!seen.has(pick.rIdx)) {
+          seen.add(pick.rIdx);
+          entries.push({ rIdx: pick.rIdx, alts: matches.map((m) => m.rIdx) });
+        }
+      }
+
+      if (!entries.length) {
+        showBanner($("input-error"), `Couldn't find a student matching "${nameFragments.join(", ")}". Try checking the spelling or click "Or pick from a class list" below.`);
+        return;
+      }
+      openConfirmCard(entries, reasonPart, unmatched);
+    }
+
+    $("btn-parse").addEventListener("click", handleParse);
+    $("smart-input").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") { e.preventDefault(); handleParse(); }
+    });
+
+    function openConfirmCard(entries, reason, unmatched) {
+      selectedEntries = entries;
+      searchMode = null;
+      $("confirm-reason").value = reason || "";
+      $("confirm-date").value = getLocalISODate();
+      selectedTag = suggestTag(reason);
+      renderSelectedStudents();
+      renderTagChips();
+      $("student-search-panel").classList.add("hidden");
+      $("alt-search").value = "";
+      hideBanner($("confirm-error"));
+
+      if (unmatched && unmatched.length) {
+        showBanner($("confirm-warn"), `Couldn't automatically match: "${unmatched.join('", "')}". Tap "+ Add student" to add them manually.`, "warn");
+      } else {
+        hideBanner($("confirm-warn"));
+      }
+
+      $("step-input").classList.add("hidden");
+      $("step-success").classList.add("hidden");
+      $("step-confirm").classList.remove("hidden");
+
+      if (!reason) $("confirm-reason").focus();
+    }
+
+    function renderSelectedStudents() {
+      const count = selectedEntries.length;
+      $("confirm-heading").textContent = count === 1
+        ? "Check nomination"
+        : `Check nominations (${count} students)`;
+      $("btn-save").textContent = count === 1
+        ? "Confirm & Save"
+        : `Confirm & Save All (${count})`;
+
+      const wrap = $("selected-students-list");
+      wrap.innerHTML = selectedEntries.map((entry, pos) => {
+        const st = roster[entry.rIdx];
+        if (!st) return "";
+        return `
+          <div class="selected-row">
+            <div>
+              <p class="match-name">${escapeHtml(st.name)}</p>
+              <div class="match-meta">${escapeHtml(st.studentClass)} · ${escapeHtml(st.yearGroup)}</div>
+            </div>
+            <div class="selected-row-actions">
+              <button type="button" class="btn btn-secondary btn-sm" data-change-pos="${pos}">Not them?</button>
+              ${count > 1 ? `<button type="button" class="icon-remove" data-remove-pos="${pos}" title="Remove student" aria-label="Remove student">×</button>` : ""}
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      wrap.querySelectorAll("[data-change-pos]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const pos = Number(btn.dataset.changePos);
+          searchMode = { kind: "replace", pos };
+          $("student-search-label").textContent = `Replace ${roster[selectedEntries[pos].rIdx].name}`;
+          $("alt-search").value = "";
+          renderSearchResults(selectedEntries[pos].alts || []);
+          $("student-search-panel").classList.remove("hidden");
+          $("alt-search").focus();
+        });
+      });
+
+      wrap.querySelectorAll("[data-remove-pos]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          selectedEntries.splice(Number(btn.dataset.removePos), 1);
+          searchMode = null;
+          $("student-search-panel").classList.add("hidden");
+          renderSelectedStudents();
+        });
+      });
+    }
+
+    $("btn-add-student").addEventListener("click", () => {
+      searchMode = { kind: "add" };
+      $("student-search-label").textContent = "Add another student to this nomination";
+      $("alt-search").value = "";
+      renderSearchResults([]);
+      $("student-search-panel").classList.remove("hidden");
+      $("alt-search").focus();
+    });
+
+    $("btn-close-search").addEventListener("click", () => {
+      searchMode = null;
+      $("student-search-panel").classList.add("hidden");
+    });
+
+    function renderSearchResults(indices) {
+      const list = $("alts-list");
+      const already = new Set(selectedEntries.map((e) => e.rIdx));
+      const filtered = indices.filter((idx) => roster[idx] && (searchMode?.kind !== "add" || !already.has(idx))).slice(0, 12);
+      if (!filtered.length) {
+        list.innerHTML = `<p style="color: var(--muted); font-size: 0.88rem; margin: 6px 0;">Type a name or class above to search all students.</p>`;
+        return;
+      }
+      list.innerHTML = filtered.map((rIdx) => {
+        const s = roster[rIdx];
+        return `<button type="button" class="student-chip" data-pick-ridx="${rIdx}">
+          <span>${escapeHtml(s.name)}<small>${escapeHtml(s.studentClass)} · ${escapeHtml(s.yearGroup)}</small></span>
+        </button>`;
+      }).join("");
+
+      list.querySelectorAll("[data-pick-ridx]").forEach((chip) => {
+        chip.addEventListener("click", () => {
+          const rIdx = Number(chip.dataset.pickRidx);
+          if (!searchMode) return;
+          if (searchMode.kind === "replace") {
+            const existsElsewhere = selectedEntries.some((e, i) => i !== searchMode.pos && e.rIdx === rIdx);
+            if (!existsElsewhere) {
+              selectedEntries[searchMode.pos].rIdx = rIdx;
+            }
+          } else if (searchMode.kind === "add") {
+            if (!selectedEntries.some((e) => e.rIdx === rIdx)) {
+              selectedEntries.push({ rIdx, alts: [] });
+            }
+          }
+          searchMode = null;
+          $("student-search-panel").classList.add("hidden");
+          renderSelectedStudents();
+        });
+      });
+    }
+
+    $("alt-search").addEventListener("input", (e) => {
+      const q = e.target.value.trim();
+      if (!q) {
+        if (searchMode?.kind === "replace") renderSearchResults(selectedEntries[searchMode.pos].alts || []);
+        else renderSearchResults([]);
+        return;
+      }
+      renderSearchResults(matchStudentIndices(q, 12).map((m) => m.rIdx));
+    });
+
+    function renderTagChips() {
+      const wrap = $("tag-chips");
+      wrap.innerHTML = QUICK_TAGS.map((t) =>
+        `<button type="button" class="tag-chip ${selectedTag === t ? "selected" : ""}" data-tag="${escapeHtml(t)}">${escapeHtml(t)}</button>`
+      ).join("");
+      wrap.querySelectorAll(".tag-chip").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          selectedTag = selectedTag === btn.dataset.tag ? "" : btn.dataset.tag;
+          renderTagChips();
+        });
+      });
+    }
+
+    $("btn-save").addEventListener("click", async () => {
+      hideBanner($("confirm-error"));
+      const reason = $("confirm-reason").value.trim();
+      const date = $("confirm-date").value;
+      if (!selectedEntries.length) return;
+      if (!reason) {
+        showBanner($("confirm-error"), "Please add a short reason before saving.");
+        $("confirm-reason").focus();
+        return;
+      }
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) {
+        showBanner($("confirm-error"), "Please select a valid nomination date.");
+        return;
+      }
+
+      const btn = $("btn-save");
+      btn.disabled = true;
+      btn.textContent = "Saving…";
+      try {
+        const batch = writeBatch(db);
+        const colRef = collection(db, "nominations");
+        for (const entry of selectedEntries) {
+          const st = roster[entry.rIdx];
+          batch.set(doc(colRef), {
+            date,
+            createdAt: serverTimestamp(),
+            teacherEmail: currentUser.email,
+            teacherName: currentUser.displayName,
+            studentName: st.name,
+            studentClass: st.studentClass,
+            yearGroup: st.yearGroup,
+            tag: selectedTag || "",
+            reason,
+            source: "live"
+          });
+        }
+        await batch.commit();
+
+        const names = selectedEntries.map((e) => `${roster[e.rIdx].name} (${roster[e.rIdx].studentClass})`);
+        $("success-title").textContent = names.length === 1
+          ? "Nomination saved!"
+          : `${names.length} nominations saved!`;
+        $("success-summary").textContent = `${names.join(", ")} — "${reason}"`;
+        $("step-confirm").classList.add("hidden");
+        $("step-success").classList.remove("hidden");
+      } catch (err) {
+        console.error(err);
+        showBanner($("confirm-error"), "Could not save nomination(s). Please check your connection and try again.");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = selectedEntries.length === 1
+          ? "Confirm & Save"
+          : `Confirm & Save All (${selectedEntries.length})`;
+      }
+    });
+
+    function resetTeacherFlow() {
+      $("smart-input").value = "";
+      $("voice-status").textContent = SpeechRec ? "Tap the mic to speak (if asked, click Allow at the top of your screen)." : "";
+      classSelected.clear();
+      $("class-select").value = "";
+      $("class-student-list").innerHTML = "";
+      renderClassSelectedBar();
+      $("class-picker").classList.add("hidden");
+      hideBanner($("input-error"));
+      $("step-confirm").classList.add("hidden");
+      $("step-success").classList.add("hidden");
+      $("step-input").classList.remove("hidden");
+      $("smart-input").focus();
+    }
+    $("btn-cancel-confirm").addEventListener("click", resetTeacherFlow);
+    $("btn-nominate-another").addEventListener("click", resetTeacherFlow);
+
+    // =========================================================================
+    // 6. VOICE INPUT (AUTO-HIDDEN WHEN UNSUPPORTED, E.G. FIREFOX)
+    // =========================================================================
+    const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (SpeechRec) {
+      $("btn-mic").classList.remove("hidden");
+      $("voice-status").textContent = "Tap the mic to speak (if asked, click Allow at the top of your screen).";
+
+      recognition = new SpeechRec();
+      recognition.lang = "en-IE";
+      recognition.interimResults = true;
+      recognition.continuous = false;
+
+      let finalTranscript = "";
+      let userAborted = false;
+
+      recognition.onstart = () => {
+        isListening = true;
+        finalTranscript = "";
+        userAborted = false;
+        $("btn-mic").classList.add("listening");
+        $("voice-status").textContent = 'Listening… try "Cian Murphy and Aoife Byrne for teamwork"';
+      };
+
+      recognition.onresult = (event) => {
+        let interim = "";
+        for (let i = event.resultIndex; i < event.results.length; i++) {
+          const piece = event.results[i][0].transcript;
+          if (event.results[i].isFinal) finalTranscript += piece + " ";
+          else interim += piece;
+        }
+        $("smart-input").value = (finalTranscript + interim).trim();
+      };
+
+      recognition.onerror = (event) => {
+        userAborted = true;
+        if (event.error === "not-allowed" || event.error === "service-not-allowed") {
+          $("voice-status").textContent = "Microphone access is blocked. Click Allow in your browser address bar, or just type.";
+        } else if (event.error === "no-speech") {
+          $("voice-status").textContent = "Didn't catch anything — tap the mic to try again.";
+        } else {
+          $("voice-status").textContent = "Voice input stopped. You can type instead.";
+        }
+      };
+
+      recognition.onend = () => {
+        isListening = false;
+        $("btn-mic").classList.remove("listening");
+        if (!userAborted && $("smart-input").value.trim()) {
+          $("voice-status").textContent = "";
+          handleParse();
+        }
+      };
+
+      $("btn-mic").addEventListener("click", () => {
+        hideBanner($("input-error"));
+        if (isListening) {
+          recognition.stop();
+        } else {
+          $("smart-input").value = "";
+          try { recognition.start(); } catch (_) {}
+        }
+      });
+    }
+
+    // =========================================================================
+    // 7. YEAR HEAD DASHBOARD
+    // =========================================================================
+    function getPresetRange(preset) {
+      const now = new Date();
+      const y = now.getFullYear(), m = now.getMonth();
+      if (preset === "thisMonth") {
+        return [getLocalISODate(new Date(y, m, 1)), getLocalISODate(new Date(y, m + 1, 0))];
+      }
+      if (preset === "lastMonth") {
+        return [getLocalISODate(new Date(y, m - 1, 1)), getLocalISODate(new Date(y, m, 0))];
+      }
+      if (preset === "thisTerm") {
+        if (m >= 8) return [`${y}-09-01`, getLocalISODate(now)];
+        if (m <= 2) return [`${y}-01-01`, getLocalISODate(now)];
+        return [`${y}-04-01`, getLocalISODate(now)];
+      }
+      if (preset === "schoolYear") {
+        const startYear = m >= 8 ? y : y - 1;
+        return [`${startYear}-09-01`, getLocalISODate(now)];
+      }
+      return [$("yh-start").value, $("yh-end").value];
+    }
+
+    function initYearHeadDefaults() {
+      const [s, e] = getPresetRange("thisMonth");
+      $("yh-start").value = s;
+      $("yh-end").value = e;
+      const yearSel = $("yh-year-filter");
+      yearSel.innerHTML = `<option value="All">All Years</option>` +
+        YEAR_ORDER.map((yr) => `<option value="${escapeHtml(yr)}">${escapeHtml(yr)}</option>`).join("");
+      yearSel.value = currentUser.yearGroup && YEAR_ORDER.includes(currentUser.yearGroup)
+        ? currentUser.yearGroup : "All";
+      $("yh-class-filter").innerHTML = `<option value="All">All Classes</option>`;
+    }
+
+    document.querySelectorAll(".preset-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".preset-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        if (btn.dataset.preset !== "custom") {
+          const [s, e] = getPresetRange(btn.dataset.preset);
+          $("yh-start").value = s;
+          $("yh-end").value = e;
+          loadYearHeadData();
+        }
+      });
+    });
+
+    ["yh-start", "yh-end"].forEach((id) => {
+      $(id).addEventListener("change", () => {
+        document.querySelectorAll(".preset-btn").forEach((b) => {
+          b.classList.toggle("active", b.dataset.preset === "custom");
+        });
+      });
+    });
+    $("yh-year-filter").addEventListener("change", renderYearHeadView);
+    $("yh-class-filter").addEventListener("change", renderYearHeadView);
+    $("btn-yh-refresh").addEventListener("click", loadYearHeadData);
+
+    async function loadYearHeadData() {
+      hideBanner($("yh-error"));
+      const start = $("yh-start").value;
+      const end = $("yh-end").value;
+      if (!start || !end || start > end) {
+        showBanner($("yh-error"), "Please pick a valid start and end date.");
+        return;
+      }
+      $("yh-leaderboard").innerHTML = `<p style="color: var(--muted);">Loading nominations…</p>`;
+      try {
+        const q = query(
+          collection(db, "nominations"),
+          where("date", ">=", start),
+          where("date", "<=", end),
+          orderBy("date", "desc")
+        );
+        const snap = await getDocs(q);
+        lastLoadedNominations = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+
+        const classes = [...new Set(lastLoadedNominations.map((n) => n.studentClass).filter(Boolean))]
+          .sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
+        const prevClass = $("yh-class-filter").value || "All";
+        $("yh-class-filter").innerHTML = `<option value="All">All Classes</option>` +
+          classes.map((c) => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join("");
+        $("yh-class-filter").value = classes.includes(prevClass) ? prevClass : "All";
+
+        renderYearHeadView();
+      } catch (err) {
+        console.error(err);
+        showBanner($("yh-error"), "Could not load nominations. Check that your account has Year Head or Admin access.");
+        $("yh-leaderboard").innerHTML = "";
+      }
+    }
+
+    function getFilteredNominations() {
+      const yr = $("yh-year-filter").value;
+      const cls = $("yh-class-filter").value;
+      return lastLoadedNominations.filter((n) => {
+        if (yr !== "All" && n.yearGroup !== yr) return false;
+        if (cls !== "All" && n.studentClass !== cls) return false;
+        return true;
+      });
+    }
+
+    function renderYearHeadView() {
+      const filtered = getFilteredNominations();
+      const map = new Map();
+      const allTeachers = new Set();
+
+      for (const n of filtered) {
+        allTeachers.add(n.teacherEmail || n.teacherName);
+        const key = `${(n.studentName || "").toLowerCase()}||${(n.studentClass || "").toLowerCase()}`;
+        if (!map.has(key)) {
+          map.set(key, {
+            studentName: n.studentName,
+            studentClass: n.studentClass,
+            yearGroup: n.yearGroup,
+            items: [],
+            teachers: new Set()
+          });
+        }
+        const entry = map.get(key);
+        entry.items.push(n);
+        entry.teachers.add(n.teacherEmail || n.teacherName);
+      }
+
+      const ranked = [...map.values()].sort((a, b) =>
+        b.items.length - a.items.length ||
+        b.teachers.size - a.teachers.size ||
+        a.studentName.localeCompare(b.studentName)
+      );
+
+      $("stat-total").textContent = filtered.length;
+      $("stat-students").textContent = ranked.length;
+      $("stat-teachers").textContent = allTeachers.size;
+
+      const wrap = $("yh-leaderboard");
+      if (!ranked.length) {
+        wrap.innerHTML = `<p style="color: var(--muted); text-align: center; padding: 24px 0;">No nominations found for this date range and filter.</p>`;
+        return;
+      }
+
+      wrap.innerHTML = ranked.map((row, idx) => {
+        const nomLabel = row.items.length === 1 ? "1 nomination" : `${row.items.length} nominations`;
+        const tLabel = row.teachers.size === 1 ? "1 teacher" : `${row.teachers.size} teachers`;
+        const detailsHtml = row.items.map((n) => {
+          const reasonHtml = (n.reason && n.reason.trim())
+            ? escapeHtml(n.reason)
+            : `<span class="muted-italic">No details recorded</span>`;
+          return `
+            <div class="nom-entry">
+              <div class="nom-meta">
+                <strong>${escapeHtml(n.teacherName)}</strong>
+                <span>· ${escapeHtml(formatDisplayDate(n.date))}</span>
+                ${n.tag ? `<span class="pill" style="padding:2px 8px; font-size:0.74rem;">${escapeHtml(n.tag)}</span>` : ""}
+                ${n.source === "legacy" ? `<span class="pill-legacy">Imported</span>` : ""}
+              </div>
+              <div class="nom-reason">${reasonHtml}</div>
+            </div>
+          `;
+        }).join("");
+
+        return `
+          <div class="lb-item">
+            <button type="button" class="lb-row" data-idx="${idx}">
+              <div class="lb-left">
+                <div class="lb-rank">${idx + 1}</div>
+                <div>
+                  <div class="lb-name">${escapeHtml(row.studentName)}</div>
+                  <div class="lb-sub">${escapeHtml(row.studentClass || "No class")} · ${escapeHtml(row.yearGroup || "Unassigned")}</div>
+                </div>
+              </div>
+              <div class="lb-right">
+                <span class="pill">${nomLabel}</span>
+                <span class="pill pill-muted">${tLabel}</span>
+                <span style="color: var(--muted); font-size: 0.85rem;">▾</span>
+              </div>
+            </button>
+            <div class="lb-details hidden" id="lb-detail-${idx}">${detailsHtml}</div>
+          </div>
+        `;
+      }).join("");
+
+      wrap.querySelectorAll(".lb-row").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          $(`lb-detail-${btn.dataset.idx}`).classList.toggle("hidden");
+        });
+      });
+    }
+
+    function csvSafeCell(value) {
+      let s = String(value ?? "");
+      if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;
+      return `"${s.replace(/"/g, '""')}"`;
+    }
+
+    $("btn-yh-export").addEventListener("click", () => {
+      const rows = getFilteredNominations();
+      if (!rows.length) return;
+      const header = ["Date", "Student Name", "Class", "Year Group", "Teacher Name", "Teacher Email", "Tag", "Reason", "Source"];
+      const lines = [
+        header.map(csvSafeCell).join(","),
+        ...rows.map((r) => [
+          r.date, r.studentName, r.studentClass, r.yearGroup,
+          r.teacherName, r.teacherEmail || "", r.tag || "", r.reason || "", r.source || "live"
+        ].map(csvSafeCell).join(","))
+      ];
+      const blob = new Blob(["\uFEFF" + lines.join("\r\n")], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `student-of-the-month_${$("yh-start").value}_to_${$("yh-end").value}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    // =========================================================================
+    // 8. SHARED CSV PARSING HELPERS (COMMA / TAB / SEMICOLON + MULTILINE QUOTES)
+    // =========================================================================
+    function detectCsvDelimiter(text) {
+      const sample = text.split(/\r?\n/).filter((l) => l.trim().length > 0).slice(0, 10).join("\n");
+      let tabs = 0, commas = 0, semis = 0, inQ = false;
+      for (let i = 0; i < sample.length; i++) {
+        const ch = sample[i];
+        if (ch === '"') inQ = !inQ;
+        else if (!inQ) {
+          if (ch === "\t") tabs++;
+          else if (ch === ",") commas++;
+          else if (ch === ";") semis++;
+        }
+      }
+      if (tabs >= commas && tabs >= semis && tabs > 0) return "\t";
+      if (semis > commas && semis > 0) return ";";
+      return ",";
+    }
+
+    function parseCsvRows(text, delimiter) {
+      const rows = [];
+      let row = [], cur = "", inQuotes = false;
+      const src = text.replace(/^\uFEFF/, "");
+
+      for (let i = 0; i < src.length; i++) {
+        const ch = src[i];
+        if (ch === '"') {
+          if (inQuotes && src[i + 1] === '"') { cur += '"'; i++; }
+          else inQuotes = !inQuotes;
+        } else if (ch === delimiter && !inQuotes) {
+          row.push(cur.trim());
+          cur = "";
+        } else if ((ch === "\r" || ch === "\n") && !inQuotes) {
+          if (ch === "\r" && src[i + 1] === "\n") i++;
+          row.push(cur.trim());
+          rows.push(row);
+          row = [];
+          cur = "";
+        } else {
+          cur += ch;
+        }
+      }
+      if (cur.length > 0 || row.length > 0) {
+        row.push(cur.trim());
+        rows.push(row);
+      }
+      return rows;
+    }
+
+    function findCol(headers, candidates) {
+      const norm = headers.map((h) => (h || "").toLowerCase().replace(/[^a-z0-9]/g, ""));
+      for (const c of candidates) {
+        const idx = norm.indexOf(c);
+        if (idx !== -1) return idx;
+      }
+      return -1;
+    }
+
+    function inferYearGroup(cls, rawYear) {
+      const yr = (rawYear || "").trim().toLowerCase();
+      if (yr) {
+        if (/^(1|1st|first)/.test(yr)) return "1st Year";
+        if (/^(2|2nd|second)/.test(yr)) return "2nd Year";
+        if (/^(3|3rd|third)/.test(yr)) return "3rd Year";
+        if (/^(ty|4|4th|trans)/.test(yr)) return "TY";
+        if (/^(5|5th|fifth)/.test(yr)) return "5th Year";
+        if (/^(6|6th|sixth)/.test(yr)) return "6th Year";
+        return rawYear.trim();
+      }
+      const c = (cls || "").trim().toLowerCase();
+      if (/^(1[a-z\s0-9]*$|first)/.test(c)) return "1st Year";
+      if (/^(2[a-z\s0-9]*$|second)/.test(c)) return "2nd Year";
+      if (/^(3[a-z\s0-9]*$|third)/.test(c)) return "3rd Year";
+      if (/^(ty|4[a-z\s0-9]*$|trans)/.test(c)) return "TY";
+      if (/^(5[a-z\s0-9]*$|fifth)/.test(c)) return "5th Year";
+      if (/^(6[a-z\s0-9]*$|sixth)/.test(c)) return "6th Year";
+      return "Unassigned";
+    }
+
+    function flipSurnameFirst(name) {
+      const trimmed = (name || "").trim().replace(/\s+/g, " ");
+      if (!trimmed.includes(",")) return trimmed;
+      const parts = trimmed.split(",").map((x) => x.trim()).filter(Boolean);
+      return parts.length >= 2 ? `${parts[1]} ${parts[0]}`.trim() : trimmed;
+    }
+
+    function validateYMD(y, m, d) {
+      if (y < 2000 || y > 2100 || m < 1 || m > 12 || d < 1 || d > 31) return null;
+      const dt = new Date(y, m - 1, d);
+      if (dt.getFullYear() !== y || dt.getMonth() !== m - 1 || dt.getDate() !== d) return null;
+      return `${y}-${String(m).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
+    }
+
+    function parseLegacyDate(raw) {
+      const s = (raw || "").trim().split(/[\s,T]+/)[0];
+      if (!s) return null;
+      let m = s.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{2,4})$/);
+      if (m) {
+        const d = Number(m[1]), mo = Number(m[2]);
+        let y = Number(m[3]);
+        if (y < 100) y += 2000;
+        return validateYMD(y, mo, d);
+      }
+      m = s.match(/^(\d{4})[\/\-](\d{1,2})[\/\-](\d{1,2})$/);
+      if (m) {
+        return validateYMD(Number(m[1]), Number(m[2]), Number(m[3]));
+      }
+      return null;
+    }
+
+    function stripStaffTitle(name) {
+      return (name || "").replace(/^(?:mr|ms|mrs|miss|dr|prof|fr|sr)\.?\s+/i, "").trim();
+    }
+
+    function matchStaffEmail(raisedByName) {
+      const clean = normalizeText(stripStaffTitle(raisedByName));
+      if (!clean || !staffCache.length) return "";
+      const exact = staffCache.find((s) => normalizeText(stripStaffTitle(s.displayName)) === clean);
+      return exact ? exact.email : "";
+    }
+
+    function nominationFingerprint(n) {
+      return [
+        n.date || "",
+        normalizeText(n.studentName),
+        normalizeText(n.studentClass),
+        normalizeText(stripStaffTitle(n.teacherName)),
+        normalizeText(n.reason)
+      ].join("|");
+    }
+
+    // =========================================================================
+    // 9. ADMIN: STUDENT ROSTER CSV UPLOAD
+    // =========================================================================
+    $("btn-download-sample").addEventListener("click", () => {
+      const sample = [
+        "First Name,Last Name,Class,Year Group",
+        "Cian,Murphy,2B,2nd Year",
+        "Aoife,Byrne,1A,1st Year",
+        "Niamh,O'Brien,TY1,TY",
+        "Saoirse,Kelly,5A,5th Year",
+        "Oisín,Gallagher,3C,3rd Year",
+        "Tadhg,Doyle,6B,6th Year"
+      ].join("\r\n");
+      const blob = new Blob(["\uFEFF" + sample], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url; a.download = "sample-students.csv"; a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    $("csv-file").addEventListener("change", async (e) => {
+      hideBanner($("roster-msg"));
+      $("csv-preview").classList.add("hidden");
+      pendingCsvRoster = null;
+
+      const file = e.target.files[0];
+      if (!file) return;
+      const text = await file.text();
+      const delim = detectCsvDelimiter(text);
+      const rows = parseCsvRows(text, delim).filter((r) => r.some((cell) => cell !== ""));
+      if (rows.length < 2) {
+        showBanner($("roster-msg"), "CSV file looks empty.");
+        return;
+      }
+
+      const headers = rows[0];
+      const fullIdx = findCol(headers, ["studentname", "fullname", "name", "student", "pupilname"]);
+      const firstIdx = findCol(headers, ["firstname", "first", "forename", "givenname"]);
+      const lastIdx = findCol(headers, ["lastname", "last", "surname", "familyname"]);
+      const clsIdx = findCol(headers, ["class", "baseclass", "tutor", "tutorgroup", "form", "formclass", "classgroup", "group"]);
+      const yrIdx = findCol(headers, ["yeargroup", "year", "yr"]);
+
+      if ((fullIdx === -1 && (firstIdx === -1 || lastIdx === -1)) || clsIdx === -1) {
+        showBanner($("roster-msg"), "Could not find Name + Class columns. Include 'Name' (or 'First Name' & 'Last Name') and 'Class'.");
+        return;
+      }
+
+      const parsed = [];
+      const seen = new Set();
+      let dupes = 0;
+
+      for (let i = 1; i < rows.length; i++) {
+        const cols = rows[i];
+        let name = "";
+        if (firstIdx !== -1 && lastIdx !== -1) {
+          name = `${cols[firstIdx] || ""} ${cols[lastIdx] || ""}`.trim();
+        } else {
+          name = flipSurnameFirst(cols[fullIdx] || "");
+        }
+        const studentClass = (cols[clsIdx] || "").trim();
+        if (!name || !studentClass) continue;
+        const yearGroup = inferYearGroup(studentClass, yrIdx !== -1 ? cols[yrIdx] : "");
+        const key = `${name.toLowerCase()}||${studentClass.toLowerCase()}`;
+        if (seen.has(key)) dupes++;
+        seen.add(key);
+        parsed.push({ name, studentClass, yearGroup });
+      }
+
+      if (!parsed.length) {
+        showBanner($("roster-msg"), "No valid student rows found.");
+        return;
+      }
+
+      const approxBytes = JSON.stringify(parsed).length;
+      if (approxBytes > 900000) {
+        showBanner($("roster-msg"), "Roster exceeds Firestore's 1 MiB single-document limit. Split by Year Group before uploading.");
+        return;
+      }
+
+      pendingCsvRoster = parsed;
+      const counts = {};
+      parsed.forEach((s) => { counts[s.yearGroup] = (counts[s.yearGroup] || 0) + 1; });
+
+      $("csv-preview-summary").textContent = `Ready to save ${parsed.length} students (~${Math.ceil(approxBytes / 1024)} KB)`;
+      $("csv-preview-tags").innerHTML = Object.entries(counts)
+        .map(([yr, cnt]) => `<span class="pill">${escapeHtml(yr)}: ${cnt}</span>`)
+        .join("");
+
+      const warnEl = $("csv-warnings");
+      if (dupes > 0) {
+        showBanner(warnEl, `${dupes} duplicate Name + Class row(s) detected. Check your CSV before saving.`, "warn");
+      } else {
+        hideBanner(warnEl);
+      }
+      $("csv-preview").classList.remove("hidden");
+    });
+
+    $("btn-save-roster").addEventListener("click", async () => {
+      if (!pendingCsvRoster) return;
+      const btn = $("btn-save-roster");
+      btn.disabled = true; btn.textContent = "Saving…";
+      try {
+        await setDoc(doc(db, "rosters", "current"), {
+          students: pendingCsvRoster,
+          updatedAt: serverTimestamp(),
+          updatedBy: currentUser.email
+        });
+        $("csv-preview").classList.add("hidden");
+        $("csv-file").value = "";
+        showBanner($("roster-msg"), `Saved ${pendingCsvRoster.length} students successfully.`, "ok");
+        pendingCsvRoster = null;
+        await loadRoster();
+      } catch (err) {
+        console.error(err);
+        showBanner($("roster-msg"), "Failed to save roster. Check your Admin permissions.");
+      } finally {
+        btn.disabled = false; btn.textContent = "Save roster to school database";
+      }
+    });
+
+    // =========================================================================
+    // 10. ADMIN: OLD-SYSTEM CSV IMPORT & MERGE (ROW 5 HEADERS, BLANK DETAILS OK)
+    // =========================================================================
+    $("btn-download-legacy-sample").addEventListener("click", () => {
+      const sample = [
+        "St. Colmcille's Positive Behaviour Export,,,,,,,",
+        "Report Period: 01/09/2026 - 30/11/2026,,,,,,,",
+        "Generated by: Admin,,,,,,,",
+        ",,,,,,,",
+        "Student Name,Class,Year Group,Behaviour Type,Behaviour,Incident Date,Incident Details,Raised By",
+        '"Murphy, Cian",2B,2nd Year,Positive,Merit,14/10/2026,"Helped set up lab equipment without being asked",Ms. O\'Brien',
+        '"Byrne, Aoife",1A,1st Year,Positive,Star,15/10/2026 09:40,,Mr. Kelly',
+        '"O\'Connor, Saoirse",5A,5th Year,Positive,Merit,16/10/2026,"Led class debate confidently and supported quieter peers",Ms. Doyle'
+      ].join("\r\n");
+      const blob = new Blob(["\uFEFF" + sample], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url; a.download = "sample-old-system-export.csv"; a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    function findLegacyHeaderRow(rows) {
+      const probe = (idx) => {
+        if (!rows[idx]) return null;
+        const h = rows[idx];
+        const colName = findCol(h, ["studentname", "student", "fullname", "name"]);
+        const colDate = findCol(h, ["incidentdate", "date", "nominationdate"]);
+        const colBy = findCol(h, ["raisedby", "teacher", "teachername", "staff", "loggedby"]);
+        if (colName !== -1 && colDate !== -1 && colBy !== -1) {
+          return {
+            headerRowIdx: idx,
+            colName,
+            colClass: findCol(h, ["class", "baseclass", "tutor", "tutorgroup", "form", "classgroup"]),
+            colYear: findCol(h, ["yeargroup", "year", "yr"]),
+            colDate,
+            colDetails: findCol(h, ["incidentdetails", "details", "reason", "description", "notes", "comments"]),
+            colBy
+          };
+        }
+        return null;
+      };
+      // Check Row 5 (index 4) first as specified
+      const row5 = probe(4);
+      if (row5) return row5;
+      // Fallback: scan rows 1–10 if export header shifted
+      for (let i = 0; i < Math.min(rows.length, 10); i++) {
+        if (i === 4) continue;
+        const found = probe(i);
+        if (found) return found;
+      }
+      return null;
+    }
+
+    function renderLegacyPreview() {
+      const autoTag = $("legacy-auto-tag").checked;
+      const rows = pendingLegacyRows;
+      const meta = pendingLegacyMeta;
+      if (!meta) return;
+
+      const effectiveRows = rows.map((r) => ({ ...r, tag: autoTag ? suggestTag(r.reason) : "" }));
+      const blankDetailsCount = effectiveRows.filter((r) => !r.reason).length;
+      const counts = {};
+      effectiveRows.forEach((r) => { counts[r.yearGroup] = (counts[r.yearGroup] || 0) + 1; });
+
+      $("legacy-preview-summary").textContent =
+        `${effectiveRows.length} new record(s) ready to merge` +
+        (meta.headerRowIdx !== 4 ? ` (headers detected on row ${meta.headerRowIdx + 1})` : " (headers read from row 5)");
+
+      const parts = [];
+      if (meta.minDate && meta.maxDate) parts.push(`Dates: ${formatDisplayDate(meta.minDate)} – ${formatDisplayDate(meta.maxDate)}`);
+      parts.push(`${blankDetailsCount} with blank details`);
+      if (meta.skippedCsvDupes) parts.push(`${meta.skippedCsvDupes} duplicate(s) inside CSV skipped`);
+      if (meta.skippedDbDupes) parts.push(`${meta.skippedDbDupes} already in database skipped`);
+      if (meta.skippedInvalid) parts.push(`${meta.skippedInvalid} incomplete/invalid date row(s) skipped`);
+      $("legacy-preview-meta").textContent = parts.join(" · ");
+
+      $("legacy-preview-tags").innerHTML = Object.entries(counts)
+        .map(([yr, cnt]) => `<span class="pill">${escapeHtml(yr)}: ${cnt}</span>`)
+        .join("");
+
+      const warns = [];
+      if (meta.truncatedCount) warns.push(`${meta.truncatedCount} note(s) exceeded 500 characters and were trimmed to fit database limits.`);
+      if (warns.length) showBanner($("legacy-preview-warnings"), warns.join(" "), "warn");
+      else hideBanner($("legacy-preview-warnings"));
+
+      $("legacy-preview-tbody").innerHTML = effectiveRows.slice(0, 5).map((r) => `
+        <tr>
+          <td style="white-space: nowrap;">${escapeHtml(formatDisplayDate(r.date))}</td>
+          <td><strong>${escapeHtml(r.studentName)}</strong></td>
+          <td>${escapeHtml(r.studentClass || "—")} · ${escapeHtml(r.yearGroup)}</td>
+          <td>${escapeHtml(r.teacherName)}</td>
+          <td>${r.reason ? escapeHtml(r.reason) : `<span class="muted-italic">No details recorded</span>`}</td>
+          <td>${r.tag ? `<span class="pill" style="padding:2px 8px; font-size:0.75rem;">${escapeHtml(r.tag)}</span>` : "—"}</td>
+        </tr>
+      `).join("") || `<tr><td colspan="6" class="muted-italic">No new records left to import (all rows were duplicates or invalid).</td></tr>`;
+
+      $("btn-merge-legacy").disabled = effectiveRows.length === 0;
+      $("legacy-progress").textContent = "";
+      $("legacy-preview").classList.remove("hidden");
+    }
+
+    $("legacy-auto-tag").addEventListener("change", () => {
+      if (pendingLegacyMeta) renderLegacyPreview();
+    });
+
+    $("legacy-file").addEventListener("change", async (e) => {
+      hideBanner($("legacy-msg"));
+      $("legacy-preview").classList.add("hidden");
+      pendingLegacyRows = [];
+      pendingLegacyMeta = null;
+
+      const file = e.target.files[0];
+      if (!file) return;
+
+      if (!staffCache.length) {
+        await loadStaffList();
+      }
+
+      const text = await file.text();
+      const delim = detectCsvDelimiter(text);
+      const allRows = parseCsvRows(text, delim);
+      const map = findLegacyHeaderRow(allRows);
+
+      if (!map) {
+        showBanner($("legacy-msg"), "Could not find required headers (Student Name, Incident Date, Raised By) on row 5 (or rows 1–10).");
+        return;
+      }
+
+      const parsed = [];
+      const seenFp = new Set();
+      let skippedCsvDupes = 0;
+      let skippedInvalid = 0;
+      let truncatedCount = 0;
+      let minDate = null, maxDate = null;
+
+      for (let i = map.headerRowIdx + 1; i < allRows.length; i++) {
+        const cols = allRows[i];
+        if (!cols || !cols.some((c) => c !== "")) continue;
+
+        const studentName = flipSurnameFirst(cols[map.colName] || "");
+        const date = parseLegacyDate(cols[map.colDate] || "");
+        const teacherName = (cols[map.colBy] || "").trim();
+
+        // Blank Incident Details ARE allowed; only Name, valid Date, and Raised By are required
+        if (!studentName || !date || !teacherName) {
+          skippedInvalid++;
+          continue;
+        }
+
+        const studentClass = map.colClass !== -1 ? (cols[map.colClass] || "").trim() : "";
+        const rawYear = map.colYear !== -1 ? (cols[map.colYear] || "").trim() : "";
+        const yearGroup = inferYearGroup(studentClass, rawYear);
+
+        let reason = map.colDetails !== -1 ? (cols[map.colDetails] || "").trim() : "";
+        if (reason.length > 500) {
+          reason = reason.slice(0, 497) + "…";
+          truncatedCount++;
+        }
+
+        const teacherEmail = matchStaffEmail(teacherName);
+        const rec = {
+          date,
+          studentName,
+          studentClass,
+          yearGroup,
+          teacherName,
+          teacherEmail,
+          reason
+        };
+        const fp = nominationFingerprint(rec);
+        if (seenFp.has(fp)) {
+          skippedCsvDupes++;
+          continue;
+        }
+        seenFp.add(fp);
+        rec._docId = "legacy_" + await deterministicIdHash(fp);
+        parsed.push(rec);
+
+        if (!minDate || date < minDate) minDate = date;
+        if (!maxDate || date > maxDate) maxDate = date;
+      }
+
+      // Check existing Firestore nominations in the overlapping date range to skip duplicates
+      let skippedDbDupes = 0;
+      let finalRows = parsed;
+      if (parsed.length && minDate && maxDate) {
+        try {
+          const existingSnap = await getDocs(query(
+            collection(db, "nominations"),
+            where("date", ">=", minDate),
+            where("date", "<=", maxDate)
+          ));
+          const existingIds = new Set();
+          const existingFps = new Set();
+          existingSnap.docs.forEach((d) => {
+            existingIds.add(d.id);
+            existingFps.add(nominationFingerprint(d.data()));
+          });
+          finalRows = parsed.filter((r) => {
+            const fp = nominationFingerprint(r);
+            if (existingIds.has(r._docId) || existingFps.has(fp)) {
+              skippedDbDupes++;
+              return false;
+            }
+            return true;
+          });
+        } catch (err) {
+          console.warn("Duplicate check skipped:", err);
+        }
+      }
+
+      pendingLegacyRows = finalRows;
+      pendingLegacyMeta = {
+        headerRowIdx: map.headerRowIdx,
+        minDate,
+        maxDate,
+        skippedCsvDupes,
+        skippedDbDupes,
+        skippedInvalid,
+        truncatedCount
+      };
+      renderLegacyPreview();
+    });
+
+    $("btn-merge-legacy").addEventListener("click", async () => {
+      if (!pendingLegacyRows.length) return;
+      const autoTag = $("legacy-auto-tag").checked;
+      const btn = $("btn-merge-legacy");
+      btn.disabled = true;
+      hideBanner($("legacy-msg"));
+
+      const total = pendingLegacyRows.length;
+      let done = 0;
+      try {
+        for (let i = 0; i < total; i += FIRESTORE_BATCH_LIMIT) {
+          const chunk = pendingLegacyRows.slice(i, i + FIRESTORE_BATCH_LIMIT);
+          const batch = writeBatch(db);
+          for (const r of chunk) {
+            batch.set(doc(db, "nominations", r._docId), {
+              date: r.date,
+              createdAt: serverTimestamp(),
+              teacherEmail: r.teacherEmail || "",
+              teacherName: r.teacherName,
+              studentName: r.studentName,
+              studentClass: r.studentClass || "",
+              yearGroup: r.yearGroup || "Unassigned",
+              tag: autoTag ? suggestTag(r.reason) : "",
+              reason: r.reason || "",
+              source: "legacy"
+            });
+          }
+          $("legacy-progress").textContent = `Importing ${i + 1}–${Math.min(i + chunk.length, total)} of ${total}…`;
+          await batch.commit();
+          done += chunk.length;
+        }
+        $("legacy-preview").classList.add("hidden");
+        $("legacy-file").value = "";
+        showBanner($("legacy-msg"), `Merged ${done} old-system nomination(s) successfully.`, "ok");
+        pendingLegacyRows = [];
+        pendingLegacyMeta = null;
+      } catch (err) {
+        console.error(err);
+        showBanner($("legacy-msg"), `Imported ${done} of ${total} before an error occurred. Check your Firestore rules allow admin 'legacy' imports (including blank reason).`);
+      } finally {
+        btn.disabled = false;
+        $("legacy-progress").textContent = "";
+      }
+    });
+
+    // =========================================================================
+    // 11. ADMIN: STAFF ROLES & DISPLAY NAMES
+    // =========================================================================
+    async function loadStaffList() {
+      const tbody = $("staff-tbody");
+      tbody.innerHTML = `<tr><td colspan="5" style="color: var(--muted);">Loading…</td></tr>`;
+      try {
+        const snap = await getDocs(collection(db, "staff"));
+        staffCache = snap.docs.map((d) => ({ email: d.id, ...d.data() }))
+          .sort((a, b) => (a.displayName || a.email).localeCompare(b.displayName || b.email));
+
+        tbody.innerHTML = staffCache.map((r) => `
+          <tr>
+            <td><strong>${escapeHtml(r.displayName || "")}</strong></td>
+            <td>${escapeHtml(r.email)}</td>
+            <td><span class="pill ${r.role === "teacher" ? "pill-muted" : ""}">${escapeHtml(r.role)}</span></td>
+            <td>${escapeHtml(r.yearGroup || "All")}</td>
+            <td>${r.email === currentUser.email ? "" : `<button type="button" class="btn-danger-ghost" data-del="${escapeHtml(r.email)}">Remove</button>`}</td>
+          </tr>
+        `).join("") || `<tr><td colspan="5" style="color: var(--muted);">No staff entries yet.</td></tr>`;
+
+        tbody.querySelectorAll("[data-del]").forEach((b) => {
+          b.addEventListener("click", async () => {
+            await deleteDoc(doc(db, "staff", b.dataset.del));
+            loadStaffList();
+          });
+        });
+      } catch (err) {
+        console.error(err);
+        tbody.innerHTML = `<tr><td colspan="5" style="color: var(--danger);">Could not load staff list.</td></tr>`;
+      }
+    }
+
+    $("staff-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      hideBanner($("staff-msg"));
+      const email = $("st-email").value.trim().toLowerCase();
+      const displayName = $("st-name").value.trim();
+      const role = $("st-role").value;
+      const yearGroup = $("st-year").value;
+
+      if (!email.endsWith(`@${SCHOOL_DOMAIN}`)) {
+        showBanner($("staff-msg"), `Email must end in @${SCHOOL_DOMAIN}.`);
+        return;
+      }
+      try {
+        await setDoc(doc(db, "staff", email), { displayName, role, yearGroup });
+        $("st-email").value = "";
+        $("st-name").value = "";
+        showBanner($("staff-msg"), `Saved ${displayName} (${role}).`, "ok");
+        loadStaffList();
+      } catch (err) {
+        console.error(err);
+        showBanner($("staff-msg"), "Could not save staff entry.");
+      }
+    });
+  </script>
+</body>
+</html>
