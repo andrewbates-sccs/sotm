@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Student of the Month — St. Colmcille's (Interactive Preview)</title>
+  <title>Student of the Month — St. Colmcille's</title>
+  <link rel="icon" type="image/png" href="crest.png" />
   <!-- Load Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Load Inter font from Google Fonts -->
@@ -14,48 +15,25 @@
 <body class="bg-white text-[#172033] font-['Inter',system-ui,sans-serif] antialiased min-h-screen overflow-x-hidden">
 
   <!-- ===================================================================== -->
-  <!-- PREVIEW MODE BANNER: Lets you jump between roles & auth states        -->
-  <!-- (This bar would not appear in the live deployed Firebase app)         -->
-  <!-- ===================================================================== -->
-  <div class="bg-slate-900 text-slate-100 text-xs sm:text-sm border-b border-slate-800">
-    <div class="max-w-5xl mx-auto px-3 sm:px-5 py-2 flex flex-wrap items-center justify-between gap-2">
-      <div class="flex items-center gap-2">
-        <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-amber-400/20 text-amber-300 font-semibold tracking-wide text-[11px] uppercase">
-          Preview Mode
-        </span>
-        <span class="text-slate-300 hidden sm:inline">Sample data only · no Firebase login required</span>
-      </div>
-      <div class="flex flex-wrap items-center gap-1.5">
-        <span class="text-slate-400 mr-1 hidden md:inline">Switch view:</span>
-        <button type="button" data-preview="teacher" class="preview-btn px-2.5 py-1.5 rounded-lg font-medium transition-colors bg-[#1B4FA0] text-white min-h-[32px]">
-          Teacher
-        </button>
-        <button type="button" data-preview="yearHead" class="preview-btn px-2.5 py-1.5 rounded-lg font-medium transition-colors bg-slate-800 text-slate-200 hover:bg-slate-700 min-h-[32px]">
-          Year Head
-        </button>
-        <button type="button" data-preview="admin" class="preview-btn px-2.5 py-1.5 rounded-lg font-medium transition-colors bg-slate-800 text-slate-200 hover:bg-slate-700 min-h-[32px]">
-          Admin
-        </button>
-        <span class="w-px h-4 bg-slate-700 mx-0.5 hidden sm:inline-block"></span>
-        <button type="button" data-preview="login" class="preview-btn px-2.5 py-1.5 rounded-lg font-medium transition-colors bg-slate-800 text-slate-300 hover:bg-slate-700 min-h-[32px]">
-          Sign-in
-        </button>
-        <button type="button" data-preview="blocked" class="preview-btn px-2.5 py-1.5 rounded-lg font-medium transition-colors bg-slate-800 text-rose-300 hover:bg-slate-700 min-h-[32px]">
-          Blocked Student
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- ===================================================================== -->
-  <!-- TOAST NOTIFICATION (Replaces browser alert())                         -->
+  <!-- TOAST NOTIFICATION STACK (Replaces browser alert())                   -->
   <!-- ===================================================================== -->
   <div id="toast-container" aria-live="polite" class="fixed bottom-5 right-5 left-5 sm:left-auto z-50 flex flex-col gap-2 pointer-events-none"></div>
 
   <!-- ===================================================================== -->
-  <!-- SIGN-IN SCREEN (Mock Google SSO for @stcolmcilles.ie)                 -->
+  <!-- LOADING SCREEN                                                        -->
   <!-- ===================================================================== -->
-  <div id="login-view" class="hidden min-h-[calc(100vh-44px)] flex items-center justify-center p-4 sm:p-6">
+  <div id="loading-view" class="min-h-screen flex flex-col items-center justify-center p-6 gap-3">
+    <div class="w-14 h-14 rounded-2xl bg-white p-1 flex items-center justify-center overflow-hidden animate-pulse">
+      <img src="crest.png" alt="St. Colmcille's C.S. Knocklyon crest" class="w-full h-full object-contain" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
+      <span class="hidden text-lg font-extrabold text-[#1B4FA0]">SC</span>
+    </div>
+    <p class="text-sm font-medium text-[#51607A]">Loading St. Colmcille's portal…</p>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- SIGN-IN SCREEN (Google SSO restricted to @stcolmcilles.ie)            -->
+  <!-- ===================================================================== -->
+  <div id="login-view" class="hidden min-h-screen flex items-center justify-center p-4 sm:p-6">
     <div class="w-full max-w-md bg-white border border-[#DCE5F2] rounded-3xl shadow-xl shadow-blue-950/5 p-7 sm:p-9 text-center">
       <!-- School Crest (transparent crest.png on white page background) -->
       <div class="w-24 h-24 rounded-2xl bg-white p-1.5 mx-auto mb-5 flex items-center justify-center overflow-hidden">
@@ -67,8 +45,13 @@
         St. Colmcille's C.S. Knocklyon staff portal for quick positive nominations.
       </p>
 
-      <button id="btn-google-login" type="button" class="w-full min-h-[50px] px-4 py-3 rounded-2xl bg-[#1B4FA0] hover:bg-[#143B78] active:scale-[0.99] text-white font-semibold flex items-center justify-center gap-3 shadow-md transition-all">
-        <!-- Simple Google 'G' mark -->
+      <!-- Setup notice shown automatically until Firebase config is pasted -->
+      <div id="config-warning" class="hidden mb-5 p-4 rounded-2xl bg-amber-50 border border-amber-200 text-amber-900 text-xs sm:text-sm text-left">
+        <p class="font-bold mb-1">Setup required</p>
+        <p>Paste your Firebase Web App config into <span class="font-mono bg-amber-100 px-1 rounded">FIREBASE_CONFIG</span> near the top of <span class="font-mono bg-amber-100 px-1 rounded">public/index.html</span>, then commit and deploy.</p>
+      </div>
+
+      <button id="btn-google-login" type="button" class="w-full min-h-[50px] px-4 py-3 rounded-2xl bg-[#1B4FA0] hover:bg-[#143B78] disabled:opacity-50 disabled:cursor-not-allowed active:scale-[0.99] text-white font-semibold flex items-center justify-center gap-3 shadow-md transition-all">
         <span class="w-6 h-6 rounded-full bg-white flex items-center justify-center text-sm font-bold text-[#1B4FA0]">G</span>
         Sign in with Google
       </button>
@@ -77,47 +60,23 @@
         Use your <strong class="text-[#172033]">@stcolmcilles.ie</strong> staff account.
       </p>
 
-      <!-- Demo account chooser revealed when clicking Sign in -->
-      <div id="mock-sso-picker" class="hidden mt-5 pt-5 border-t border-[#DCE5F2] text-left">
-        <p class="text-xs font-semibold text-[#51607A] uppercase tracking-wider mb-2.5">
-          Preview: Choose a simulated Google account
-        </p>
-        <div class="flex flex-col gap-2">
-          <button type="button" data-sso="teacher" class="sso-pick w-full p-3 rounded-xl border border-[#DCE5F2] hover:border-[#1B4FA0] hover:bg-[#EBF1FA] text-left transition-colors">
-            <div class="font-semibold text-sm text-[#172033]">Mairéad O'Brien <span class="text-xs font-medium text-[#1B4FA0] ml-1">Teacher</span></div>
-            <div class="text-xs text-[#51607A]">mairead.obrien@stcolmcilles.ie</div>
-          </button>
-          <button type="button" data-sso="yearHead" class="sso-pick w-full p-3 rounded-xl border border-[#DCE5F2] hover:border-[#1B4FA0] hover:bg-[#EBF1FA] text-left transition-colors">
-            <div class="font-semibold text-sm text-[#172033]">Seán Gallagher <span class="text-xs font-medium text-amber-700 ml-1">Year Head</span></div>
-            <div class="text-xs text-[#51607A]">sean.gallagher@stcolmcilles.ie</div>
-          </button>
-          <button type="button" data-sso="admin" class="sso-pick w-full p-3 rounded-xl border border-[#DCE5F2] hover:border-[#1B4FA0] hover:bg-[#EBF1FA] text-left transition-colors">
-            <div class="font-semibold text-sm text-[#172033]">Claire Kavanagh <span class="text-xs font-medium text-indigo-700 ml-1">Admin</span></div>
-            <div class="text-xs text-[#51607A]">claire.kavanagh@stcolmcilles.ie</div>
-          </button>
-          <button type="button" data-sso="student" class="sso-pick w-full p-3 rounded-xl border border-rose-200 hover:border-rose-400 hover:bg-rose-50 text-left transition-colors">
-            <div class="font-semibold text-sm text-[#172033]">Cian Murphy <span class="text-xs font-medium text-rose-700 ml-1">Student (Blocked)</span></div>
-            <div class="text-xs text-[#51607A]">cian.murphy25@stcolmcilles.ie</div>
-          </button>
-        </div>
-      </div>
+      <div id="login-error" class="hidden mt-4 p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-sm text-left"></div>
     </div>
   </div>
 
   <!-- ===================================================================== -->
-  <!-- BLOCKED STUDENT SCREEN                                                -->
+  <!-- BLOCKED / UNAUTHORISED ACCOUNT SCREEN                                 -->
   <!-- ===================================================================== -->
-  <div id="blocked-view" class="hidden min-h-[calc(100vh-44px)] flex items-center justify-center p-4 sm:p-6">
+  <div id="blocked-view" class="hidden min-h-screen flex items-center justify-center p-4 sm:p-6">
     <div class="w-full max-w-md bg-white border border-rose-200 rounded-3xl shadow-xl shadow-rose-950/5 p-7 sm:p-9 text-center">
       <div class="w-16 h-16 rounded-2xl bg-rose-600 text-white mx-auto mb-5 flex items-center justify-center shadow-lg shadow-rose-600/20">
-        <!-- Lock icon -->
         <svg class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
           <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
         </svg>
       </div>
       <h1 class="text-2xl font-extrabold text-slate-900 mb-2">Staff access only</h1>
       <p id="blocked-msg" class="text-slate-600 text-sm sm:text-base mb-6">
-        Student accounts ending in entry year digits (<span class="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded">cian.murphy25@stcolmcilles.ie</span>) cannot access this staff tool.
+        This tool is only available to St. Colmcille's staff accounts.
       </p>
       <button id="btn-blocked-signout" type="button" class="w-full min-h-[48px] px-4 py-2.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold transition-colors">
         Sign out &amp; switch account
@@ -128,9 +87,9 @@
   <!-- ===================================================================== -->
   <!-- MAIN APPLICATION SHELL                                                -->
   <!-- ===================================================================== -->
-  <div id="app-shell">
+  <div id="app-shell" class="hidden">
 
-    <!-- Sticky App Header -->
+    <!-- Sticky Header -->
     <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-t-4 border-t-[#1B4FA0] border-b border-[#DCE5F2] shadow-sm">
       <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
         <!-- Brand -->
@@ -162,7 +121,7 @@
         <div class="flex items-center gap-2.5 order-2 sm:order-3">
           <div class="text-right hidden md:block">
             <div id="user-display" class="text-sm font-semibold text-[#172033] leading-tight"></div>
-            <div id="user-role-badge" class="text-[11px] text-[#1B4FA0] font-medium capitalize"></div>
+            <div id="user-role-badge" class="text-[11px] text-[#1B4FA0] font-medium"></div>
           </div>
           <button id="btn-signout" type="button" class="px-3.5 py-2 rounded-xl bg-[#EBF1FA] hover:bg-[#DCE5F2] text-[#172033] text-xs sm:text-sm font-semibold transition-colors min-h-[38px]">
             Sign out
@@ -171,13 +130,21 @@
       </div>
     </header>
 
-    <!-- Page Content Container -->
+    <!-- Main Container -->
     <main class="max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-9 pb-20">
 
       <!-- ================================================================= -->
-      <!-- VIEW 1: TEACHER NOMINATION (Ultra-Clean 15-Second Flow)           -->
+      <!-- VIEW 1: TEACHER NOMINATION (Ultra-Fast Single/Multi Flow)         -->
       <!-- ================================================================= -->
       <section id="view-nominate" class="max-w-2xl mx-auto">
+
+        <!-- Banner shown until an Admin uploads the student roster CSV -->
+        <div id="roster-empty-banner" class="hidden mb-5 p-4 rounded-2xl bg-amber-50 border border-amber-200 text-amber-900 text-sm">
+          No student list has been uploaded yet. An admin can upload the CSV roster in the <strong>Admin</strong> tab.
+        </div>
+
+        <!-- Banner shown if roster fetch fails -->
+        <div id="roster-error-banner" class="hidden mb-5 p-4 rounded-2xl bg-rose-50 border border-rose-200 text-rose-800 text-sm"></div>
 
         <!-- Step 1: Speak or Type Smart Bar -->
         <div id="step-input">
@@ -191,7 +158,7 @@
               Who did something great today?
             </h1>
             <p class="text-[#51607A] text-sm sm:text-base max-w-lg mx-auto">
-              Say or type a student's name and why you're nominating them.
+              Say or type a student's name (or several names) and why you're nominating them.
             </p>
           </div>
 
@@ -204,15 +171,14 @@
               placeholder='e.g. "Cian Murphy for excellent questioning in class"'
               class="flex-1 min-w-0 bg-transparent text-[#172033] placeholder:text-slate-400 text-sm sm:text-base py-2.5 outline-none"
             />
-            <!-- Tap to Speak Microphone Button -->
+            <!-- Tap to Speak Microphone Button (auto-hidden if browser lacks SpeechRecognition) -->
             <button
               id="btn-mic"
               type="button"
               title="Tap to speak"
               aria-label="Tap to speak"
-              class="w-11 h-11 sm:w-12 sm:h-12 rounded-full shrink-0 flex items-center justify-center bg-[#EBF1FA] hover:bg-[#DCE5F2] text-[#1B4FA0] transition-colors relative"
+              class="hidden w-11 h-11 sm:w-12 sm:h-12 rounded-full shrink-0 flex items-center justify-center bg-[#EBF1FA] hover:bg-[#DCE5F2] text-[#1B4FA0] transition-colors relative"
             >
-              <!-- Pulsing halo visible when actively listening -->
               <span id="mic-pulse" class="hidden absolute inset-0 rounded-full bg-rose-500/40 animate-ping"></span>
               <svg class="w-5 h-5 relative z-10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" />
@@ -220,7 +186,7 @@
                 <line x1="12" y1="19" x2="12" y2="22" />
               </svg>
             </button>
-            <!-- Submit / Continue Button -->
+            <!-- Continue Button -->
             <button
               id="btn-parse"
               type="button"
@@ -235,44 +201,22 @@
             </button>
           </div>
 
-          <!-- Voice guidance / live feedback line -->
           <p id="voice-status" class="text-center text-xs sm:text-sm text-slate-500 mt-3 min-h-[20px] px-2"></p>
 
-          <!-- Validation / error alert -->
           <div id="input-error" class="hidden mt-3 p-3.5 rounded-2xl bg-rose-50 border border-rose-200 text-rose-800 text-sm"></div>
 
-          <!-- One-tap Example Chips to test Irish phonetic matching -->
-          <div class="mt-6 text-center">
-            <p class="text-[11px] font-semibold uppercase tracking-wider text-[#51607A] mb-2.5">
-              Try a voice-style example (tests Irish name matching):
-            </p>
-            <div class="flex flex-wrap justify-center gap-2">
-              <button type="button" data-example="Keane Murphy for excellent questioning in class" class="example-chip px-3 py-1.5 rounded-full bg-white border border-[#DCE5F2] hover:border-[#1B4FA0] hover:bg-[#EBF1FA] text-xs sm:text-sm text-[#172033] transition-colors min-h-[36px]">
-                "Keane Murphy for excellent questioning…"
-              </button>
-              <button type="button" data-example="Neve O'Brien for helping a 1st year find her locker" class="example-chip px-3 py-1.5 rounded-full bg-white border border-[#DCE5F2] hover:border-[#1B4FA0] hover:bg-[#EBF1FA] text-xs sm:text-sm text-[#172033] transition-colors min-h-[36px]">
-                "Neve O'Brien for helping a 1st year…"
-              </button>
-              <button type="button" data-example="Eefa Burn for staying back to tidy the science lab" class="example-chip px-3 py-1.5 rounded-full bg-white border border-[#DCE5F2] hover:border-[#1B4FA0] hover:bg-[#EBF1FA] text-xs sm:text-sm text-[#172033] transition-colors min-h-[36px]">
-                "Eefa Burn for tidying the lab…"
-              </button>
-              <button type="button" data-example="Sersha Kelly for great leadership during group work" class="example-chip px-3 py-1.5 rounded-full bg-white border border-[#DCE5F2] hover:border-[#1B4FA0] hover:bg-[#EBF1FA] text-xs sm:text-sm text-[#172033] transition-colors min-h-[36px]">
-                "Sersha Kelly for leadership…"
-              </button>
-              <button type="button" data-example="Keane Murphy and Eefa Burn for great teamwork in class" class="example-chip px-3 py-1.5 rounded-full bg-white border border-[#1B4FA0]/40 hover:border-[#1B4FA0] hover:bg-[#EBF1FA] text-xs sm:text-sm text-[#1B4FA0] font-medium transition-colors min-h-[36px]">
-                "Keane Murphy and Eefa Burn…" (multiple)
-              </button>
-            </div>
-          </div>
+          <p class="mt-4 text-center text-xs text-slate-400">
+            Tip: For a group, say or type <span class="text-slate-600 font-medium">"Cian Murphy and Aoife Byrne for great teamwork"</span>
+          </p>
 
-          <!-- Quiet fallback link for teachers who prefer clicking -->
-          <div class="mt-7 text-center">
-            <button id="btn-open-class" type="button" class="text-sm font-semibold text-[#1B4FA0] underline underline-offset-4 hover:text-[#143B78] p-2">
+          <!-- Quiet Fallback Link -->
+          <div class="mt-6 text-center">
+            <button id="btn-open-class" type="button" class="text-sm font-semibold text-[#14533c] underline underline-offset-4 hover:text-[#0f402e] p-2">
               Or pick from a class list
             </button>
           </div>
 
-          <!-- Expandable Class-first Student Picker -->
+          <!-- Class-first Student Picker (supports multi-select across classes) -->
           <div id="class-picker" class="hidden mt-3 bg-white border border-slate-200 rounded-2xl shadow-lg shadow-emerald-950/5 p-5">
             <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
               <label for="class-select" class="block text-xs font-semibold uppercase tracking-wider text-slate-500">
@@ -282,7 +226,6 @@
             </div>
             <select id="class-select" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm sm:text-base focus:outline-none focus:border-[#14533c] focus:ring-2 focus:ring-emerald-900/10 min-h-[46px]"></select>
             <div id="class-student-list" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5 mt-4 max-h-64 overflow-y-auto pr-1"></div>
-            <!-- Multi-select action bar shown once at least 1 student is tapped -->
             <div id="class-multi-bar" class="hidden mt-4 pt-4 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
               <div id="class-multi-count" class="text-sm text-slate-700 font-medium min-w-0"></div>
               <div class="flex items-center gap-2 shrink-0">
@@ -297,9 +240,8 @@
           </div>
         </div>
 
-        <!-- Step 2: Unmistakable Confirmation Card -->
+        <!-- Step 2: Confirmation Card -->
         <div id="step-confirm" class="hidden mt-4 bg-white border border-slate-200 rounded-3xl shadow-xl shadow-emerald-950/5 p-5 sm:p-7">
-          <!-- Matched student header (adapts cleanly for 1 or multiple students) -->
           <div class="flex flex-wrap items-start justify-between gap-3 pb-5 border-b border-slate-200">
             <div class="min-w-0 flex-1">
               <!-- Single student display -->
@@ -321,10 +263,10 @@
             </div>
           </div>
 
-          <!-- Warning shown if one of several spoken/typed names wasn't recognised -->
+          <!-- Warning if part of a multi-name phrase was unmatched -->
           <div id="unmatched-warning" class="hidden mt-4 p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs sm:text-sm"></div>
 
-          <!-- Alternative matches / Add-student live search panel -->
+          <!-- Alternative matches / Add-student search panel -->
           <div id="alts-panel" class="hidden mt-4 p-4 rounded-2xl bg-slate-50 border border-slate-200">
             <div class="flex items-center justify-between gap-2 mb-2">
               <label id="alts-panel-label" for="alt-search" class="block text-xs font-semibold uppercase tracking-wider text-slate-500">
@@ -360,7 +302,7 @@
             <div id="tag-chips" class="flex flex-wrap gap-2"></div>
           </div>
 
-          <!-- Nomination Date (defaults to today) -->
+          <!-- Date of Nomination -->
           <div class="mt-5 max-w-[220px]">
             <label for="confirm-date" class="block text-sm font-semibold text-slate-700 mb-1.5">
               Date of nomination
@@ -370,9 +312,8 @@
 
           <div id="confirm-error" class="hidden mt-4 p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-sm"></div>
 
-          <!-- Action buttons -->
           <div class="mt-6 flex flex-col sm:flex-row gap-2.5">
-            <button id="btn-save" type="button" class="flex-1 min-h-[50px] px-5 py-3 rounded-2xl bg-[#1B4FA0] hover:bg-[#143B78] text-white font-bold text-base shadow-md transition-all">
+            <button id="btn-save" type="button" class="flex-1 min-h-[50px] px-5 py-3 rounded-2xl bg-[#1B4FA0] hover:bg-[#143B78] disabled:opacity-60 disabled:cursor-not-allowed text-white font-bold text-base shadow-md transition-all">
               Confirm &amp; Save
             </button>
             <button id="btn-cancel-confirm" type="button" class="min-h-[50px] px-5 py-3 rounded-2xl bg-[#EBF1FA] hover:bg-[#DCE5F2] text-[#172033] font-semibold text-sm transition-colors">
@@ -381,7 +322,7 @@
           </div>
         </div>
 
-        <!-- Step 3: Success Confirmation -->
+        <!-- Step 3: Success Card -->
         <div id="step-success" class="hidden mt-6 bg-white border border-emerald-200 rounded-3xl shadow-xl shadow-blue-950/5 p-8 sm:p-10 text-center">
           <div class="w-16 h-16 rounded-full bg-[#EAF6EC] text-[#1E6B2B] flex items-center justify-center mx-auto mb-4">
             <svg class="w-9 h-9" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.6">
@@ -394,7 +335,7 @@
             <button id="btn-nominate-another" type="button" class="min-h-[48px] px-6 py-3 rounded-2xl bg-[#1B4FA0] hover:bg-[#143B78] text-white font-bold shadow-md transition-colors">
               Nominate another student
             </button>
-            <button id="btn-jump-yh" type="button" class="min-h-[48px] px-5 py-3 rounded-2xl bg-[#EBF1FA] hover:bg-[#DCE5F2] text-[#172033] font-semibold transition-colors">
+            <button id="btn-jump-yh" type="button" class="hidden min-h-[48px] px-5 py-3 rounded-2xl bg-[#EBF1FA] hover:bg-[#DCE5F2] text-[#172033] font-semibold transition-colors">
               See on Year Head board
             </button>
           </div>
@@ -406,26 +347,33 @@
       <!-- ================================================================= -->
       <section id="view-yearhead" class="hidden">
         <div class="bg-white border border-slate-200 rounded-3xl shadow-xl shadow-emerald-950/5 p-5 sm:p-7">
-          <!-- Title & Export -->
           <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
             <div>
               <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">Nominations Overview</h2>
               <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Click any student row to inspect individual teacher remarks.</p>
             </div>
-            <button id="btn-yh-export" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold text-sm transition-colors min-h-[42px]">
-              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V4" />
-              </svg>
-              Export CSV
-            </button>
+            <div class="flex items-center gap-2">
+              <button id="btn-yh-refresh" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-[#14533c] border border-emerald-200 font-semibold text-sm transition-colors min-h-[42px]">
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                </svg>
+                Refresh
+              </button>
+              <button id="btn-yh-export" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold text-sm transition-colors min-h-[42px]">
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V4" />
+                </svg>
+                Export CSV
+              </button>
+            </div>
           </div>
 
           <!-- Date Range Presets -->
           <div id="preset-row" class="flex flex-wrap gap-2 mb-4">
-            <button type="button" data-preset="thisMonth" class="preset-btn px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold border transition-colors bg-[#1B4FA0] text-white border-[#1B4FA0] min-h-[36px]">
+            <button type="button" data-preset="thisMonth" class="preset-btn px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold border transition-colors bg-[#14533c] text-white border-[#14533c] min-h-[36px]">
               This Month
             </button>
-            <button type="button" data-preset="lastMonth" class="preset-btn px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold border transition-colors bg-white text-[#172033] border-[#DCE5F2] hover:bg-[#EBF1FA] min-h-[36px]">
+            <button type="button" data-preset="lastMonth" class="preset-btn px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold border transition-colors bg-white text-slate-700 border-slate-200 hover:bg-slate-50 min-h-[36px]">
               Last Month
             </button>
             <button type="button" data-preset="thisTerm" class="preset-btn px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold border transition-colors bg-white text-slate-700 border-slate-200 hover:bg-slate-50 min-h-[36px]">
@@ -467,32 +415,33 @@
             </div>
           </div>
 
-          <!-- KPI Summary Strip -->
+          <!-- KPI Strip -->
           <div class="grid grid-cols-3 gap-3 my-6">
-            <div class="rounded-2xl bg-[#EBF1FA] border border-[#DCE5F2] p-3.5 sm:p-4 text-center">
-              <div id="stat-total" class="text-2xl sm:text-3xl font-extrabold text-[#1B4FA0]">0</div>
-              <div class="text-[11px] sm:text-xs font-semibold text-[#51607A] mt-0.5">Nominations</div>
+            <div class="rounded-2xl bg-emerald-50/80 border border-emerald-100 p-3.5 sm:p-4 text-center">
+              <div id="stat-total" class="text-2xl sm:text-3xl font-extrabold text-[#14533c]">0</div>
+              <div class="text-[11px] sm:text-xs font-semibold text-slate-600 mt-0.5">Nominations</div>
             </div>
-            <div class="rounded-2xl bg-[#F4F7FB] border border-[#DCE5F2] p-3.5 sm:p-4 text-center">
-              <div id="stat-students" class="text-2xl sm:text-3xl font-extrabold text-[#172033]">0</div>
-              <div class="text-[11px] sm:text-xs font-semibold text-[#51607A] mt-0.5">Students</div>
+            <div class="rounded-2xl bg-slate-50 border border-slate-200/70 p-3.5 sm:p-4 text-center">
+              <div id="stat-students" class="text-2xl sm:text-3xl font-extrabold text-slate-900">0</div>
+              <div class="text-[11px] sm:text-xs font-semibold text-slate-600 mt-0.5">Students</div>
             </div>
-            <div class="rounded-2xl bg-[#F4F7FB] border border-[#DCE5F2] p-3.5 sm:p-4 text-center">
-              <div id="stat-teachers" class="text-2xl sm:text-3xl font-extrabold text-[#172033]">0</div>
-              <div class="text-[11px] sm:text-xs font-semibold text-[#51607A] mt-0.5">Teachers</div>
+            <div class="rounded-2xl bg-slate-50 border border-slate-200/70 p-3.5 sm:p-4 text-center">
+              <div id="stat-teachers" class="text-2xl sm:text-3xl font-extrabold text-slate-900">0</div>
+              <div class="text-[11px] sm:text-xs font-semibold text-slate-600 mt-0.5">Teachers</div>
             </div>
           </div>
 
-          <!-- Leaderboard Accordion -->
+          <div id="yh-error" class="hidden mb-4 p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-sm"></div>
           <div id="yh-leaderboard" class="flex flex-col gap-2.5"></div>
         </div>
       </section>
 
       <!-- ================================================================= -->
-      <!-- VIEW 3: ADMIN (CSV Student Upload & Staff Role Management)        -->
+      <!-- VIEW 3: ADMIN (Roster CSV, Legacy Import & Merge, Staff Roles)    -->
       <!-- ================================================================= -->
       <section id="view-admin" class="hidden space-y-6">
-        <!-- Roster CSV Uploader Card -->
+
+        <!-- 1. Roster CSV Uploader -->
         <div class="bg-white border border-slate-200 rounded-3xl shadow-xl shadow-emerald-950/5 p-5 sm:p-7">
           <div class="flex flex-wrap items-start justify-between gap-3">
             <div>
@@ -513,29 +462,28 @@
               <path stroke-linecap="round" stroke-linejoin="round" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
             </svg>
             <span class="text-sm font-semibold text-slate-800">Click to choose a CSV file</span>
-            <span class="text-xs text-slate-500 mt-0.5">Preview parses locally — safe to test with dummy data</span>
-            <input id="csv-file" type="file" accept=".csv,text/csv" class="hidden" />
+            <span class="text-xs text-slate-500 mt-0.5">Replaces the active school roster stored in Firestore</span>
+            <input id="csv-file" type="file" accept=".csv,.tsv,text/csv,text/tab-separated-values" class="hidden" />
           </label>
 
-          <!-- Upload preview panel -->
           <div id="csv-preview" class="hidden mt-4 p-4 rounded-2xl bg-emerald-50/60 border border-emerald-200">
             <div id="csv-preview-summary" class="font-semibold text-slate-900 text-sm"></div>
             <div id="csv-preview-tags" class="flex flex-wrap gap-2 mt-2.5"></div>
             <div id="csv-warnings" class="hidden mt-3 p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-xs sm:text-sm"></div>
-            <button id="btn-save-roster" type="button" class="mt-4 px-5 py-2.5 rounded-xl bg-[#14533c] hover:bg-[#0f402e] text-white font-semibold text-sm shadow-sm transition-colors min-h-[44px]">
-              Save roster to preview app
+            <button id="btn-save-roster" type="button" class="mt-4 px-5 py-2.5 rounded-xl bg-[#14533c] hover:bg-[#0f402e] disabled:opacity-50 text-white font-semibold text-sm shadow-sm transition-colors min-h-[44px]">
+              Save roster to school database
             </button>
           </div>
           <div id="roster-msg" class="hidden mt-3 p-3 rounded-xl text-sm"></div>
         </div>
 
-        <!-- Old System CSV Import & Merge Card -->
+        <!-- 2. Old System CSV Import & Merge -->
         <div class="bg-white border border-slate-200 rounded-3xl shadow-xl shadow-emerald-950/5 p-5 sm:p-7">
           <div class="flex flex-wrap items-start justify-between gap-3">
             <div>
               <h2 class="text-xl font-extrabold text-slate-900 tracking-tight">Import &amp; Merge Old System Data (CSV)</h2>
               <p class="text-sm text-slate-600 mt-1">
-                Reads headers from <strong>row 5</strong> (<span class="font-medium">Student Name, Class, Year Group, Incident Date, Incident Details, Raised By</span>) and automatically ignores <strong>Behaviour Type</strong> and <strong>Behaviour</strong>.
+                Reads headers from <strong>row 5</strong> (<span class="font-medium">Student Name, Class, Year Group, Incident Date, Incident Details, Raised By</span>), allows blank Incident Details, and ignores <strong>Behaviour Type</strong> and <strong>Behaviour</strong>.
               </p>
             </div>
             <button id="btn-download-legacy-sample" type="button" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs sm:text-sm font-semibold transition-colors min-h-[40px]">
@@ -548,11 +496,10 @@
               <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M12 4v12m0-12l-4 4m4-4l4 4" />
             </svg>
             <span class="text-sm font-semibold text-slate-800">Click to choose your old-system CSV export</span>
-            <span class="text-xs text-slate-500 mt-0.5">Supports comma or tab-separated files, Irish DD/MM/YYYY dates, and merges without creating duplicates</span>
+            <span class="text-xs text-slate-500 mt-0.5">Supports comma or tab-separated files, Irish DD/MM/YYYY dates, and skips duplicates automatically</span>
             <input id="legacy-csv-file" type="file" accept=".csv,.tsv,.txt,text/csv,text/tab-separated-values" class="hidden" />
           </label>
 
-          <!-- Parsed preview panel before merging -->
           <div id="legacy-preview" class="hidden mt-4 p-4 sm:p-5 rounded-2xl bg-slate-50 border border-slate-200">
             <div class="flex flex-wrap items-start justify-between gap-2">
               <div>
@@ -565,7 +512,6 @@
             <div id="legacy-preview-tags" class="flex flex-wrap gap-2 mt-3"></div>
             <div id="legacy-warnings" class="hidden mt-3 p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs sm:text-sm"></div>
 
-            <!-- Sample preview table (first 5 new records) -->
             <div id="legacy-sample-wrap" class="hidden overflow-x-auto mt-4 border border-slate-200 rounded-xl bg-white">
               <table class="w-full text-xs text-left min-w-[560px]">
                 <thead class="bg-slate-50 text-[11px] uppercase tracking-wider text-slate-500 border-b border-slate-200">
@@ -605,11 +551,11 @@
           </div>
         </div>
 
-        <!-- Staff Role Manager Card -->
+        <!-- 3. Staff Roles & Display Names -->
         <div class="bg-white border border-slate-200 rounded-3xl shadow-xl shadow-emerald-950/5 p-5 sm:p-7">
           <h2 class="text-xl font-extrabold text-slate-900 tracking-tight">Staff Roles &amp; Display Names</h2>
           <p class="text-sm text-slate-600 mt-1">
-            Regular teachers nominate automatically once signed in. Add entries here to grant <strong>Year Head</strong> or <strong>Admin</strong> access, or fix display names (e.g. O'Brien).
+            Regular teachers can nominate automatically once signed in. Add entries here to grant <strong>Year Head</strong> or <strong>Admin</strong> access, fix display names (e.g. O'Brien), or allow an edge-case staff email ending in two digits.
           </p>
 
           <form id="staff-form" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 mt-5 items-end">
@@ -619,7 +565,7 @@
             </div>
             <div>
               <label for="st-name" class="block text-xs font-semibold text-slate-500 mb-1">Display name</label>
-              <input id="st-name" type="text" required placeholder="e.g. Aoife Ní Bhriain" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:border-[#14533c] min-h-[42px]" />
+              <input id="st-name" type="text" required placeholder="e.g. Mairéad O'Brien" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:border-[#14533c] min-h-[42px]" />
             </div>
             <div>
               <label for="st-role" class="block text-xs font-semibold text-slate-500 mb-1">Role</label>
@@ -664,12 +610,11 @@
           </div>
         </div>
       </section>
-
     </main>
   </div>
 
   <!-- ===================================================================== -->
-  <!-- CSV EXPORT MODAL (Download + Safe Copy Fallback for iFrame Previews)  -->
+  <!-- CSV EXPORT MODAL                                                      -->
   <!-- ===================================================================== -->
   <div id="export-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="w-full max-w-2xl bg-white rounded-3xl shadow-2xl border border-slate-200 p-5 sm:p-6">
@@ -680,7 +625,7 @@
         </button>
       </div>
       <p class="text-xs sm:text-sm text-slate-600 mb-3">
-        Copy the CSV text directly or download the file to open in Google Sheets / Excel.
+        Copy the CSV text directly or download the file to open in Google Sheets or Excel.
       </p>
       <textarea id="export-csv-text" readonly rows="8" class="w-full rounded-xl border border-slate-300 bg-slate-50 p-3 text-xs font-mono text-slate-800 focus:outline-none"></textarea>
       <div class="flex flex-wrap justify-end gap-2 mt-4">
@@ -695,187 +640,84 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- APPLICATION LOGIC (In-Memory Preview Engine)                          -->
+  <!-- PRODUCTION FIREBASE APPLICATION LOGIC                                 -->
   <!-- ===================================================================== -->
-  <script>
-    (function () {
-      "use strict";
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+    import {
+      getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+    import {
+      getFirestore, doc, getDoc, setDoc, deleteDoc, collection,
+      getDocs, query, where, orderBy, serverTimestamp, writeBatch
+    } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
-      // -------------------------------------------------------------------
-      // 1. CONSTANTS & SAMPLE SCHOOL DATA (Realistic Irish Secondary School)
-      // -------------------------------------------------------------------
-      const SCHOOL_DOMAIN = "stcolmcilles.ie";
-      const QUICK_TAGS = [
-        "Kindness", "Effort", "Leadership", "Class Contribution", "Positive Attitude"
-      ];
-      const YEAR_ORDER = ["1st Year", "2nd Year", "3rd Year", "TY", "5th Year", "6th Year", "Unassigned"];
+    // =========================================================================
+    // 1. FIREBASE WEB APP CONFIG (student-of-the-month-f948c)
+    // =========================================================================
+    const FIREBASE_CONFIG = {
+      apiKey: "AIzaSyAH1FBUTM-MUKy2MiID8T06YMw3t2tdlyE",
+      authDomain: "student-of-the-month-f948c.firebaseapp.com",
+      projectId: "student-of-the-month-f948c",
+      storageBucket: "student-of-the-month-f948c.firebasestorage.app",
+      messagingSenderId: "397696290980",
+      appId: "1:397696290980:web:0a5d66af64457d12ed5631",
+      measurementId: "G-2W0ZGRBM8Z"
+    };
 
-      // Helper to produce YYYY-MM-DD in local time
-      function toISO(dateObj) {
-        const y = dateObj.getFullYear();
-        const m = String(dateObj.getMonth() + 1).padStart(2, "0");
-        const d = String(dateObj.getDate()).padStart(2, "0");
-        return `${y}-${m}-${d}`;
-      }
+    const SCHOOL_DOMAIN = "stcolmcilles.ie";
+    const QUICK_TAGS = [
+      "Kindness", "Effort", "Leadership", "Class Contribution", "Positive Attitude"
+    ];
+    const YEAR_ORDER = ["1st Year", "2nd Year", "3rd Year", "TY", "5th Year", "6th Year", "Unassigned"];
+    const FIRESTORE_BATCH_SIZE = 400; // Safe margin below Firestore's 500-op batch limit
 
-      // Compute relative dates so presets always display live sample data
-      function dayInCurrentMonth(dayNum) {
-        const now = new Date();
-        const safeDay = Math.min(dayNum, now.getDate());
-        return toISO(new Date(now.getFullYear(), now.getMonth(), Math.max(1, safeDay)));
-      }
-      function dayInLastMonth(dayNum) {
-        const now = new Date();
-        const lastMonthEnd = new Date(now.getFullYear(), now.getMonth(), 0);
-        const safeDay = Math.min(dayNum, lastMonthEnd.getDate());
-        return toISO(new Date(lastMonthEnd.getFullYear(), lastMonthEnd.getMonth(), safeDay));
-      }
+    const $ = (id) => document.getElementById(id);
 
-      // Initial sample student roster (includes namesake pair "Murphy" & Irish spellings)
-      const SAMPLE_ROSTER = [
-        { name: "Aoife Byrne", studentClass: "1A", yearGroup: "1st Year" },
-        { name: "Liam Doyle", studentClass: "1A", yearGroup: "1st Year" },
-        { name: "Caoimhe Walsh", studentClass: "1A", yearGroup: "1st Year" },
-        { name: "Fionn MacCarthy", studentClass: "1B", yearGroup: "1st Year" },
-        { name: "Róisín Nolan", studentClass: "1B", yearGroup: "1st Year" },
-        { name: "Jack Brennan", studentClass: "2A", yearGroup: "2nd Year" },
-        { name: "Cian Murphy", studentClass: "2B", yearGroup: "2nd Year" },
-        { name: "Ciara Connolly", studentClass: "2B", yearGroup: "2nd Year" },
-        { name: "Tadhg Quinn", studentClass: "2B", yearGroup: "2nd Year" },
-        { name: "Siobhán Fitzgerald", studentClass: "2A", yearGroup: "2nd Year" },
-        { name: "Aoife Murphy", studentClass: "3A", yearGroup: "3rd Year" },
-        { name: "Oisín Gallagher", studentClass: "3C", yearGroup: "3rd Year" },
-        { name: "Eoin Ryan", studentClass: "3C", yearGroup: "3rd Year" },
-        { name: "Maeve Dunne", studentClass: "3A", yearGroup: "3rd Year" },
-        { name: "Niamh O'Brien", studentClass: "TY1", yearGroup: "TY" },
-        { name: "Darragh Healy", studentClass: "TY1", yearGroup: "TY" },
-        { name: "Laoise Kenny", studentClass: "TY2", yearGroup: "TY" },
-        { name: "Conor McMahon", studentClass: "TY2", yearGroup: "TY" },
-        { name: "Saoirse Kelly", studentClass: "5A", yearGroup: "5th Year" },
-        { name: "Ciarán Brady", studentClass: "5A", yearGroup: "5th Year" },
-        { name: "Grainne Foley", studentClass: "5B", yearGroup: "5th Year" },
-        { name: "Eimear Moran", studentClass: "5B", yearGroup: "5th Year" },
-        { name: "Seán Keane", studentClass: "6A", yearGroup: "6th Year" },
-        { name: "Orlaith Burke", studentClass: "6B", yearGroup: "6th Year" },
-        { name: "Ruairí Lynch", studentClass: "6B", yearGroup: "6th Year" },
-        { name: "Aisling Farrell", studentClass: "6A", yearGroup: "6th Year" }
-      ];
+    // Gracefully warn if deployed before filling in FIREBASE_CONFIG
+    const isConfigured = Boolean(
+      FIREBASE_CONFIG.apiKey &&
+      !FIREBASE_CONFIG.apiKey.startsWith("PASTE_") &&
+      FIREBASE_CONFIG.projectId &&
+      !FIREBASE_CONFIG.projectId.startsWith("PASTE_")
+    );
 
-      // Initial sample staff list
-      let staffList = [
-        { email: "mairead.obrien@stcolmcilles.ie", displayName: "Mairéad O'Brien", role: "teacher", yearGroup: "All" },
-        { email: "sean.gallagher@stcolmcilles.ie", displayName: "Seán Gallagher", role: "yearHead", yearGroup: "2nd Year" },
-        { email: "claire.kavanagh@stcolmcilles.ie", displayName: "Claire Kavanagh", role: "admin", yearGroup: "All" },
-        { email: "brian.duffy@stcolmcilles.ie", displayName: "Brian Duffy", role: "teacher", yearGroup: "All" },
-        { email: "fiona.reilly@stcolmcilles.ie", displayName: "Fiona Reilly", role: "yearHead", yearGroup: "TY" }
-      ];
+    if (!isConfigured) {
+      $("loading-view").classList.add("hidden");
+      $("login-view").classList.remove("hidden");
+      $("config-warning").classList.remove("hidden");
+      $("btn-google-login").disabled = true;
+    } else {
+      startApp();
+    }
 
-      // Pre-loaded sample nominations across This Month and Last Month
-      let nominations = [
-        {
-          id: "n1", date: dayInCurrentMonth(18),
-          teacherEmail: "mairead.obrien@stcolmcilles.ie", teacherName: "Mairéad O'Brien",
-          studentName: "Cian Murphy", studentClass: "2B", yearGroup: "2nd Year",
-          tag: "Class Contribution", reason: "Asked brilliant follow-up questions during our climate change debate."
-        },
-        {
-          id: "n2", date: dayInCurrentMonth(14),
-          teacherEmail: "brian.duffy@stcolmcilles.ie", teacherName: "Brian Duffy",
-          studentName: "Cian Murphy", studentClass: "2B", yearGroup: "2nd Year",
-          tag: "Kindness", reason: "Helped a classmate catch up on missed Maths notes without being asked."
-        },
-        {
-          id: "n3", date: dayInCurrentMonth(9),
-          teacherEmail: "sean.gallagher@stcolmcilles.ie", teacherName: "Seán Gallagher",
-          studentName: "Cian Murphy", studentClass: "2B", yearGroup: "2nd Year",
-          tag: "Effort", reason: "Huge improvement in focus and homework presentation all month."
-        },
-        {
-          id: "n4", date: dayInCurrentMonth(16),
-          teacherEmail: "fiona.reilly@stcolmcilles.ie", teacherName: "Fiona Reilly",
-          studentName: "Niamh O'Brien", studentClass: "TY1", yearGroup: "TY",
-          tag: "Leadership", reason: "Organised the TY bake sale rota and kept everyone encouraged."
-        },
-        {
-          id: "n5", date: dayInCurrentMonth(11),
-          teacherEmail: "claire.kavanagh@stcolmcilles.ie", teacherName: "Claire Kavanagh",
-          studentName: "Niamh O'Brien", studentClass: "TY1", yearGroup: "TY",
-          tag: "Kindness", reason: "Welcomed a nervous 1st Year student and walked her to the science block."
-        },
-        {
-          id: "n6", date: dayInCurrentMonth(15),
-          teacherEmail: "mairead.obrien@stcolmcilles.ie", teacherName: "Mairéad O'Brien",
-          studentName: "Aoife Byrne", studentClass: "1A", yearGroup: "1st Year",
-          tag: "Kindness", reason: "Stayed behind after double Biology to tidy every workbench."
-        },
-        {
-          id: "n7", date: dayInCurrentMonth(6),
-          teacherEmail: "brian.duffy@stcolmcilles.ie", teacherName: "Brian Duffy",
-          studentName: "Aoife Byrne", studentClass: "1A", yearGroup: "1st Year",
-          tag: "Positive Attitude", reason: "Brought wonderful energy to group work and made sure everyone had a voice."
-        },
-        {
-          id: "n8", date: dayInCurrentMonth(12),
-          teacherEmail: "fiona.reilly@stcolmcilles.ie", teacherName: "Fiona Reilly",
-          studentName: "Saoirse Kelly", studentClass: "5A", yearGroup: "5th Year",
-          tag: "Leadership", reason: "Mentored two Junior Cycle students during after-school study club."
-        },
-        {
-          id: "n9", date: dayInCurrentMonth(8),
-          teacherEmail: "sean.gallagher@stcolmcilles.ie", teacherName: "Seán Gallagher",
-          studentName: "Tadhg Quinn", studentClass: "2B", yearGroup: "2nd Year",
-          tag: "Kindness", reason: "Always polite, listens attentively to peers, and holds doors for visitors."
-        },
-        {
-          id: "n10", date: dayInCurrentMonth(4),
-          teacherEmail: "claire.kavanagh@stcolmcilles.ie", teacherName: "Claire Kavanagh",
-          studentName: "Oisín Gallagher", studentClass: "3C", yearGroup: "3rd Year",
-          tag: "Effort", reason: "Kept revising tricky algebra problems until he nailed every question."
-        },
-        {
-          id: "n11", date: dayInLastMonth(22),
-          teacherEmail: "brian.duffy@stcolmcilles.ie", teacherName: "Brian Duffy",
-          studentName: "Saoirse Kelly", studentClass: "5A", yearGroup: "5th Year",
-          tag: "Class Contribution", reason: "Shared clear revision tips with the entire Higher Level Maths class."
-        },
-        {
-          id: "n12", date: dayInLastMonth(17),
-          teacherEmail: "mairead.obrien@stcolmcilles.ie", teacherName: "Mairéad O'Brien",
-          studentName: "Saoirse Kelly", studentClass: "5A", yearGroup: "5th Year",
-          tag: "Positive Attitude", reason: "Encouraged nervous teammates before the debating semi-final."
-        },
-        {
-          id: "n13", date: dayInLastMonth(10),
-          teacherEmail: "sean.gallagher@stcolmcilles.ie", teacherName: "Seán Gallagher",
-          studentName: "Ciara Connolly", studentClass: "2B", yearGroup: "2nd Year",
-          tag: "Kindness", reason: "Loaned her spare PE gear and helped tidy up the equipment room."
-        }
-      ];
+    function startApp() {
+      const app = initializeApp(FIREBASE_CONFIG);
+      const auth = getAuth(app);
+      const db = getFirestore(app);
 
-      // -------------------------------------------------------------------
+      // -----------------------------------------------------------------------
       // 2. APPLICATION STATE
-      // -------------------------------------------------------------------
-      let currentUser = staffList[0]; // Start directly in Teacher view for immediate testing
-      let roster = [];
-      let rosterUpdatedLabel = "Sample roster loaded (26 students)";
-      let selectedStudents = [];    // Array of { student, matchedFrom }
-      let classPickedStudents = []; // Multi-select buffer in class list picker
-      let altPanelMode = "replace"; // "replace" | "add"
-      let lastAltCandidates = [];   // Close matches from the smart bar parse
+      // -----------------------------------------------------------------------
+      let currentUser = null;        // { email, displayName, role, yearGroup }
+      let roster = [];               // Decorated students loaded from rosters/current
+      let staffCache = [];           // Loaded on demand for Admin tools & legacy matching
+      let lastLoadedNominations = []; // Nominations returned for the active Year Head range
+      let selectedStudents = [];     // Array of { student, matchedFrom }
+      let classPickedStudents = [];  // Multi-select buffer inside class picker
+      let altPanelMode = "replace";  // "replace" | "add"
+      let lastAltCandidates = [];
       let selectedTag = "";
-      let lastQueryNamePart = "";
       let pendingCsvRoster = null;
       let pendingLegacyImport = null;
       let currentExportCsv = "";
+      let deleteConfirmEmail = null;
       let recognition = null;
       let isListening = false;
-      let deleteConfirmEmail = null;
 
-      const $ = (id) => document.getElementById(id);
-
-      // -------------------------------------------------------------------
+      // -----------------------------------------------------------------------
       // 3. UTILITIES (XSS Escaping, Dates, Toasts, Banners)
-      // -------------------------------------------------------------------
+      // -----------------------------------------------------------------------
       function escapeHtml(str) {
         return String(str ?? "")
           .replace(/&/g, "&amp;")
@@ -885,17 +727,39 @@
           .replace(/'/g, "&#39;");
       }
 
+      function toISO(dateObj = new Date()) {
+        const y = dateObj.getFullYear();
+        const m = String(dateObj.getMonth() + 1).padStart(2, "0");
+        const d = String(dateObj.getDate()).padStart(2, "0");
+        return `${y}-${m}-${d}`;
+      }
+
       function formatDisplayDate(iso) {
-        if (!iso) return "";
+        if (!iso || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) return iso || "";
         const [y, m, d] = iso.split("-").map(Number);
         return new Date(y, m - 1, d).toLocaleDateString("en-IE", {
           day: "numeric", month: "short", year: "numeric"
         });
       }
 
+      function formatIrishDate(iso) {
+        if (!iso || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) return "";
+        const [y, m, d] = iso.split("-");
+        return `${d}/${m}/${y}`;
+      }
+
+      function emailToDisplayName(email) {
+        const local = (email || "").split("@")[0].replace(/\d+$/, "");
+        return local
+          .split(/[._-]+/)
+          .filter(Boolean)
+          .map((p) => p.charAt(0).toUpperCase() + p.slice(1))
+          .join(" ");
+      }
+
       function showToast(message, kind = "ok") {
         const colors = {
-          ok: "bg-[#1B4FA0] text-white",
+          ok: "bg-[#14533c] text-white",
           warn: "bg-amber-700 text-white",
           error: "bg-rose-700 text-white"
         };
@@ -912,7 +776,7 @@
       function showInlineAlert(el, msg, kind = "error") {
         const styles = {
           error: "bg-rose-50 border border-rose-200 text-rose-800",
-          warn: "bg-amber-50 border border-amber-200 text-amber-800",
+          warn: "bg-amber-50 border border-amber-200 text-amber-900",
           ok: "bg-emerald-50 border border-emerald-200 text-emerald-800"
         };
         el.className = `mt-3 p-3 rounded-xl text-sm ${styles[kind] || styles.error}`;
@@ -925,9 +789,33 @@
         el.textContent = "";
       }
 
-      // -------------------------------------------------------------------
+      function showTopScreen(viewId) {
+        ["loading-view", "login-view", "blocked-view", "app-shell"].forEach((id) => {
+          $(id).classList.toggle("hidden", id !== viewId);
+        });
+      }
+
+      function clearSensitiveState() {
+        currentUser = null;
+        roster = [];
+        staffCache = [];
+        lastLoadedNominations = [];
+        selectedStudents = [];
+        classPickedStudents = [];
+        pendingCsvRoster = null;
+        pendingLegacyImport = null;
+        currentExportCsv = "";
+        deleteConfirmEmail = null;
+        $("yh-leaderboard").innerHTML = "";
+        $("staff-tbody").innerHTML = "";
+        $("class-student-list").innerHTML = "";
+        $("smart-input").value = "";
+        $("export-csv-text").value = "";
+      }
+
+      // -----------------------------------------------------------------------
       // 4. IRISH PHONETIC & FUZZY NAME MATCHER
-      // -------------------------------------------------------------------
+      // -----------------------------------------------------------------------
       const IRISH_GROUPS = {
         cian: "kian", kian: "kian", keane: "kian", kean: "kian", keen: "kian", kyan: "kian", keyan: "kian",
         ciara: "kira", keera: "kira", kira: "kira", kiera: "kira", kiara: "kira",
@@ -937,6 +825,7 @@
         saoirse: "sersha", sersha: "sersha", seersha: "sersha", searsha: "sersha", sursa: "sersha",
         siobhan: "shivon", shivon: "shivon", chevonne: "shivon", shavon: "shivon", shevonne: "shivon",
         caoimhe: "keeva", keeva: "keeva", kiva: "keeva", kweva: "keeva", kweefa: "keeva",
+        caoimhin: "keevin", kevin: "keevin",
         oisin: "osheen", osheen: "osheen", usheen: "osheen", ocean: "osheen", oshin: "osheen",
         eoin: "owen", eoghan: "owen", owen: "owen",
         tadhg: "tige", tadgh: "tige", tige: "tige", teige: "tige", teague: "tige", tiger: "tige",
@@ -945,14 +834,21 @@
         orla: "orla", orlaith: "orla",
         eimear: "emer", emer: "emer", eimer: "emer",
         fionn: "finn", finn: "finn",
+        fionnuala: "finola", finola: "finola", nuala: "finola",
         conor: "conor", connor: "conor",
+        padraig: "padraig", paraic: "padraig", patrick: "padraig", pawric: "padraig",
         aisling: "ashling", ashling: "ashling", ashleen: "ashling",
         ruairi: "rory", rory: "rory", ruaidhri: "rory",
         grainne: "granya", granya: "granya", grania: "granya", gronya: "granya",
         maeve: "maeve", meadhbh: "maeve", meabh: "maeve", maebh: "maeve", mave: "maeve",
         darragh: "dara", daragh: "dara", darah: "dara", dara: "dara",
+        cathal: "cahal", cahal: "cahal", kahal: "cahal",
+        cormac: "cormac", cormack: "cormac",
+        donncha: "donough", donnacha: "donough", donough: "donough",
         laoise: "leesha", leesha: "leesha", lisha: "leesha",
-        mairead: "maraid", maraid: "maraid",
+        clodagh: "cloda", cloda: "cloda",
+        sinead: "shinade", shinade: "shinade", shinaid: "shinade",
+        mairead: "maraid", maraid: "maraid", marade: "maraid",
         byrne: "burn", burn: "burn", berne: "burn", birn: "burn",
         gallagher: "galaher", gallaher: "galaher"
       };
@@ -1069,6 +965,7 @@
       }
 
       function matchStudents(queryRaw, limit = 6) {
+        if (!roster.length) return [];
         return roster
           .map((st) => ({ student: st, score: scoreStudent(queryRaw, st) }))
           .filter((x) => x.score >= 0.45)
@@ -1082,12 +979,10 @@
         return r.charAt(0).toUpperCase() + r.slice(1);
       }
 
-      // Unique key to prevent accidentally adding the same student twice to one batch
       function studentKey(s) {
         return `${(s.name || "").toLowerCase()}||${(s.studentClass || "").toLowerCase()}`;
       }
 
-      // Split "Cian Murphy, Aoife Byrne and Liam Doyle" into individual name strings
       function splitNameList(namePart) {
         return (namePart || "")
           .split(/\s*(?:,|&|\band\b|\bplus\b)\s*/i)
@@ -1098,7 +993,6 @@
       function parseSentence(rawText) {
         const cleaned = rawText.trim().replace(/\s+/g, " ");
 
-        // 1. Explicit connector words: lazy match keeps "A, B and C" together before "for"
         const connectorMatch = cleaned.match(/^(.+?)\s+(?:for|because|who)\s+(.+)$/i);
         if (connectorMatch) {
           return {
@@ -1107,7 +1001,6 @@
           };
         }
 
-        // 2. Dash or colon separator (e.g. "Cian Murphy and Aoife Byrne - great teamwork")
         const dashMatch = cleaned.match(/^(.+?)\s*[-–—:]\s*(.+)$/);
         if (dashMatch) {
           return {
@@ -1116,8 +1009,7 @@
           };
         }
 
-        // 3. Name-only multi-student list (e.g. "Cian Murphy, Aoife Byrne" or "Cian Murphy and Aoife Byrne")
-        if (/[,&]|\b(?:and|plus)\b/i.test(cleaned)) {
+        if (/[,&]|\b(?:and|plus)\b/i.test(cleaned) && roster.length) {
           const parts = splitNameList(cleaned);
           const allLookLikeNames = parts.length >= 2 && parts.every((part) => {
             if (part.split(/\s+/).length > 3) return false;
@@ -1129,7 +1021,6 @@
           }
         }
 
-        // 4. Single student followed by comma + reason (e.g. "Cian Murphy, stayed back to help")
         const commaMatch = cleaned.match(/^(.+?)\s*,\s*(.+)$/);
         if (commaMatch) {
           return {
@@ -1138,9 +1029,8 @@
           };
         }
 
-        // 5. Fallback: leading 3 or 2 words match a student name directly
         const words = cleaned.split(" ");
-        if (words.length >= 3) {
+        if (words.length >= 3 && roster.length) {
           for (const len of [3, 2]) {
             if (words.length > len) {
               const remainder = words.slice(len).join(" ");
@@ -1173,122 +1063,148 @@
         return "";
       }
 
-      // -------------------------------------------------------------------
-      // 5. PREVIEW MODE SWITCHER & SCREEN ROUTING
-      // -------------------------------------------------------------------
-      function updatePreviewButtons(activeKey) {
-        document.querySelectorAll(".preview-btn").forEach((btn) => {
-          const isActive = btn.dataset.preview === activeKey;
-          btn.className = `preview-btn px-2.5 py-1.5 rounded-lg font-medium transition-colors min-h-[32px] ${
-            isActive
-              ? "bg-[#1B4FA0] text-white"
-              : btn.dataset.preview === "blocked"
-                ? "bg-slate-800 text-rose-300 hover:bg-slate-700"
-                : "bg-slate-800 text-slate-200 hover:bg-slate-700"
-          }`;
-        });
-      }
+      // -----------------------------------------------------------------------
+      // 5. AUTHENTICATION & ROLE ROUTING
+      // -----------------------------------------------------------------------
+      $("btn-google-login").addEventListener("click", async () => {
+        hideInlineAlert($("login-error"));
+        const provider = new GoogleAuthProvider();
+        provider.setCustomParameters({ hd: SCHOOL_DOMAIN });
+        try {
+          await signInWithPopup(auth, provider);
+        } catch (err) {
+          if (err.code === "auth/popup-closed-by-user" || err.code === "auth/cancelled-popup-request") return;
+          const msg = err.code === "auth/popup-blocked"
+            ? "Your browser blocked the sign-in window. Please allow pop-ups and try again."
+            : err.code === "auth/unauthorized-domain"
+              ? "This domain is not authorised in Firebase Authentication. Add it under Settings → Authorised domains."
+              : "Sign-in failed. Please try again with your @stcolmcilles.ie account.";
+          showInlineAlert($("login-error"), msg, "error");
+        }
+      });
 
-      function showTopScreen(screen) {
-        $("login-view").classList.toggle("hidden", screen !== "login");
-        $("blocked-view").classList.toggle("hidden", screen !== "blocked");
-        $("app-shell").classList.toggle("hidden", screen !== "app");
-      }
+      const handleSignOut = async () => {
+        try {
+          await signOut(auth);
+        } catch (_) {
+          showToast("Could not sign out. Please refresh the page.", "error");
+        }
+      };
+      $("btn-signout").addEventListener("click", handleSignOut);
+      $("btn-blocked-signout").addEventListener("click", handleSignOut);
 
-      function applyRole(roleKey, targetTab) {
-        const account = staffList.find((s) => s.role === roleKey) || {
-          email: roleKey + "@stcolmcilles.ie",
-          displayName: roleKey === "admin" ? "Claire Kavanagh" : roleKey === "yearHead" ? "Seán Gallagher" : "Mairéad O'Brien",
-          role: roleKey,
-          yearGroup: roleKey === "yearHead" ? "2nd Year" : "All"
+      onAuthStateChanged(auth, async (user) => {
+        if (!user) {
+          clearSensitiveState();
+          hideInlineAlert($("login-error"));
+          showTopScreen("login-view");
+          return;
+        }
+
+        const email = (user.email || "").toLowerCase();
+        const domainRegex = new RegExp(`^[^@]+@${SCHOOL_DOMAIN.replace(/\./g, "\\.")}$`);
+        if (!user.emailVerified || !domainRegex.test(email)) {
+          $("blocked-msg").textContent = `Please sign in with your verified @${SCHOOL_DOMAIN} staff account (currently signed in as ${email || "unknown account"}).`;
+          showTopScreen("blocked-view");
+          return;
+        }
+
+        let staffDoc = null;
+        try {
+          const snap = await getDoc(doc(db, "staff", email));
+          if (snap.exists()) staffDoc = snap.data();
+        } catch (err) {
+          console.warn("Staff lookup error:", err);
+        }
+
+        // Block student accounts ending in YY@stcolmcilles.ie unless overridden in staff collection
+        const looksLikeStudent = /\d{2}@stcolmcilles\.ie$/.test(email);
+        if (looksLikeStudent && !staffDoc) {
+          $("blocked-msg").textContent = `Student accounts (${email}) cannot access this staff tool.`;
+          showTopScreen("blocked-view");
+          return;
+        }
+
+        currentUser = {
+          email,
+          displayName: ((staffDoc && staffDoc.displayName) || user.displayName || emailToDisplayName(email)).slice(0, 120),
+          role: (staffDoc && staffDoc.role) || "teacher",
+          yearGroup: (staffDoc && staffDoc.yearGroup) || "All"
         };
-        currentUser = account;
-        showTopScreen("app");
-        updatePreviewButtons(roleKey);
 
-        const firstName = account.displayName.split(" ")[0];
-        $("user-display").textContent = account.displayName;
-        $("user-role-badge").textContent = account.role === "yearHead" ? "Year Head" : account.role;
+        setupUiForUser();
+        showTopScreen("app-shell");
+        await loadRoster();
+        if (currentUser.role === "yearHead" || currentUser.role === "admin") {
+          initYearHeadFilters();
+        }
+      });
+
+      function setupUiForUser() {
+        const firstName = currentUser.displayName.split(" ")[0];
+        $("user-display").textContent = currentUser.displayName;
+        $("user-role-badge").textContent =
+          currentUser.role === "yearHead" ? "Year Head" :
+          currentUser.role === "admin" ? "Admin" : "Teacher";
         $("teacher-greeting").textContent = `Hi ${firstName} — who did something great today?`;
 
-        const isYH = account.role === "yearHead" || account.role === "admin";
-        const isAdmin = account.role === "admin";
+        const isYH = currentUser.role === "yearHead" || currentUser.role === "admin";
+        const isAdmin = currentUser.role === "admin";
+
         $("nav-tabs").classList.toggle("hidden", !isYH && !isAdmin);
         $("tab-yearhead").classList.toggle("hidden", !isYH);
         $("tab-admin").classList.toggle("hidden", !isAdmin);
+        $("btn-jump-yh").classList.toggle("hidden", !isYH);
 
-        const desired = targetTab || (roleKey === "yearHead" ? "yearhead" : roleKey === "admin" ? "admin" : "nominate");
-        switchTab(desired);
+        resetTeacherFlow(false);
+        renderTagChips();
+        switchTab("nominate");
       }
 
       function switchTab(tab) {
         document.querySelectorAll(".tab-btn").forEach((b) => {
           const active = b.dataset.tab === tab;
           b.className = `tab-btn flex-1 sm:flex-none px-4 py-2 rounded-lg text-sm font-semibold transition-all min-h-[38px] ${
-            active ? "bg-white text-[#1B4FA0] shadow-sm" : "text-[#51607A] hover:text-[#172033]"
+            active ? "bg-white text-[#14533c] shadow-sm" : "text-slate-600 hover:text-slate-900"
           }`;
         });
         $("view-nominate").classList.toggle("hidden", tab !== "nominate");
         $("view-yearhead").classList.toggle("hidden", tab !== "yearhead");
         $("view-admin").classList.toggle("hidden", tab !== "admin");
 
-        if (tab === "yearhead") renderYearHeadView();
-        if (tab === "admin") renderStaffTable();
+        if (tab === "yearhead") loadYearHeadData();
+        if (tab === "admin") loadStaffList();
       }
-
-      document.querySelectorAll(".preview-btn").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const key = btn.dataset.preview;
-          if (key === "login") {
-            $("mock-sso-picker").classList.add("hidden");
-            showTopScreen("login");
-            updatePreviewButtons("login");
-          } else if (key === "blocked") {
-            showTopScreen("blocked");
-            updatePreviewButtons("blocked");
-          } else {
-            applyRole(key);
-          }
-        });
-      });
 
       document.querySelectorAll(".tab-btn").forEach((btn) => {
         btn.addEventListener("click", () => switchTab(btn.dataset.tab));
       });
 
-      $("btn-google-login").addEventListener("click", () => {
-        $("mock-sso-picker").classList.toggle("hidden");
-      });
-      document.querySelectorAll(".sso-pick").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const pick = btn.dataset.sso;
-          if (pick === "student") {
-            showTopScreen("blocked");
-            updatePreviewButtons("blocked");
+      // -----------------------------------------------------------------------
+      // 6. ROSTER LOADING & TEACHER NOMINATION FLOW
+      // -----------------------------------------------------------------------
+      async function loadRoster() {
+        hideInlineAlert($("roster-error-banner"));
+        try {
+          const snap = await getDoc(doc(db, "rosters", "current"));
+          if (snap.exists() && Array.isArray(snap.data().students)) {
+            const data = snap.data();
+            roster = data.students.map(decorateStudent);
+            const updatedStr = data.updatedAt && data.updatedAt.seconds
+              ? new Date(data.updatedAt.seconds * 1000).toLocaleDateString("en-IE")
+              : "recently";
+            $("current-roster-info").textContent = `Active roster: ${roster.length} students (updated ${updatedStr}).`;
           } else {
-            applyRole(pick, "nominate");
-            showToast(`Signed in as ${currentUser.displayName}`);
+            roster = [];
+            $("current-roster-info").textContent = "No student roster uploaded yet.";
           }
-        });
-      });
-      $("btn-signout").addEventListener("click", () => {
-        $("mock-sso-picker").classList.add("hidden");
-        showTopScreen("login");
-        updatePreviewButtons("login");
-      });
-      $("btn-blocked-signout").addEventListener("click", () => {
-        $("mock-sso-picker").classList.add("hidden");
-        showTopScreen("login");
-        updatePreviewButtons("login");
-      });
-
-      // -------------------------------------------------------------------
-      // 6. TEACHER NOMINATION WORKFLOW
-      // -------------------------------------------------------------------
-      function setRoster(rawStudents, label) {
-        roster = rawStudents.map(decorateStudent);
-        rosterUpdatedLabel = label;
-        $("current-roster-info").textContent = label;
+        } catch (err) {
+          console.error("Failed to load roster:", err);
+          roster = [];
+          $("current-roster-info").textContent = "Could not load roster.";
+          showInlineAlert($("roster-error-banner"), "Could not load the student list right now. Check your connection or contact an admin.");
+        }
+        $("roster-empty-banner").classList.toggle("hidden", roster.length > 0);
         populateClassPicker();
       }
 
@@ -1359,28 +1275,15 @@
       $("btn-open-class").addEventListener("click", () => {
         $("class-picker").classList.toggle("hidden");
       });
-
-      $("class-select").addEventListener("change", (e) => {
-        renderClassStudentList(e.target.value);
-      });
-
+      $("class-select").addEventListener("change", (e) => renderClassStudentList(e.target.value));
       $("btn-class-clear").addEventListener("click", () => {
         classPickedStudents = [];
         updateClassMultiBar();
         renderClassStudentList($("class-select").value);
       });
-
       $("btn-class-continue").addEventListener("click", () => {
         if (!classPickedStudents.length) return;
-        const entries = classPickedStudents.map((s) => ({ student: s, matchedFrom: "" }));
-        openConfirmCard(entries, "", [], []);
-      });
-
-      document.querySelectorAll(".example-chip").forEach((chip) => {
-        chip.addEventListener("click", () => {
-          $("smart-input").value = chip.dataset.example;
-          handleParse();
-        });
+        openConfirmCard(classPickedStudents.map((s) => ({ student: s, matchedFrom: "" })), "", [], []);
       });
 
       function handleParse() {
@@ -1388,6 +1291,10 @@
         const raw = $("smart-input").value.trim();
         if (!raw) {
           showInlineAlert($("input-error"), 'Type or say a student\'s name and reason, e.g. "Cian Murphy for helping a classmate".');
+          return;
+        }
+        if (!roster.length) {
+          showInlineAlert($("input-error"), "No student list is loaded yet. Please ask an admin to upload the CSV roster.");
           return;
         }
         const { namePart, reasonPart } = parseSentence(raw);
@@ -1420,7 +1327,6 @@
           showInlineAlert($("input-error"), `Couldn't find a student matching "${namePart}". Try checking the spelling or click "Or pick from a class list".`);
           return;
         }
-        lastQueryNamePart = namePart;
         openConfirmCard(matchedEntries, reasonPart, altCandidates, unmatchedNames);
       }
 
@@ -1431,7 +1337,7 @@
 
       function renderConfirmStudents() {
         if (!selectedStudents.length) {
-          resetTeacherFlow();
+          resetTeacherFlow(true);
           return;
         }
         const isMulti = selectedStudents.length > 1;
@@ -1478,8 +1384,7 @@
           `;
           wrap.querySelectorAll("[data-remove-idx]").forEach((btn) => {
             btn.addEventListener("click", () => {
-              const i = Number(btn.dataset.removeIdx);
-              selectedStudents.splice(i, 1);
+              selectedStudents.splice(Number(btn.dataset.removeIdx), 1);
               renderConfirmStudents();
               if (!$("alts-panel").classList.contains("hidden")) {
                 renderAltList($("alt-search").value.trim()
@@ -1527,8 +1432,8 @@
           const active = selectedTag === t;
           return `<button type="button" data-tag="${escapeHtml(t)}" class="tag-chip px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold border transition-colors min-h-[36px] ${
             active
-              ? "bg-[#1B4FA0] border-[#1B4FA0] text-white shadow-sm"
-              : "bg-white border-[#DCE5F2] text-[#172033] hover:border-[#1B4FA0] hover:bg-[#EBF1FA]"
+              ? "bg-[#14533c] border-[#14533c] text-white shadow-sm"
+              : "bg-white border-slate-200 text-slate-700 hover:border-emerald-600 hover:bg-emerald-50"
           }">${escapeHtml(t)}</button>`;
         }).join("");
         wrap.querySelectorAll(".tag-chip").forEach((btn) => {
@@ -1589,8 +1494,7 @@
 
       function openAltPanel(mode) {
         const panel = $("alts-panel");
-        const isSameModeOpen = !panel.classList.contains("hidden") && altPanelMode === mode;
-        if (isSameModeOpen) {
+        if (!panel.classList.contains("hidden") && altPanelMode === mode) {
           panel.classList.add("hidden");
           return;
         }
@@ -1607,21 +1511,21 @@
       $("btn-toggle-alts").addEventListener("click", () => openAltPanel("replace"));
       $("btn-add-student").addEventListener("click", () => openAltPanel("add"));
       $("btn-close-alts").addEventListener("click", () => $("alts-panel").classList.add("hidden"));
-
       $("alt-search").addEventListener("input", (e) => {
         const q = e.target.value.trim();
-        if (!q) {
-          renderAltList(lastAltCandidates);
-          return;
-        }
-        renderAltList(matchStudents(q, 8).map((m) => m.student));
+        renderAltList(q ? matchStudents(q, 8).map((m) => m.student) : lastAltCandidates);
       });
 
-      $("btn-save").addEventListener("click", () => {
+      // Atomic Firestore batch save for 1 or multiple nominated students
+      $("btn-save").addEventListener("click", async () => {
         hideInlineAlert($("confirm-error"));
-        const reason = $("confirm-reason").value.trim();
+        const reason = $("confirm-reason").value.trim().slice(0, 500);
         const date = $("confirm-date").value;
         if (!selectedStudents.length) return;
+        if (selectedStudents.length > FIRESTORE_BATCH_SIZE) {
+          showInlineAlert($("confirm-error"), `Please save up to ${FIRESTORE_BATCH_SIZE} students at a time.`);
+          return;
+        }
         if (!reason) {
           showInlineAlert($("confirm-error"), "Please add a short reason before saving.");
           $("confirm-reason").focus();
@@ -1632,36 +1536,50 @@
           return;
         }
 
-        // Save one separate nomination entry per student so Year Head totals stay accurate
-        const stamp = Date.now();
-        selectedStudents.forEach(({ student }, idx) => {
-          nominations.unshift({
-            id: `n-${stamp}-${idx}`,
-            date,
-            teacherEmail: currentUser.email,
-            teacherName: currentUser.displayName,
-            studentName: student.name,
-            studentClass: student.studentClass,
-            yearGroup: student.yearGroup,
-            tag: selectedTag || "",
-            reason
+        const btn = $("btn-save");
+        const origLabel = btn.textContent;
+        btn.disabled = true;
+        btn.textContent = "Saving…";
+
+        try {
+          const batch = writeBatch(db);
+          selectedStudents.forEach(({ student }) => {
+            const ref = doc(collection(db, "nominations"));
+            batch.set(ref, {
+              date,
+              createdAt: serverTimestamp(),
+              teacherEmail: currentUser.email,
+              teacherName: currentUser.displayName.slice(0, 120),
+              studentName: student.name.slice(0, 120),
+              studentClass: student.studentClass.slice(0, 60),
+              yearGroup: student.yearGroup.slice(0, 40),
+              tag: (selectedTag || "").slice(0, 60),
+              reason,
+              source: "live"
+            });
           });
-        });
+          await batch.commit();
 
-        const count = selectedStudents.length;
-        const namesSummary = selectedStudents
-          .map(({ student }) => `${student.name} (${student.studentClass})`)
-          .join(", ");
-
-        $("success-summary").textContent = count === 1
-          ? `${namesSummary} — "${reason}"`
-          : `Saved ${count} nominations: ${namesSummary} — "${reason}"`;
-        $("step-confirm").classList.add("hidden");
-        $("step-success").classList.remove("hidden");
-        showToast(count === 1 ? `Saved nomination for ${selectedStudents[0].student.name}` : `Saved ${count} nominations!`);
+          const count = selectedStudents.length;
+          const namesSummary = selectedStudents
+            .map(({ student }) => `${student.name} (${student.studentClass})`)
+            .join(", ");
+          $("success-summary").textContent = count === 1
+            ? `${namesSummary} — "${reason}"`
+            : `Saved ${count} nominations: ${namesSummary} — "${reason}"`;
+          $("step-confirm").classList.add("hidden");
+          $("step-success").classList.remove("hidden");
+          showToast(count === 1 ? `Saved nomination for ${selectedStudents[0].student.name}` : `Saved ${count} nominations!`);
+        } catch (err) {
+          console.error("Nomination save error:", err);
+          showInlineAlert($("confirm-error"), "Could not save nomination. Please check your connection and try again.");
+        } finally {
+          btn.disabled = false;
+          btn.textContent = origLabel;
+        }
       });
 
-      function resetTeacherFlow() {
+      function resetTeacherFlow(shouldFocus = true) {
         $("smart-input").value = "";
         $("class-picker").classList.add("hidden");
         classPickedStudents = [];
@@ -1673,25 +1591,25 @@
         $("step-confirm").classList.add("hidden");
         $("step-success").classList.add("hidden");
         $("step-input").classList.remove("hidden");
-        $("smart-input").focus();
+        if (shouldFocus) $("smart-input").focus();
       }
-      $("btn-cancel-confirm").addEventListener("click", resetTeacherFlow);
-      $("btn-nominate-another").addEventListener("click", resetTeacherFlow);
-      $("btn-jump-yh").addEventListener("click", () => {
-        applyRole("yearHead", "yearhead");
-      });
+      $("btn-cancel-confirm").addEventListener("click", () => resetTeacherFlow(true));
+      $("btn-nominate-another").addEventListener("click", () => resetTeacherFlow(true));
+      $("btn-jump-yh").addEventListener("click", () => switchTab("yearhead"));
 
-      // -------------------------------------------------------------------
-      // 7. VOICE INPUT (Browser Web Speech API + Graceful Preview Fallback)
-      // -------------------------------------------------------------------
+      // -----------------------------------------------------------------------
+      // 7. VOICE INPUT (Browser Web Speech API; auto-hidden when unsupported)
+      // -----------------------------------------------------------------------
       const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
       if (SpeechRec) {
-        $("voice-status").textContent = "Tap the mic to speak (if prompted, click Allow) — or try an example below.";
         try {
           recognition = new SpeechRec();
           recognition.lang = "en-IE";
           recognition.interimResults = true;
           recognition.continuous = false;
+
+          $("btn-mic").classList.remove("hidden");
+          $("voice-status").textContent = "Tap the mic to speak (if asked, click Allow at the top of your screen).";
 
           let finalTranscript = "";
           let userAborted = false;
@@ -1719,17 +1637,17 @@
           recognition.onerror = (event) => {
             userAborted = true;
             if (event.error === "not-allowed" || event.error === "service-not-allowed") {
-              $("voice-status").textContent = "Note: Browser preview frames often block the mic — works directly on your live Firebase site! Try an example chip below.";
+              $("voice-status").textContent = "Microphone access is blocked. Click Allow in your browser address bar, or just type.";
             } else if (event.error === "no-speech") {
               $("voice-status").textContent = "Didn't catch anything — tap the mic to try again.";
             } else {
-              $("voice-status").textContent = "Voice input stopped. You can type or tap an example below.";
+              $("voice-status").textContent = "Voice input stopped. You can type instead.";
             }
           };
 
           recognition.onend = () => {
             isListening = false;
-            $("btn-mic").classList.add("bg-[#EBF1FA]", "text-[#1B4FA0]");
+            $("btn-mic").classList.add("bg-emerald-50", "text-[#14533c]");
             $("btn-mic").classList.remove("bg-rose-600", "text-white");
             $("mic-pulse").classList.add("hidden");
             if (!userAborted && $("smart-input").value.trim()) {
@@ -1746,23 +1664,17 @@
               $("smart-input").value = "";
               try {
                 recognition.start();
-              } catch (_) {
-                $("voice-status").textContent = "Mic preview unavailable here — type or tap an example chip below.";
-              }
+              } catch (_) {}
             }
           });
         } catch (_) {
           $("btn-mic").classList.add("hidden");
         }
-      } else {
-        // Auto-hide mic on unsupported browsers (e.g. Firefox)
-        $("btn-mic").classList.add("hidden");
-        $("voice-status").textContent = "Mic button auto-hides on browsers without built-in speech support.";
       }
 
-      // -------------------------------------------------------------------
+      // -----------------------------------------------------------------------
       // 8. YEAR HEAD DASHBOARD
-      // -------------------------------------------------------------------
+      // -----------------------------------------------------------------------
       function getPresetRange(preset) {
         const now = new Date();
         const y = now.getFullYear(), m = now.getMonth();
@@ -1790,6 +1702,8 @@
         $("yh-end").value = e;
         $("yh-year-filter").innerHTML = `<option value="All">All Years</option>` +
           YEAR_ORDER.map((yr) => `<option value="${escapeHtml(yr)}">${escapeHtml(yr)}</option>`).join("");
+        $("yh-year-filter").value = currentUser.yearGroup && YEAR_ORDER.includes(currentUser.yearGroup)
+          ? currentUser.yearGroup : "All";
         $("yh-class-filter").innerHTML = `<option value="All">All Classes</option>`;
       }
 
@@ -1799,15 +1713,15 @@
             const active = b === btn;
             b.className = `preset-btn px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold border transition-colors min-h-[36px] ${
               active
-                ? "bg-[#1B4FA0] text-white border-[#1B4FA0]"
-                : "bg-white text-[#172033] border-[#DCE5F2] hover:bg-[#EBF1FA]"
+                ? "bg-[#14533c] text-white border-[#14533c]"
+                : "bg-white text-slate-700 border-slate-200 hover:bg-slate-50"
             }`;
           });
           if (btn.dataset.preset !== "custom") {
             const [s, e] = getPresetRange(btn.dataset.preset);
             $("yh-start").value = s;
             $("yh-end").value = e;
-            renderYearHeadView();
+            loadYearHeadData();
           }
         });
       });
@@ -1818,25 +1732,59 @@
             const isCustom = b.dataset.preset === "custom";
             b.className = `preset-btn px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold border transition-colors min-h-[36px] ${
               isCustom
-                ? "bg-[#1B4FA0] text-white border-[#1B4FA0]"
-                : "bg-white text-[#172033] border-[#DCE5F2] hover:bg-[#EBF1FA]"
+                ? "bg-[#14533c] text-white border-[#14533c]"
+                : "bg-white text-slate-700 border-slate-200 hover:bg-slate-50"
             }`;
           });
-          renderYearHeadView();
+          if ($("yh-start").value && $("yh-end").value && $("yh-start").value <= $("yh-end").value) {
+            loadYearHeadData();
+          }
         });
       });
+
       $("yh-year-filter").addEventListener("change", renderYearHeadView);
       $("yh-class-filter").addEventListener("change", renderYearHeadView);
       $("yh-sort").addEventListener("change", renderYearHeadView);
+      $("btn-yh-refresh").addEventListener("click", loadYearHeadData);
 
-      function getFilteredNominations() {
+      async function loadYearHeadData() {
+        hideInlineAlert($("yh-error"));
         const start = $("yh-start").value;
         const end = $("yh-end").value;
+        if (!start || !end || start > end) {
+          showInlineAlert($("yh-error"), "Please pick a valid start and end date.");
+          return;
+        }
+        $("yh-leaderboard").innerHTML = `<p class="text-sm text-slate-500 text-center py-8">Loading nominations…</p>`;
+        try {
+          const q = query(
+            collection(db, "nominations"),
+            where("date", ">=", start),
+            where("date", "<=", end),
+            orderBy("date", "desc")
+          );
+          const snap = await getDocs(q);
+          lastLoadedNominations = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+
+          const classes = [...new Set(lastLoadedNominations.map((n) => n.studentClass).filter(Boolean))]
+            .sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
+          const prevClass = $("yh-class-filter").value || "All";
+          $("yh-class-filter").innerHTML = `<option value="All">All Classes</option>` +
+            classes.map((c) => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join("");
+          $("yh-class-filter").value = classes.includes(prevClass) ? prevClass : "All";
+
+          renderYearHeadView();
+        } catch (err) {
+          console.error("Year Head load error:", err);
+          showInlineAlert($("yh-error"), "Could not load nominations. Check that your account has Year Head or Admin access.");
+          $("yh-leaderboard").innerHTML = "";
+        }
+      }
+
+      function getFilteredNominations() {
         const yr = $("yh-year-filter").value;
         const cls = $("yh-class-filter").value;
-        return nominations.filter((n) => {
-          if (start && n.date < start) return false;
-          if (end && n.date > end) return false;
+        return lastLoadedNominations.filter((n) => {
           if (yr !== "All" && n.yearGroup !== yr) return false;
           if (cls !== "All" && n.studentClass !== cls) return false;
           return true;
@@ -1844,25 +1792,13 @@
       }
 
       function renderYearHeadView() {
-        const start = $("yh-start").value;
-        const end = $("yh-end").value;
-        const inDateRange = nominations.filter((n) => (!start || n.date >= start) && (!end || n.date <= end));
-
-        // Update class dropdown options based on date range
-        const classes = [...new Set(inDateRange.map((n) => n.studentClass).filter(Boolean))]
-          .sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
-        const prevClass = $("yh-class-filter").value || "All";
-        $("yh-class-filter").innerHTML = `<option value="All">All Classes</option>` +
-          classes.map((c) => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join("");
-        $("yh-class-filter").value = classes.includes(prevClass) ? prevClass : "All";
-
         const filtered = getFilteredNominations();
         const grouped = new Map();
         const allTeachers = new Set();
 
         for (const n of filtered) {
           allTeachers.add(n.teacherEmail || n.teacherName);
-          const key = `${n.studentName.toLowerCase()}||${n.studentClass.toLowerCase()}`;
+          const key = `${(n.studentName || "").toLowerCase()}||${(n.studentClass || "").toLowerCase()}`;
           if (!grouped.has(key)) {
             grouped.set(key, {
               studentName: n.studentName,
@@ -1907,7 +1843,7 @@
           const nomLabel = row.items.length === 1 ? "1 nomination" : `${row.items.length} nominations`;
           const tLabel = row.teachers.size === 1 ? "1 teacher" : `${row.teachers.size} teachers`;
 
-          const sortedItems = [...row.items].sort((a, b) => b.date.localeCompare(a.date));
+          const sortedItems = [...row.items].sort((a, b) => (b.date || "").localeCompare(a.date || ""));
           const detailsHtml = sortedItems.map((n) => `
             <div class="py-3 border-b border-slate-200/70 last:border-b-0">
               <div class="flex flex-wrap items-center gap-2 text-xs text-slate-500 mb-1">
@@ -1948,7 +1884,6 @@
           `;
         }).join("");
 
-        // Toggle accordion details on click
         wrap.querySelectorAll(".lb-row").forEach((btn) => {
           btn.addEventListener("click", () => {
             const detail = $(`lb-detail-${btn.dataset.idx}`);
@@ -1961,10 +1896,9 @@
         });
       }
 
-      // -------------------------------------------------------------------
-      // 9. CSV EXPORT MODAL & ADMIN IMPORT HELPERS
-      // -------------------------------------------------------------------
-      // Prevent spreadsheet formula injection (=, +, -, @, tab, CR)
+      // -----------------------------------------------------------------------
+      // 9. CSV EXPORT MODAL & PARSING HELPERS
+      // -----------------------------------------------------------------------
       function csvSafeCell(value) {
         let s = String(value ?? "");
         if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;
@@ -1991,15 +1925,11 @@
         $("export-modal").classList.remove("hidden");
       });
 
-      $("btn-close-export").addEventListener("click", () => {
-        $("export-modal").classList.add("hidden");
-      });
-
+      $("btn-close-export").addEventListener("click", () => $("export-modal").classList.add("hidden"));
       $("export-modal").addEventListener("click", (e) => {
         if (e.target === $("export-modal")) $("export-modal").classList.add("hidden");
       });
 
-      // Use document.execCommand('copy') for compatibility inside sandboxed iframes
       $("btn-copy-csv").addEventListener("click", () => {
         const textarea = $("export-csv-text");
         textarea.focus();
@@ -2014,23 +1944,18 @@
 
       $("btn-download-csv").addEventListener("click", () => {
         if (!currentExportCsv) return;
-        try {
-          const blob = new Blob(["\uFEFF" + currentExportCsv], { type: "text/csv;charset=utf-8;" });
-          const url = URL.createObjectURL(blob);
-          const a = document.createElement("a");
-          a.href = url;
-          a.download = `student-of-the-month_${$("yh-start").value}_to_${$("yh-end").value}.csv`;
-          document.body.appendChild(a);
-          a.click();
-          a.remove();
-          URL.revokeObjectURL(url);
-          showToast("CSV downloaded!");
-        } catch (_) {
-          showToast("Download blocked in preview — use Copy CSV instead.", "warn");
-        }
+        const blob = new Blob(["\uFEFF" + currentExportCsv], { type: "text/csv;charset=utf-8;" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `student-of-the-month_${$("yh-start").value}_to_${$("yh-end").value}.csv`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showToast("CSV downloaded!");
       });
 
-      // Detect comma vs tab delimiter, prioritising row 5 (header row)
       function detectCsvDelimiter(text) {
         const clean = String(text || "").replace(/^\uFEFF/, "");
         const lines = clean.split(/\r?\n/);
@@ -2060,23 +1985,18 @@
         return totalTabs > totalCommas ? "\t" : ",";
       }
 
-      // RFC-4180 CSV/TSV parser preserving empty lines (so row 5 remains index 4)
+      // Preserves empty lines so row 5 remains index 4
       function parseCsvRows(text, delim = ",") {
         const clean = String(text || "").replace(/^\uFEFF/, "");
         const rows = [];
         let row = [];
         let cur = "";
         let inQuotes = false;
-
         for (let i = 0; i < clean.length; i++) {
           const ch = clean[i];
           if (ch === '"') {
-            if (inQuotes && clean[i + 1] === '"') {
-              cur += '"';
-              i++;
-            } else {
-              inQuotes = !inQuotes;
-            }
+            if (inQuotes && clean[i + 1] === '"') { cur += '"'; i++; }
+            else inQuotes = !inQuotes;
           } else if (ch === delim && !inQuotes) {
             row.push(cur.trim());
             cur = "";
@@ -2127,12 +2047,6 @@
         return "Unassigned";
       }
 
-      function formatIrishDate(iso) {
-        if (!iso || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) return "";
-        const [y, m, d] = iso.split("-");
-        return `${d}/${m}/${y}`;
-      }
-
       function validateYMD(y, m, d) {
         if (m < 1 || m > 12 || d < 1 || d > 31 || y < 1990 || y > 2100) return "";
         const dt = new Date(y, m - 1, d);
@@ -2140,27 +2054,22 @@
         return toISO(dt);
       }
 
-      // Supports ISO YYYY-MM-DD, Irish DD/MM/YYYY (with optional timestamps), and textual dates
       function parseLegacyDate(rawDate) {
         const s = String(rawDate || "").trim();
         if (!s) return "";
-
         let m = s.match(/^(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})(?:[T\s].*)?$/);
         if (m) return validateYMD(Number(m[1]), Number(m[2]), Number(m[3]));
-
         m = s.match(/^(\d{1,2})[-/.](\d{1,2})[-/.](\d{2,4})(?:\s+.*)?$/);
         if (m) {
           let y = Number(m[3]);
           if (y < 100) y += y >= 70 ? 1900 : 2000;
           return validateYMD(y, Number(m[2]), Number(m[1]));
         }
-
         const parsed = new Date(s);
         if (!Number.isNaN(parsed.getTime())) return toISO(parsed);
         return "";
       }
 
-      // Flips "Surname, Firstname" into "Firstname Surname"
       function normalizeLegacyStudentName(raw) {
         let name = String(raw || "").trim().replace(/\s+/g, " ");
         if (name.includes(",")) {
@@ -2177,7 +2086,7 @@
       function matchStaffEmail(teacherName) {
         const target = stripStaffTitle(teacherName);
         if (!target) return "";
-        const found = staffList.find((s) => stripStaffTitle(s.displayName) === target);
+        const found = staffCache.find((s) => stripStaffTitle(s.displayName) === target);
         return found ? found.email : "";
       }
 
@@ -2190,7 +2099,27 @@
         ].join("||");
       }
 
-      // Checks row 5 (index 4) first, with fallback scanning if rows 1–4 vary
+      // Deterministic document ID so duplicate legacy imports cannot overwrite or double-count
+      async function computeLegacyDocId(fp) {
+        try {
+          if (window.crypto && window.crypto.subtle) {
+            const bytes = new TextEncoder().encode(fp);
+            const hashBuf = await window.crypto.subtle.digest("SHA-256", bytes);
+            const hex = [...new Uint8Array(hashBuf)].map((b) => b.toString(16).padStart(2, "0")).join("");
+            return "leg_" + hex.slice(0, 32);
+          }
+        } catch (_) {}
+        let h1 = 0xdeadbeef, h2 = 0x41c6ce57;
+        for (let i = 0; i < fp.length; i++) {
+          const ch = fp.charCodeAt(i);
+          h1 = Math.imul(h1 ^ ch, 2654435761);
+          h2 = Math.imul(h2 ^ ch, 1597334677);
+        }
+        h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+        h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+        return "leg_" + (h1 >>> 0).toString(16).padStart(8, "0") + (h2 >>> 0).toString(16).padStart(8, "0");
+      }
+
       function findLegacyHeaderRow(rows) {
         const checkRow = (idx) => {
           const hdr = rows[idx];
@@ -2223,7 +2152,21 @@
         return null;
       }
 
-      // Admin: Student Roster CSV Uploader
+      function triggerDownload(filename, content) {
+        const blob = new Blob(["\uFEFF" + content], { type: "text/csv;charset=utf-8;" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+      }
+
+      // -----------------------------------------------------------------------
+      // 10. ADMIN: ROSTER CSV UPLOADER
+      // -----------------------------------------------------------------------
       $("btn-download-sample").addEventListener("click", () => {
         const sample = [
           "First Name,Last Name,Class,Year Group",
@@ -2234,22 +2177,8 @@
           "Oisín,Gallagher,3C,3rd Year",
           "Tadhg,Doyle,6B,6th Year"
         ].join("\r\n");
-        try {
-          const blob = new Blob(["\uFEFF" + sample], { type: "text/csv;charset=utf-8;" });
-          const url = URL.createObjectURL(blob);
-          const a = document.createElement("a");
-          a.href = url;
-          a.download = "sample-students.csv";
-          document.body.appendChild(a);
-          a.click();
-          a.remove();
-          URL.revokeObjectURL(url);
-          showToast("Downloaded sample-students.csv");
-        } catch (_) {
-          currentExportCsv = sample;
-          $("export-csv-text").value = sample;
-          $("export-modal").classList.remove("hidden");
-        }
+        triggerDownload("sample-students.csv", sample);
+        showToast("Downloaded sample-students.csv");
       });
 
       $("csv-file").addEventListener("change", async (e) => {
@@ -2298,7 +2227,11 @@
             const key = `${name.toLowerCase()}||${studentClass.toLowerCase()}`;
             if (seen.has(key)) dupes++;
             seen.add(key);
-            parsed.push({ name, studentClass, yearGroup });
+            parsed.push({
+              name: name.slice(0, 120),
+              studentClass: studentClass.slice(0, 60),
+              yearGroup: yearGroup.slice(0, 40)
+            });
           }
 
           if (!parsed.length) {
@@ -2306,11 +2239,18 @@
             return;
           }
 
+          // Count exact UTF-8 byte length (important for Irish fadas)
+          const approxBytes = new TextEncoder().encode(JSON.stringify(parsed)).length;
+          if (approxBytes > 900000) {
+            showInlineAlert($("roster-msg"), "Roster exceeds Firestore's 1 MiB single-document limit. Split by Year Group before uploading.");
+            return;
+          }
+
           pendingCsvRoster = parsed;
           const counts = {};
           parsed.forEach((s) => { counts[s.yearGroup] = (counts[s.yearGroup] || 0) + 1; });
 
-          $("csv-preview-summary").textContent = `Ready to load ${parsed.length} students`;
+          $("csv-preview-summary").textContent = `Ready to save ${parsed.length} students (~${Math.ceil(approxBytes / 1024)} KB)`;
           $("csv-preview-tags").innerHTML = Object.entries(counts)
             .sort(([a], [b]) => YEAR_ORDER.indexOf(a) - YEAR_ORDER.indexOf(b))
             .map(([yr, cnt]) => `<span class="px-2.5 py-1 rounded-full bg-white border border-emerald-200 text-[#14533c] text-xs font-semibold">${escapeHtml(yr)}: ${cnt}</span>`)
@@ -2322,22 +2262,42 @@
             hideInlineAlert($("csv-warnings"));
           }
           $("csv-preview").classList.remove("hidden");
-        } catch (_) {
+        } catch (err) {
+          console.error(err);
           showInlineAlert($("roster-msg"), "Could not read that CSV file. Please check its format.");
         }
       });
 
-      $("btn-save-roster").addEventListener("click", () => {
+      $("btn-save-roster").addEventListener("click", async () => {
         if (!pendingCsvRoster) return;
-        const count = pendingCsvRoster.length;
-        setRoster(pendingCsvRoster, `Uploaded roster loaded (${count} students)`);
-        $("csv-preview").classList.add("hidden");
-        $("csv-file").value = "";
-        pendingCsvRoster = null;
-        showInlineAlert($("roster-msg"), `Loaded ${count} students into the preview app.`, "ok");
-        showToast(`Loaded ${count} students!`);
+        const btn = $("btn-save-roster");
+        btn.disabled = true;
+        btn.textContent = "Saving…";
+        try {
+          const count = pendingCsvRoster.length;
+          await setDoc(doc(db, "rosters", "current"), {
+            students: pendingCsvRoster,
+            updatedAt: serverTimestamp(),
+            updatedBy: currentUser.email
+          });
+          $("csv-preview").classList.add("hidden");
+          $("csv-file").value = "";
+          pendingCsvRoster = null;
+          showInlineAlert($("roster-msg"), `Saved ${count} students to Firestore.`, "ok");
+          showToast(`Saved ${count} students!`);
+          await loadRoster();
+        } catch (err) {
+          console.error(err);
+          showInlineAlert($("roster-msg"), "Failed to save roster. Check your Admin permissions.");
+        } finally {
+          btn.disabled = false;
+          btn.textContent = "Save roster to school database";
+        }
       });
 
+      // -----------------------------------------------------------------------
+      // 11. ADMIN: OLD SYSTEM CSV IMPORT & MERGE (Row 5 headers, blank details ok)
+      // -----------------------------------------------------------------------
       function renderLegacyPreviewTable() {
         if (!pendingLegacyImport) return;
         const tbody = $("legacy-preview-tbody");
@@ -2375,35 +2335,18 @@
       $("btn-legacy-jump-yh").addEventListener("click", () => switchTab("yearhead"));
 
       $("btn-download-legacy-sample").addEventListener("click", () => {
+        const todayIso = toISO(new Date());
         const sample = [
           "St. Colmcille's — Positive Behaviour Export",
-          `Exported: ${formatIrishDate(toISO(new Date()))}`,
+          `Exported: ${formatIrishDate(todayIso)}`,
           "Academic Year: 2026/2027",
           "",
           "Student Name,Class,Year Group,Behaviour Type,Behaviour,Incident Date,Incident Details,Raised By",
-          `"Cian Murphy",2B,2nd Year,Positive,Commendation,"${formatIrishDate(dayInCurrentMonth(18))}","Asked brilliant follow-up questions during our climate change debate.","Mairéad O'Brien"`,
-          `"Murphy, Aoife",3A,3rd Year,Positive,Merit,"${formatIrishDate(dayInCurrentMonth(12))} 11:25","Stayed behind to help classmates finish poster boards, really positive attitude.","Brian Duffy"`,
-          `"Doyle, Liam",1A,1st Year,Positive,Good Work,"${formatIrishDate(dayInCurrentMonth(10))}","Volunteered to carry heavy boxes to the library and welcomed a new student.","Fiona Reilly"`,
-          `"Gallagher, Oisín",3C,3rd Year,Positive,Merit,"${formatIrishDate(dayInLastMonth(19))}","Worked really hard on algebra revision and explained equations to his partner.","Mr. Tom Byrne"`,
-          `"Keane, Seán",6A,6th Year,Positive,Commendation,"${formatIrishDate(dayInCurrentMonth(15))}","Led the fundraising planning meeting with great organisation and kindness.","Claire Kavanagh"`,
-          `"Quinn, Tadhg",2B,2nd Year,Positive,Merit,"${formatIrishDate(dayInCurrentMonth(7))}","","Seán Gallagher"`
+          `"Murphy, Cian",2B,2nd Year,Positive,Commendation,"${formatIrishDate(todayIso)}","Asked brilliant follow-up questions during our debate.","Mairéad O'Brien"`,
+          `"Quinn, Tadhg",2B,2nd Year,Positive,Merit,"${formatIrishDate(todayIso)}","","Seán Gallagher"`
         ].join("\r\n");
-        try {
-          const blob = new Blob(["\uFEFF" + sample], { type: "text/csv;charset=utf-8;" });
-          const url = URL.createObjectURL(blob);
-          const a = document.createElement("a");
-          a.href = url;
-          a.download = "sample-old-system-export.csv";
-          document.body.appendChild(a);
-          a.click();
-          a.remove();
-          URL.revokeObjectURL(url);
-          showToast("Downloaded sample-old-system-export.csv");
-        } catch (_) {
-          currentExportCsv = sample;
-          $("export-csv-text").value = sample;
-          $("export-modal").classList.remove("hidden");
-        }
+        triggerDownload("sample-old-system-export.csv", sample);
+        showToast("Downloaded sample-old-system-export.csv");
       });
 
       $("legacy-csv-file").addEventListener("change", async (e) => {
@@ -2415,6 +2358,9 @@
         const file = e.target.files[0];
         if (!file) return;
         try {
+          // Ensure staff list is loaded so Raised By maps to staff emails accurately
+          if (!staffCache.length) await loadStaffList();
+
           const text = await file.text();
           const delim = detectCsvDelimiter(text);
           const rows = parseCsvRows(text, delim);
@@ -2429,25 +2375,27 @@
           }
 
           const { rowIndex, cols } = found;
-          const existingKeys = new Set(nominations.map(nominationFingerprint));
-          const newRecords = [];
-          let duplicatesSkipped = 0;
+          const candidateRecords = [];
+          const seenInFile = new Set();
+          let fileDupes = 0;
           let invalidSkipped = 0;
-          let blankDetailsCount = 0;
+          let truncatedDetails = 0;
           const invalidSamples = [];
 
           for (let i = rowIndex + 1; i < rows.length; i++) {
             const r = rows[i];
             if (!r || r.every((c) => !c)) continue;
 
-            const studentName = normalizeLegacyStudentName(r[cols.studentIdx]);
+            const studentName = normalizeLegacyStudentName(r[cols.studentIdx]).slice(0, 120);
             const rawClass = cols.classIdx !== -1 ? (r[cols.classIdx] || "").trim() : "";
             const rawYear = cols.yearIdx !== -1 ? (r[cols.yearIdx] || "").trim() : "";
             const rawDate = r[cols.dateIdx] || "";
             const date = parseLegacyDate(rawDate);
             const rawDetails = cols.detailsIdx !== -1 ? (r[cols.detailsIdx] || "") : "";
-            const reason = formatReason(rawDetails.replace(/\s+/g, " "));
-            const teacherName = (r[cols.raisedByIdx] || "").trim();
+            const fullReason = formatReason(rawDetails.replace(/\s+/g, " "));
+            if (fullReason.length > 500) truncatedDetails++;
+            const reason = fullReason.slice(0, 500);
+            const teacherName = (r[cols.raisedByIdx] || "").trim().slice(0, 120);
 
             if (!studentName || !date || !teacherName) {
               invalidSkipped++;
@@ -2461,37 +2409,64 @@
               continue;
             }
 
-            // Fill missing Class/Year Group from roster if blank in the old export
             const rosterMatch = !rawClass
               ? roster.find((st) => normalizeText(st.name) === normalizeText(studentName))
               : null;
-            const studentClass = rawClass || (rosterMatch ? rosterMatch.studentClass : "Unknown");
-            const yearGroup = inferYearGroup(studentClass, rawYear || (rosterMatch ? rosterMatch.yearGroup : ""));
+            const studentClass = (rawClass || (rosterMatch ? rosterMatch.studentClass : "Unknown")).slice(0, 60);
+            const yearGroup = inferYearGroup(studentClass, rawYear || (rosterMatch ? rosterMatch.yearGroup : "")).slice(0, 40);
 
-            const record = {
+            const rec = {
               date,
-              teacherEmail: matchStaffEmail(teacherName),
+              teacherEmail: matchStaffEmail(teacherName).slice(0, 120),
               teacherName,
               studentName,
               studentClass,
               yearGroup,
-              reason: reason.slice(0, 500),
+              reason,
               source: "legacy"
             };
 
-            const fp = nominationFingerprint(record);
-            if (existingKeys.has(fp)) {
-              duplicatesSkipped++;
+            const fp = nominationFingerprint(rec);
+            if (seenInFile.has(fp)) {
+              fileDupes++;
               continue;
             }
-            existingKeys.add(fp);
-            if (!reason) blankDetailsCount++;
-            newRecords.push(record);
+            seenInFile.add(fp);
+            rec._fp = fp;
+            candidateRecords.push(rec);
           }
 
-          pendingLegacyImport = { newRecords, duplicatesSkipped, invalidSkipped, blankDetailsCount, headerRowNum: rowIndex + 1 };
+          // Query Firestore once across [minDate, maxDate] to skip already-imported records
+          let dbDupes = 0;
+          let newRecords = candidateRecords;
+          if (candidateRecords.length) {
+            showInlineAlert($("legacy-msg"), "Checking existing database records for duplicates…", "ok");
+            const datesSorted = candidateRecords.map((x) => x.date).sort();
+            const minDate = datesSorted[0];
+            const maxDate = datesSorted[datesSorted.length - 1];
+            const existingSnap = await getDocs(query(
+              collection(db, "nominations"),
+              where("date", ">=", minDate),
+              where("date", "<=", maxDate)
+            ));
+            const existingKeys = new Set();
+            existingSnap.forEach((docSnap) => existingKeys.add(nominationFingerprint(docSnap.data())));
+            hideInlineAlert($("legacy-msg"));
 
-          // Summary header
+            newRecords = candidateRecords.filter((rec) => {
+              if (existingKeys.has(rec._fp)) {
+                dbDupes++;
+                return false;
+              }
+              return true;
+            });
+          }
+
+          const duplicatesSkipped = fileDupes + dbDupes;
+          const blankDetailsCount = newRecords.filter((r) => !r.reason).length;
+
+          pendingLegacyImport = { newRecords, duplicatesSkipped, invalidSkipped, blankDetailsCount };
+
           $("legacy-preview-summary").textContent = newRecords.length
             ? `Ready to merge ${newRecords.length} new nomination${newRecords.length === 1 ? "" : "s"}`
             : "No new nominations found to merge";
@@ -2522,7 +2497,10 @@
 
           const warnings = [];
           if (!newRecords.length && duplicatesSkipped > 0) {
-            warnings.push("All valid rows in this file are already in the system — nothing new to merge.");
+            warnings.push("All valid rows in this file are already in Firestore — nothing new to merge.");
+          }
+          if (truncatedDetails > 0) {
+            warnings.push(`${truncatedDetails} row(s) had Incident Details longer than 500 characters and will be trimmed.`);
           }
           if (invalidSkipped > 0) {
             warnings.push(`${invalidSkipped} row(s) skipped due to missing/invalid fields (${invalidSamples.join("; ")}).`);
@@ -2539,54 +2517,101 @@
           renderLegacyPreviewTable();
           $("legacy-preview").classList.remove("hidden");
         } catch (err) {
-          showInlineAlert($("legacy-msg"), "Could not read that CSV file. Please check its encoding and format.");
+          console.error("Legacy CSV preview error:", err);
+          showInlineAlert($("legacy-msg"), "Could not read or check that CSV file. Please verify its format and your Admin permissions.");
         }
       });
 
-      $("btn-merge-legacy").addEventListener("click", () => {
+      $("btn-merge-legacy").addEventListener("click", async () => {
         if (!pendingLegacyImport || !pendingLegacyImport.newRecords.length) return;
+        const btn = $("btn-merge-legacy");
         const autoTag = $("legacy-autotag").checked;
-        const stamp = Date.now();
-        const added = pendingLegacyImport.newRecords.length;
+        const records = pendingLegacyImport.newRecords;
         const dupes = pendingLegacyImport.duplicatesSkipped;
+        const total = records.length;
 
-        pendingLegacyImport.newRecords.forEach((rec, idx) => {
-          nominations.unshift({
-            id: `legacy-${stamp}-${idx}`,
-            date: rec.date,
-            teacherEmail: rec.teacherEmail,
-            teacherName: rec.teacherName,
-            studentName: rec.studentName,
-            studentClass: rec.studentClass,
-            yearGroup: rec.yearGroup,
-            tag: autoTag ? suggestTag(rec.reason) : "",
-            reason: rec.reason,
-            source: "legacy"
-          });
-        });
+        btn.disabled = true;
+        $("btn-cancel-legacy").disabled = true;
 
-        resetLegacyPanel();
-        const note = dupes > 0 ? ` (${dupes} duplicate${dupes === 1 ? "" : "s"} skipped)` : "";
-        showInlineAlert($("legacy-msg"), `Merged ${added} nomination${added === 1 ? "" : "s"} into the system${note}.`, "ok");
-        $("legacy-done-actions").classList.remove("hidden");
-        showToast(`Merged ${added} old-system nomination${added === 1 ? "" : "s"}!`);
+        let committed = 0;
+        try {
+          for (let start = 0; start < total; start += FIRESTORE_BATCH_SIZE) {
+            const chunk = records.slice(start, start + FIRESTORE_BATCH_SIZE);
+            btn.textContent = `Merging ${Math.min(start + chunk.length, total)} / ${total}…`;
+            const batch = writeBatch(db);
+            for (const rec of chunk) {
+              const docId = await computeLegacyDocId(rec._fp);
+              batch.set(doc(db, "nominations", docId), {
+                date: rec.date,
+                createdAt: serverTimestamp(),
+                teacherEmail: rec.teacherEmail,
+                teacherName: rec.teacherName,
+                studentName: rec.studentName,
+                studentClass: rec.studentClass,
+                yearGroup: rec.yearGroup,
+                tag: autoTag ? suggestTag(rec.reason).slice(0, 60) : "",
+                reason: rec.reason,
+                source: "legacy"
+              });
+            }
+            await batch.commit();
+            committed += chunk.length;
+          }
+
+          resetLegacyPanel();
+          const note = dupes > 0 ? ` (${dupes} duplicate${dupes === 1 ? "" : "s"} skipped)` : "";
+          showInlineAlert($("legacy-msg"), `Merged ${committed} nomination${committed === 1 ? "" : "s"} into Firestore${note}.`, "ok");
+          $("legacy-done-actions").classList.remove("hidden");
+          showToast(`Merged ${committed} nomination${committed === 1 ? "" : "s"}!`);
+        } catch (err) {
+          console.error("Legacy merge error:", err);
+          showInlineAlert(
+            $("legacy-msg"),
+            `Merge stopped after saving ${committed} of ${total} records. Re-select the CSV to safely resume (already-saved rows will be skipped automatically).`
+          );
+        } finally {
+          btn.disabled = false;
+          $("btn-cancel-legacy").disabled = false;
+          btn.textContent = "Merge into Nominations";
+        }
       });
+
+      // -----------------------------------------------------------------------
+      // 12. ADMIN: STAFF ROLES & DISPLAY NAMES
+      // -----------------------------------------------------------------------
+      async function loadStaffList() {
+        const tbody = $("staff-tbody");
+        tbody.innerHTML = `<tr><td colspan="5" class="px-4 py-4 text-slate-500 text-sm">Loading staff list…</td></tr>`;
+        try {
+          const snap = await getDocs(collection(db, "staff"));
+          staffCache = snap.docs
+            .map((d) => ({ email: d.id, ...d.data() }))
+            .sort((a, b) => (a.displayName || a.email).localeCompare(b.displayName || b.email));
+          renderStaffTable();
+        } catch (err) {
+          console.error("Staff load error:", err);
+          tbody.innerHTML = `<tr><td colspan="5" class="px-4 py-4 text-rose-700 text-sm">Could not load staff list.</td></tr>`;
+        }
+      }
 
       function renderStaffTable() {
         const tbody = $("staff-tbody");
-        const sorted = [...staffList].sort((a, b) => a.displayName.localeCompare(b.displayName));
-        tbody.innerHTML = sorted.map((r) => {
+        if (!staffCache.length) {
+          tbody.innerHTML = `<tr><td colspan="5" class="px-4 py-4 text-slate-500 text-sm">No staff entries yet.</td></tr>`;
+          return;
+        }
+        tbody.innerHTML = staffCache.map((r) => {
           const badgeStyle =
             r.role === "admin" ? "bg-indigo-100 text-indigo-800" :
             r.role === "yearHead" ? "bg-amber-100 text-amber-800" :
             "bg-slate-100 text-slate-700";
-          const roleText = r.role === "yearHead" ? "Year Head" : r.role.charAt(0).toUpperCase() + r.role.slice(1);
+          const roleText = r.role === "yearHead" ? "Year Head" : (r.role || "teacher").charAt(0).toUpperCase() + (r.role || "teacher").slice(1);
           const isSelf = r.email === currentUser.email;
           const confirming = deleteConfirmEmail === r.email;
 
           return `
             <tr class="hover:bg-slate-50/70">
-              <td class="px-4 py-3 font-semibold text-slate-900 whitespace-nowrap">${escapeHtml(r.displayName)}</td>
+              <td class="px-4 py-3 font-semibold text-slate-900 whitespace-nowrap">${escapeHtml(r.displayName || "")}</td>
               <td class="px-4 py-3 text-slate-600 whitespace-nowrap">${escapeHtml(r.email)}</td>
               <td class="px-4 py-3 whitespace-nowrap"><span class="px-2.5 py-0.5 rounded-full text-xs font-semibold ${badgeStyle}">${escapeHtml(roleText)}</span></td>
               <td class="px-4 py-3 text-slate-600 whitespace-nowrap">${escapeHtml(r.yearGroup || "All")}</td>
@@ -2613,48 +2638,46 @@
           });
         });
         tbody.querySelectorAll("[data-confirm-del]").forEach((b) => {
-          b.addEventListener("click", () => {
+          b.addEventListener("click", async () => {
             const target = b.dataset.confirmDel;
-            staffList = staffList.filter((s) => s.email !== target);
-            deleteConfirmEmail = null;
-            renderStaffTable();
-            showToast("Staff entry removed.");
+            try {
+              await deleteDoc(doc(db, "staff", target));
+              deleteConfirmEmail = null;
+              await loadStaffList();
+              showToast("Staff entry removed.");
+            } catch (err) {
+              console.error(err);
+              showToast("Could not remove staff entry.", "error");
+            }
           });
         });
       }
 
-      $("staff-form").addEventListener("submit", (e) => {
+      $("staff-form").addEventListener("submit", async (e) => {
         e.preventDefault();
         hideInlineAlert($("staff-msg"));
         const email = $("st-email").value.trim().toLowerCase();
-        const displayName = $("st-name").value.trim();
+        const displayName = $("st-name").value.trim().slice(0, 120);
         const role = $("st-role").value;
         const yearGroup = $("st-year").value;
 
-        if (!email.endsWith(`@${SCHOOL_DOMAIN}`)) {
-          showInlineAlert($("staff-msg"), `Email must end in @${SCHOOL_DOMAIN}.`);
+        if (!new RegExp(`^[^@]+@${SCHOOL_DOMAIN.replace(/\./g, "\\.")}$`).test(email)) {
+          showInlineAlert($("staff-msg"), `Email must be a valid @${SCHOOL_DOMAIN} address.`);
           return;
         }
-        const existingIdx = staffList.findIndex((s) => s.email === email);
-        if (existingIdx !== -1) {
-          staffList[existingIdx] = { email, displayName, role, yearGroup };
-        } else {
-          staffList.push({ email, displayName, role, yearGroup });
+        try {
+          await setDoc(doc(db, "staff", email), { displayName, role, yearGroup });
+          $("st-email").value = "";
+          $("st-name").value = "";
+          showInlineAlert($("staff-msg"), `Saved ${displayName} (${role}).`, "ok");
+          showToast(`Saved ${displayName}`);
+          await loadStaffList();
+        } catch (err) {
+          console.error(err);
+          showInlineAlert($("staff-msg"), "Could not save staff entry.");
         }
-        $("st-email").value = "";
-        $("st-name").value = "";
-        showInlineAlert($("staff-msg"), `Saved ${displayName} (${role}).`, "ok");
-        renderStaffTable();
-        showToast(`Saved ${displayName}`);
       });
-
-      // -------------------------------------------------------------------
-      // 10. INITIALISE PREVIEW ON LOAD
-      // -------------------------------------------------------------------
-      setRoster(SAMPLE_ROSTER, rosterUpdatedLabel);
-      initYearHeadFilters();
-      applyRole("teacher", "nominate");
-    })();
+    }
   </script>
 </body>
 </html>
