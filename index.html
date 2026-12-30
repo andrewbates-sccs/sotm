@@ -211,20 +211,20 @@
 
           <!-- Quiet Fallback Link -->
           <div class="mt-6 text-center">
-            <button id="btn-open-class" type="button" class="text-sm font-semibold text-[#14533c] underline underline-offset-4 hover:text-[#0f402e] p-2">
+            <button id="btn-open-class" type="button" class="text-sm font-semibold text-[#1B4FA0] underline underline-offset-4 hover:text-[#143B78] p-2">
               Or pick from a class list
             </button>
           </div>
 
           <!-- Class-first Student Picker (supports multi-select across classes) -->
-          <div id="class-picker" class="hidden mt-3 bg-white border border-slate-200 rounded-2xl shadow-lg shadow-emerald-950/5 p-5">
+          <div id="class-picker" class="hidden mt-3 bg-white border border-slate-200 rounded-2xl shadow-lg shadow-blue-950/5 p-5">
             <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
               <label for="class-select" class="block text-xs font-semibold uppercase tracking-wider text-slate-500">
                 Choose a class
               </label>
               <span class="text-xs text-slate-400">Tap one or more students (even across classes)</span>
             </div>
-            <select id="class-select" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm sm:text-base focus:outline-none focus:border-[#14533c] focus:ring-2 focus:ring-emerald-900/10 min-h-[46px]"></select>
+            <select id="class-select" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm sm:text-base focus:outline-none focus:border-[#1B4FA0] focus:ring-2 focus:ring-blue-900/10 min-h-[46px]"></select>
             <div id="class-student-list" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5 mt-4 max-h-64 overflow-y-auto pr-1"></div>
             <div id="class-multi-bar" class="hidden mt-4 pt-4 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
               <div id="class-multi-count" class="text-sm text-slate-700 font-medium min-w-0"></div>
@@ -232,7 +232,7 @@
                 <button id="btn-class-clear" type="button" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-semibold transition-colors min-h-[40px]">
                   Clear
                 </button>
-                <button id="btn-class-continue" type="button" class="px-4 py-2 rounded-xl bg-[#14533c] hover:bg-[#0f402e] text-white text-xs sm:text-sm font-bold shadow-sm transition-colors min-h-[40px]">
+                <button id="btn-class-continue" type="button" class="px-4 py-2 rounded-xl bg-[#1B4FA0] hover:bg-[#143B78] text-white text-xs sm:text-sm font-bold shadow-sm transition-colors min-h-[40px]">
                   Continue
                 </button>
               </div>
@@ -241,20 +241,20 @@
         </div>
 
         <!-- Step 2: Confirmation Card -->
-        <div id="step-confirm" class="hidden mt-4 bg-white border border-slate-200 rounded-3xl shadow-xl shadow-emerald-950/5 p-5 sm:p-7">
+        <div id="step-confirm" class="hidden mt-4 bg-white border border-slate-200 rounded-3xl shadow-xl shadow-blue-950/5 p-5 sm:p-7">
           <div class="flex flex-wrap items-start justify-between gap-3 pb-5 border-b border-slate-200">
             <div class="min-w-0 flex-1">
               <!-- Single student display -->
               <div id="single-student-display">
                 <div id="phonetic-badge" class="hidden inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-xs font-semibold mb-2"></div>
                 <h2 id="confirm-student-name" class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight leading-tight">—</h2>
-                <p id="confirm-student-meta" class="text-[#14533c] font-semibold text-sm sm:text-base mt-0.5">—</p>
+                <p id="confirm-student-meta" class="text-[#1B4FA0] font-semibold text-sm sm:text-base mt-0.5">—</p>
               </div>
               <!-- Multiple students chip display -->
               <div id="multi-students-wrap" class="hidden"></div>
             </div>
             <div class="flex flex-wrap items-center gap-2 shrink-0">
-              <button id="btn-add-student" type="button" class="px-3.5 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-[#14533c] border border-emerald-200 text-xs sm:text-sm font-semibold transition-colors min-h-[40px]">
+              <button id="btn-add-student" type="button" class="px-3.5 py-2 rounded-xl bg-blue-50 hover:bg-blue-100 text-[#1B4FA0] border border-blue-200 text-xs sm:text-sm font-semibold transition-colors min-h-[40px]">
                 + Add student
               </button>
               <button id="btn-toggle-alts" type="button" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-semibold transition-colors min-h-[40px]">
@@ -278,7 +278,7 @@
                 Done
               </button>
             </div>
-            <input id="alt-search" type="text" placeholder="Type name or class (e.g. Murphy or 2B)" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#14533c] min-h-[44px]" />
+            <input id="alt-search" type="text" placeholder="Type name or class (e.g. Murphy or 2B)" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#1B4FA0] min-h-[44px]" />
             <div id="alts-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-3 max-h-52 overflow-y-auto"></div>
           </div>
 
@@ -292,7 +292,7 @@
               rows="2"
               maxlength="500"
               placeholder="One short sentence is plenty…"
-              class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm sm:text-base text-slate-900 focus:outline-none focus:border-[#14533c] focus:ring-2 focus:ring-emerald-900/10"
+              class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm sm:text-base text-slate-900 focus:outline-none focus:border-[#1B4FA0] focus:ring-2 focus:ring-blue-900/10"
             ></textarea>
           </div>
 
@@ -309,7 +309,7 @@
             <label for="confirm-date" class="block text-sm font-semibold text-slate-700 mb-1.5">
               Date of nomination
             </label>
-            <input id="confirm-date" type="date" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm sm:text-base focus:outline-none focus:border-[#14533c] min-h-[44px]" />
+            <input id="confirm-date" type="date" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm sm:text-base focus:outline-none focus:border-[#1B4FA0] min-h-[44px]" />
           </div>
 
           <div id="confirm-error" class="hidden mt-4 p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-sm"></div>
@@ -325,8 +325,8 @@
         </div>
 
         <!-- Step 3: Success Card -->
-        <div id="step-success" class="hidden mt-6 bg-white border border-emerald-200 rounded-3xl shadow-xl shadow-blue-950/5 p-8 sm:p-10 text-center">
-          <div class="w-16 h-16 rounded-full bg-[#EAF6EC] text-[#1E6B2B] flex items-center justify-center mx-auto mb-4">
+        <div id="step-success" class="hidden mt-6 bg-white border border-blue-200 rounded-3xl shadow-xl shadow-blue-950/5 p-8 sm:p-10 text-center">
+          <div class="w-16 h-16 rounded-full bg-[#EBF1FA] text-[#1B4FA0] flex items-center justify-center mx-auto mb-4">
             <svg class="w-9 h-9" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.6">
               <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
             </svg>
@@ -348,14 +348,14 @@
       <!-- VIEW 2: YEAR HEAD DASHBOARD                                       -->
       <!-- ================================================================= -->
       <section id="view-yearhead" class="hidden">
-        <div class="bg-white border border-slate-200 rounded-3xl shadow-xl shadow-emerald-950/5 p-5 sm:p-7">
+        <div class="bg-white border border-slate-200 rounded-3xl shadow-xl shadow-blue-950/5 p-5 sm:p-7">
           <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
             <div>
               <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">Nominations Overview</h2>
               <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Click any student row to inspect individual teacher remarks.</p>
             </div>
             <div class="flex items-center gap-2">
-              <button id="btn-yh-refresh" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-[#14533c] border border-emerald-200 font-semibold text-sm transition-colors min-h-[42px]">
+              <button id="btn-yh-refresh" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-blue-50 hover:bg-blue-100 text-[#1B4FA0] border border-blue-200 font-semibold text-sm transition-colors min-h-[42px]">
                 <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
                 </svg>
@@ -372,7 +372,7 @@
 
           <!-- Date Range Presets -->
           <div id="preset-row" class="flex flex-wrap gap-2 mb-4">
-            <button type="button" data-preset="thisMonth" class="preset-btn px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold border transition-colors bg-[#14533c] text-white border-[#14533c] min-h-[36px]">
+            <button type="button" data-preset="thisMonth" class="preset-btn px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold border transition-colors bg-[#1B4FA0] text-white border-[#1B4FA0] min-h-[36px]">
               This Month
             </button>
             <button type="button" data-preset="lastMonth" class="preset-btn px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold border transition-colors bg-white text-slate-700 border-slate-200 hover:bg-slate-50 min-h-[36px]">
@@ -393,23 +393,23 @@
           <div class="grid grid-cols-2 md:grid-cols-5 gap-3 items-end">
             <div>
               <label for="yh-start" class="block text-xs font-semibold text-slate-500 mb-1">From</label>
-              <input id="yh-start" type="date" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:border-[#14533c] min-h-[42px]" />
+              <input id="yh-start" type="date" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:border-[#1B4FA0] min-h-[42px]" />
             </div>
             <div>
               <label for="yh-end" class="block text-xs font-semibold text-slate-500 mb-1">To</label>
-              <input id="yh-end" type="date" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:border-[#14533c] min-h-[42px]" />
+              <input id="yh-end" type="date" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:border-[#1B4FA0] min-h-[42px]" />
             </div>
             <div>
               <label for="yh-year-filter" class="block text-xs font-semibold text-slate-500 mb-1">Year Group</label>
-              <select id="yh-year-filter" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm focus:outline-none focus:border-[#14533c] min-h-[42px]"></select>
+              <select id="yh-year-filter" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm focus:outline-none focus:border-[#1B4FA0] min-h-[42px]"></select>
             </div>
             <div>
               <label for="yh-class-filter" class="block text-xs font-semibold text-slate-500 mb-1">Class</label>
-              <select id="yh-class-filter" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm focus:outline-none focus:border-[#14533c] min-h-[42px]"></select>
+              <select id="yh-class-filter" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm focus:outline-none focus:border-[#1B4FA0] min-h-[42px]"></select>
             </div>
             <div class="col-span-2 md:col-span-1">
               <label for="yh-sort" class="block text-xs font-semibold text-slate-500 mb-1">Sort by</label>
-              <select id="yh-sort" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm focus:outline-none focus:border-[#14533c] min-h-[42px]">
+              <select id="yh-sort" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm focus:outline-none focus:border-[#1B4FA0] min-h-[42px]">
                 <option value="most">Most nominations</option>
                 <option value="teachers">Most unique teachers</option>
                 <option value="name">Student name (A–Z)</option>
@@ -419,8 +419,8 @@
 
           <!-- KPI Strip -->
           <div class="grid grid-cols-3 gap-3 my-6">
-            <div class="rounded-2xl bg-emerald-50/80 border border-emerald-100 p-3.5 sm:p-4 text-center">
-              <div id="stat-total" class="text-2xl sm:text-3xl font-extrabold text-[#14533c]">0</div>
+            <div class="rounded-2xl bg-blue-50/80 border border-blue-100 p-3.5 sm:p-4 text-center">
+              <div id="stat-total" class="text-2xl sm:text-3xl font-extrabold text-[#1B4FA0]">0</div>
               <div class="text-[11px] sm:text-xs font-semibold text-slate-600 mt-0.5">Nominations</div>
             </div>
             <div class="rounded-2xl bg-slate-50 border border-slate-200/70 p-3.5 sm:p-4 text-center">
@@ -444,7 +444,7 @@
       <section id="view-admin" class="hidden space-y-6">
 
         <!-- 1. Roster CSV Uploader -->
-        <div class="bg-white border border-slate-200 rounded-3xl shadow-xl shadow-emerald-950/5 p-5 sm:p-7">
+        <div class="bg-white border border-slate-200 rounded-3xl shadow-xl shadow-blue-950/5 p-5 sm:p-7">
           <div class="flex flex-wrap items-start justify-between gap-3">
             <div>
               <h2 class="text-xl font-extrabold text-slate-900 tracking-tight">Upload Student Roster (CSV)</h2>
@@ -457,9 +457,9 @@
             </button>
           </div>
 
-          <p id="current-roster-info" class="text-sm font-semibold text-[#14533c] mt-4 mb-3"></p>
+          <p id="current-roster-info" class="text-sm font-semibold text-[#1B4FA0] mt-4 mb-3"></p>
 
-          <label for="csv-file" class="flex flex-col items-center justify-center border-2 border-dashed border-slate-300 hover:border-[#14533c] hover:bg-emerald-50/40 rounded-2xl p-6 cursor-pointer transition-colors text-center">
+          <label for="csv-file" class="flex flex-col items-center justify-center border-2 border-dashed border-slate-300 hover:border-[#1B4FA0] hover:bg-blue-50/40 rounded-2xl p-6 cursor-pointer transition-colors text-center">
             <svg class="w-8 h-8 text-slate-400 mb-2" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
               <path stroke-linecap="round" stroke-linejoin="round" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
             </svg>
@@ -468,11 +468,11 @@
             <input id="csv-file" type="file" accept=".csv,.tsv,text/csv,text/tab-separated-values" class="hidden" />
           </label>
 
-          <div id="csv-preview" class="hidden mt-4 p-4 rounded-2xl bg-emerald-50/60 border border-emerald-200">
+          <div id="csv-preview" class="hidden mt-4 p-4 rounded-2xl bg-blue-50/60 border border-blue-200">
             <div id="csv-preview-summary" class="font-semibold text-slate-900 text-sm"></div>
             <div id="csv-preview-tags" class="flex flex-wrap gap-2 mt-2.5"></div>
             <div id="csv-warnings" class="hidden mt-3 p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-xs sm:text-sm"></div>
-            <button id="btn-save-roster" type="button" class="mt-4 px-5 py-2.5 rounded-xl bg-[#14533c] hover:bg-[#0f402e] disabled:opacity-50 text-white font-semibold text-sm shadow-sm transition-colors min-h-[44px]">
+            <button id="btn-save-roster" type="button" class="mt-4 px-5 py-2.5 rounded-xl bg-[#1B4FA0] hover:bg-[#143B78] disabled:opacity-50 text-white font-semibold text-sm shadow-sm transition-colors min-h-[44px]">
               Save roster to school database
             </button>
           </div>
@@ -480,7 +480,7 @@
         </div>
 
         <!-- 2. Old System CSV Import & Merge -->
-        <div class="bg-white border border-slate-200 rounded-3xl shadow-xl shadow-emerald-950/5 p-5 sm:p-7">
+        <div class="bg-white border border-slate-200 rounded-3xl shadow-xl shadow-blue-950/5 p-5 sm:p-7">
           <div class="flex flex-wrap items-start justify-between gap-3">
             <div>
               <h2 class="text-xl font-extrabold text-slate-900 tracking-tight">Import &amp; Merge Old System Data (CSV)</h2>
@@ -493,7 +493,7 @@
             </button>
           </div>
 
-          <label for="legacy-csv-file" class="mt-4 flex flex-col items-center justify-center border-2 border-dashed border-slate-300 hover:border-[#14533c] hover:bg-emerald-50/40 rounded-2xl p-6 cursor-pointer transition-colors text-center">
+          <label for="legacy-csv-file" class="mt-4 flex flex-col items-center justify-center border-2 border-dashed border-slate-300 hover:border-[#1B4FA0] hover:bg-blue-50/40 rounded-2xl p-6 cursor-pointer transition-colors text-center">
             <svg class="w-8 h-8 text-slate-400 mb-2" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
               <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M12 4v12m0-12l-4 4m4-4l4 4" />
             </svg>
@@ -531,12 +531,12 @@
             </div>
 
             <label class="mt-4 inline-flex items-center gap-2 text-xs sm:text-sm text-slate-700 cursor-pointer select-none">
-              <input id="legacy-autotag" type="checkbox" class="w-4 h-4 rounded border-slate-300 text-[#14533c] focus:ring-[#14533c]" />
+              <input id="legacy-autotag" type="checkbox" class="w-4 h-4 rounded border-slate-300 text-[#1B4FA0] focus:ring-[#1B4FA0]" />
               Auto-suggest quick tags from Incident Details
             </label>
 
             <div class="mt-4 flex flex-wrap items-center gap-2.5">
-              <button id="btn-merge-legacy" type="button" class="px-5 py-2.5 rounded-xl bg-[#14533c] hover:bg-[#0f402e] disabled:opacity-50 disabled:cursor-not-allowed text-white font-semibold text-sm shadow-sm transition-colors min-h-[44px]">
+              <button id="btn-merge-legacy" type="button" class="px-5 py-2.5 rounded-xl bg-[#1B4FA0] hover:bg-[#143B78] disabled:opacity-50 disabled:cursor-not-allowed text-white font-semibold text-sm shadow-sm transition-colors min-h-[44px]">
                 Merge into Nominations
               </button>
               <button id="btn-cancel-legacy" type="button" class="px-4 py-2.5 rounded-xl bg-white border border-slate-300 hover:bg-slate-100 text-slate-700 font-semibold text-sm transition-colors min-h-[44px]">
@@ -547,14 +547,27 @@
 
           <div id="legacy-msg" class="hidden mt-3 p-3 rounded-xl text-sm"></div>
           <div id="legacy-done-actions" class="hidden mt-3">
-            <button id="btn-legacy-jump-yh" type="button" class="text-sm font-semibold text-[#14533c] underline underline-offset-4 hover:text-[#0f402e]">
+            <button id="btn-legacy-jump-yh" type="button" class="text-sm font-semibold text-[#1B4FA0] underline underline-offset-4 hover:text-[#143B78]">
               Open Year Head dashboard to view merged nominations
             </button>
           </div>
         </div>
 
+        <!-- Delete non-imported nominations -->
+        <div class="bg-white border border-rose-200 rounded-3xl p-5 sm:p-7">
+          <h2 class="text-xl font-extrabold text-slate-900">Delete Test Data</h2>
+          <p class="text-sm text-slate-600 mt-1">Permanently deletes nominations entered in the app within these dates (inclusive). Imported records are kept.</p>
+          <div class="flex flex-wrap items-end gap-3 mt-4">
+            <label class="text-xs font-semibold text-slate-500">From<input id="del-start" type="date" class="block mt-1 rounded-xl border border-slate-300 px-3 py-2 text-sm min-h-[42px]" /></label>
+            <label class="text-xs font-semibold text-slate-500">To<input id="del-end" type="date" class="block mt-1 rounded-xl border border-slate-300 px-3 py-2 text-sm min-h-[42px]" /></label>
+            <button id="btn-del-find" type="button" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-sm font-semibold min-h-[42px]">Check how many</button>
+            <button id="btn-del-confirm" type="button" class="hidden px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-bold min-h-[42px]"></button>
+          </div>
+          <div id="del-msg" class="hidden mt-3 p-3 rounded-xl text-sm"></div>
+        </div>
+
         <!-- 3. Staff Roles & Display Names -->
-        <div class="bg-white border border-slate-200 rounded-3xl shadow-xl shadow-emerald-950/5 p-5 sm:p-7">
+        <div class="bg-white border border-slate-200 rounded-3xl shadow-xl shadow-blue-950/5 p-5 sm:p-7">
           <h2 class="text-xl font-extrabold text-slate-900 tracking-tight">Staff Roles &amp; Display Names</h2>
           <p class="text-sm text-slate-600 mt-1">
             Regular teachers can nominate automatically once signed in. Add entries here to grant <strong>Year Head</strong> or <strong>Admin</strong> access, fix display names (e.g. O'Brien), or allow an edge-case staff email ending in two digits.
@@ -563,15 +576,15 @@
           <form id="staff-form" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 mt-5 items-end">
             <div class="sm:col-span-2 lg:col-span-1">
               <label for="st-email" class="block text-xs font-semibold text-slate-500 mb-1">Staff email</label>
-              <input id="st-email" type="email" required placeholder="name@stcolmcilles.ie" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:border-[#14533c] min-h-[42px]" />
+              <input id="st-email" type="email" required placeholder="name@stcolmcilles.ie" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:border-[#1B4FA0] min-h-[42px]" />
             </div>
             <div>
               <label for="st-name" class="block text-xs font-semibold text-slate-500 mb-1">Display name</label>
-              <input id="st-name" type="text" required placeholder="e.g. Mairéad O'Brien" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:border-[#14533c] min-h-[42px]" />
+              <input id="st-name" type="text" required placeholder="e.g. Mairéad O'Brien" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:border-[#1B4FA0] min-h-[42px]" />
             </div>
             <div>
               <label for="st-role" class="block text-xs font-semibold text-slate-500 mb-1">Role</label>
-              <select id="st-role" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm focus:outline-none focus:border-[#14533c] min-h-[42px]">
+              <select id="st-role" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm focus:outline-none focus:border-[#1B4FA0] min-h-[42px]">
                 <option value="teacher">Teacher</option>
                 <option value="yearHead">Year Head</option>
                 <option value="admin">Admin</option>
@@ -580,7 +593,7 @@
             </div>
             <div>
               <label for="st-year" class="block text-xs font-semibold text-slate-500 mb-1">Default year</label>
-              <select id="st-year" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm focus:outline-none focus:border-[#14533c] min-h-[42px]">
+              <select id="st-year" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm focus:outline-none focus:border-[#1B4FA0] min-h-[42px]">
                 <option value="All">All</option>
                 <option value="1st Year">1st Year</option>
                 <option value="2nd Year">2nd Year</option>
@@ -590,7 +603,7 @@
                 <option value="6th Year">6th Year</option>
               </select>
             </div>
-            <button type="submit" class="w-full min-h-[42px] px-4 py-2 rounded-xl bg-[#14533c] hover:bg-[#0f402e] text-white font-semibold text-sm shadow-sm transition-colors">
+            <button type="submit" class="w-full min-h-[42px] px-4 py-2 rounded-xl bg-[#1B4FA0] hover:bg-[#143B78] text-white font-semibold text-sm shadow-sm transition-colors">
               Save staff
             </button>
           </form>
@@ -635,7 +648,7 @@
         <button id="btn-copy-csv" type="button" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold text-sm min-h-[42px]">
           Copy CSV
         </button>
-        <button id="btn-download-csv" type="button" class="px-4 py-2.5 rounded-xl bg-[#14533c] hover:bg-[#0f402e] text-white font-semibold text-sm min-h-[42px]">
+        <button id="btn-download-csv" type="button" class="px-4 py-2.5 rounded-xl bg-[#1B4FA0] hover:bg-[#143B78] text-white font-semibold text-sm min-h-[42px]">
           Download .csv
         </button>
       </div>
@@ -763,7 +776,7 @@
 
       function showToast(message, kind = "ok") {
         const colors = {
-          ok: "bg-[#14533c] text-white",
+          ok: "bg-[#1B4FA0] text-white",
           warn: "bg-amber-700 text-white",
           error: "bg-rose-700 text-white"
         };
@@ -781,7 +794,7 @@
         const styles = {
           error: "bg-rose-50 border border-rose-200 text-rose-800",
           warn: "bg-amber-50 border border-amber-200 text-amber-900",
-          ok: "bg-emerald-50 border border-emerald-200 text-emerald-800"
+          ok: "bg-blue-50 border border-blue-200 text-blue-800"
         };
         el.className = `mt-3 p-3 rounded-xl text-sm ${styles[kind] || styles.error}`;
         el.textContent = msg;
@@ -815,6 +828,8 @@
         $("class-student-list").innerHTML = "";
         $("smart-input").value = "";
         $("export-csv-text").value = "";
+        $("del-msg").classList.add("hidden");
+        $("btn-del-confirm").classList.add("hidden");
       }
 
       // -----------------------------------------------------------------------
@@ -1175,7 +1190,7 @@
         document.querySelectorAll(".tab-btn").forEach((b) => {
           const active = b.dataset.tab === tab;
           b.className = `tab-btn flex-1 sm:flex-none px-4 py-2 rounded-lg text-sm font-semibold transition-all min-h-[38px] ${
-            active ? "bg-white text-[#14533c] shadow-sm" : "text-slate-600 hover:text-slate-900"
+            active ? "bg-white text-[#1B4FA0] shadow-sm" : "text-slate-600 hover:text-slate-900"
           }`;
         });
         $("view-nominate").classList.toggle("hidden", tab !== "nominate");
@@ -1254,15 +1269,15 @@
             <button type="button" data-name="${escapeHtml(s.name)}" data-cls="${escapeHtml(s.studentClass)}"
               class="student-chip flex items-center justify-between gap-2 text-left p-3 rounded-xl border transition-all min-h-[52px] ${
                 isPicked
-                  ? "border-[#14533c] bg-emerald-50 ring-1 ring-[#14533c]"
-                  : "border-slate-200 bg-white hover:border-[#14533c] hover:bg-emerald-50/60"
+                  ? "border-[#1B4FA0] bg-blue-50 ring-1 ring-[#1B4FA0]"
+                  : "border-slate-200 bg-white hover:border-[#1B4FA0] hover:bg-blue-50/60"
               }">
               <div class="min-w-0">
                 <div class="font-semibold text-sm text-slate-900 truncate">${escapeHtml(s.name)}</div>
                 <div class="text-xs text-slate-500">${escapeHtml(s.studentClass)} · ${escapeHtml(s.yearGroup)}</div>
               </div>
               <span class="w-5 h-5 rounded-full shrink-0 flex items-center justify-center text-xs font-bold ${
-                isPicked ? "bg-[#14533c] text-white" : "border border-slate-300 text-transparent"
+                isPicked ? "bg-[#1B4FA0] text-white" : "border border-slate-300 text-transparent"
               }">✓</span>
             </button>
           `;
@@ -1380,7 +1395,7 @@
         } else {
           const wrap = $("multi-students-wrap");
           wrap.innerHTML = `
-            <p class="text-xs font-semibold uppercase tracking-wider text-[#14533c] mb-2.5">
+            <p class="text-xs font-semibold uppercase tracking-wider text-[#1B4FA0] mb-2.5">
               ${selectedStudents.length} students selected · each gets their own nomination
             </p>
             <div class="flex flex-wrap gap-2">
@@ -1389,12 +1404,12 @@
                   ? ` <span class="text-[11px] font-medium text-amber-700">(from "${escapeHtml(entry.matchedFrom)}")</span>`
                   : "";
                 return `
-                  <span class="inline-flex items-center gap-1.5 pl-3 pr-1.5 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-sm text-slate-900">
+                  <span class="inline-flex items-center gap-1.5 pl-3 pr-1.5 py-1.5 rounded-full bg-blue-50 border border-blue-200 text-sm text-slate-900">
                     <strong class="font-semibold">${escapeHtml(entry.student.name)}</strong>
-                    <span class="text-xs text-[#14533c] font-medium">${escapeHtml(entry.student.studentClass)}</span>
+                    <span class="text-xs text-[#1B4FA0] font-medium">${escapeHtml(entry.student.studentClass)}</span>
                     ${phoneticNote}
                     <button type="button" data-remove-idx="${idx}" aria-label="Remove ${escapeHtml(entry.student.name)}"
-                      class="w-6 h-6 rounded-full hover:bg-emerald-200/80 text-slate-500 hover:text-slate-900 flex items-center justify-center text-sm font-bold leading-none transition-colors">
+                      class="w-6 h-6 rounded-full hover:bg-blue-200/80 text-slate-500 hover:text-slate-900 flex items-center justify-center text-sm font-bold leading-none transition-colors">
                       ×
                     </button>
                   </span>
@@ -1479,8 +1494,8 @@
           const active = selectedTag === t;
           return `<button type="button" data-tag="${escapeHtml(t)}" class="tag-chip px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold border transition-colors min-h-[36px] ${
             active
-              ? "bg-[#14533c] border-[#14533c] text-white shadow-sm"
-              : "bg-white border-slate-200 text-slate-700 hover:border-emerald-600 hover:bg-emerald-50"
+              ? "bg-[#1B4FA0] border-[#1B4FA0] text-white shadow-sm"
+              : "bg-white border-slate-200 text-slate-700 hover:border-blue-600 hover:bg-blue-50"
           }">${escapeHtml(t)}</button>`;
         }).join("");
         wrap.querySelectorAll(".tag-chip").forEach((btn) => {
@@ -1505,14 +1520,14 @@
             <button type="button" data-name="${escapeHtml(s.name)}" data-cls="${escapeHtml(s.studentClass)}" ${isAlready ? "disabled" : ""}
               class="alt-chip flex items-center justify-between gap-2 text-left p-2.5 rounded-xl border transition-colors ${
                 isAlready
-                  ? "border-emerald-200 bg-emerald-50/70 opacity-75 cursor-default"
-                  : "border-slate-200 bg-white hover:border-[#14533c] hover:bg-emerald-50"
+                  ? "border-blue-200 bg-blue-50/70 opacity-75 cursor-default"
+                  : "border-slate-200 bg-white hover:border-[#1B4FA0] hover:bg-blue-50"
               }">
               <div class="min-w-0">
                 <div class="font-semibold text-sm text-slate-900 truncate">${escapeHtml(s.name)}</div>
                 <div class="text-xs text-slate-500">${escapeHtml(s.studentClass)} · ${escapeHtml(s.yearGroup)}</div>
               </div>
-              ${isAlready ? `<span class="text-[11px] font-semibold text-[#14533c] shrink-0">Added ✓</span>` : ""}
+              ${isAlready ? `<span class="text-[11px] font-semibold text-[#1B4FA0] shrink-0">Added ✓</span>` : ""}
             </button>
           `;
         }).join("");
@@ -1671,7 +1686,7 @@
             isListening = true;
             finalTranscript = "";
             userAborted = false;
-            $("btn-mic").classList.remove("bg-emerald-50", "text-[#14533c]");
+            $("btn-mic").classList.remove("bg-[#EBF1FA]", "text-[#1B4FA0]");
             $("btn-mic").classList.add("bg-rose-600", "text-white");
             $("mic-pulse").classList.remove("hidden");
             $("voice-status").textContent = 'Listening… try "Cian Murphy for helping a classmate"';
@@ -1700,7 +1715,7 @@
 
           recognition.onend = () => {
             isListening = false;
-            $("btn-mic").classList.add("bg-emerald-50", "text-[#14533c]");
+            $("btn-mic").classList.add("bg-[#EBF1FA]", "text-[#1B4FA0]");
             $("btn-mic").classList.remove("bg-rose-600", "text-white");
             $("mic-pulse").classList.add("hidden");
             if (!userAborted && $("smart-input").value.trim()) {
@@ -1767,7 +1782,7 @@
             const active = b === btn;
             b.className = `preset-btn px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold border transition-colors min-h-[36px] ${
               active
-                ? "bg-[#14533c] text-white border-[#14533c]"
+                ? "bg-[#1B4FA0] text-white border-[#1B4FA0]"
                 : "bg-white text-slate-700 border-slate-200 hover:bg-slate-50"
             }`;
           });
@@ -1786,7 +1801,7 @@
             const isCustom = b.dataset.preset === "custom";
             b.className = `preset-btn px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold border transition-colors min-h-[36px] ${
               isCustom
-                ? "bg-[#14533c] text-white border-[#14533c]"
+                ? "bg-[#1B4FA0] text-white border-[#1B4FA0]"
                 : "bg-white text-slate-700 border-slate-200 hover:bg-slate-50"
             }`;
           });
@@ -1893,7 +1908,7 @@
             idx === 0 ? "bg-amber-100 text-amber-800 border border-amber-200" :
             idx === 1 ? "bg-slate-200 text-slate-700 border border-slate-300" :
             idx === 2 ? "bg-orange-100 text-orange-800 border border-orange-200" :
-            "bg-emerald-50 text-[#14533c]";
+            "bg-blue-50 text-[#1B4FA0]";
           const nomLabel = row.items.length === 1 ? "1 nomination" : `${row.items.length} nominations`;
           const tLabel = row.teachers.size === 1 ? "1 teacher" : `${row.teachers.size} teachers`;
 
@@ -1904,7 +1919,7 @@
                 <strong class="text-slate-800">${escapeHtml(n.teacherName)}</strong>
                 <span>·</span>
                 <span>${escapeHtml(formatDisplayDate(n.date))}</span>
-                ${n.tag ? `<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-[#14533c] font-semibold">${escapeHtml(n.tag)}</span>` : ""}
+                ${n.tag ? `<span class="px-2 py-0.5 rounded-full bg-blue-100 text-[#1B4FA0] font-semibold">${escapeHtml(n.tag)}</span>` : ""}
                 ${n.source === "legacy" ? `<span class="px-2 py-0.5 rounded-full bg-slate-200/80 text-slate-600 font-medium">Imported</span>` : ""}
               </div>
               <p class="text-sm text-slate-800">${n.reason ? escapeHtml(n.reason) : `<span class="text-slate-400 italic">No details recorded</span>`}</p>
@@ -1924,7 +1939,7 @@
                   </div>
                 </div>
                 <div class="flex items-center gap-2 shrink-0 flex-wrap justify-end">
-                  <span class="px-2.5 py-1 rounded-full bg-emerald-100 text-[#14533c] text-xs font-semibold whitespace-nowrap">${nomLabel}</span>
+                  <span class="px-2.5 py-1 rounded-full bg-blue-100 text-[#1B4FA0] text-xs font-semibold whitespace-nowrap">${nomLabel}</span>
                   <span class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-600 text-xs font-medium whitespace-nowrap hidden sm:inline-block">${tLabel}</span>
                   <svg class="lb-chevron w-4 h-4 text-slate-400 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
@@ -2307,7 +2322,7 @@
           $("csv-preview-summary").textContent = `Ready to save ${parsed.length} students (~${Math.ceil(approxBytes / 1024)} KB)`;
           $("csv-preview-tags").innerHTML = Object.entries(counts)
             .sort(([a], [b]) => YEAR_ORDER.indexOf(a) - YEAR_ORDER.indexOf(b))
-            .map(([yr, cnt]) => `<span class="px-2.5 py-1 rounded-full bg-white border border-emerald-200 text-[#14533c] text-xs font-semibold">${escapeHtml(yr)}: ${cnt}</span>`)
+            .map(([yr, cnt]) => `<span class="px-2.5 py-1 rounded-full bg-white border border-blue-200 text-[#1B4FA0] text-xs font-semibold">${escapeHtml(yr)}: ${cnt}</span>`)
             .join("");
 
           if (dupes > 0) {
@@ -2367,7 +2382,7 @@
               <td class="px-3 py-2 text-slate-600 whitespace-nowrap">${escapeHtml(r.studentClass)} · ${escapeHtml(r.yearGroup)}</td>
               <td class="px-3 py-2 text-slate-700 whitespace-nowrap">${escapeHtml(r.teacherName)}</td>
               <td class="px-3 py-2 text-slate-700 max-w-[260px] truncate" title="${escapeHtml(r.reason || "No details recorded")}">${r.reason ? escapeHtml(r.reason) : `<span class="text-slate-400 italic">No details recorded</span>`}</td>
-              <td class="px-3 py-2 whitespace-nowrap">${tag ? `<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-[#14533c] font-semibold">${escapeHtml(tag)}</span>` : `<span class="text-slate-400">—</span>`}</td>
+              <td class="px-3 py-2 whitespace-nowrap">${tag ? `<span class="px-2 py-0.5 rounded-full bg-blue-100 text-[#1B4FA0] font-semibold">${escapeHtml(tag)}</span>` : `<span class="text-slate-400">—</span>`}</td>
             </tr>
           `;
         }).join("");
@@ -2546,7 +2561,7 @@
           newRecords.forEach((rec) => { counts[rec.yearGroup] = (counts[rec.yearGroup] || 0) + 1; });
           $("legacy-preview-tags").innerHTML = Object.entries(counts)
             .sort(([a], [b]) => YEAR_ORDER.indexOf(a) - YEAR_ORDER.indexOf(b))
-            .map(([yr, cnt]) => `<span class="px-2.5 py-1 rounded-full bg-white border border-emerald-200 text-[#14533c] text-xs font-semibold">${escapeHtml(yr)}: ${cnt}</span>`)
+            .map(([yr, cnt]) => `<span class="px-2.5 py-1 rounded-full bg-white border border-blue-200 text-[#1B4FA0] text-xs font-semibold">${escapeHtml(yr)}: ${cnt}</span>`)
             .join("");
 
           const warnings = [];
@@ -2627,6 +2642,72 @@
           btn.disabled = false;
           $("btn-cancel-legacy").disabled = false;
           btn.textContent = "Merge into Nominations";
+        }
+      });
+
+      // -----------------------------------------------------------------------
+      // DELETE NON-IMPORTED NOMINATIONS BY DATE RANGE
+      // -----------------------------------------------------------------------
+      let pendingDelete = [];
+
+      function resetDelete() {
+        pendingDelete = [];
+        $("btn-del-confirm").classList.add("hidden");
+        hideInlineAlert($("del-msg"));
+      }
+      $("del-start").addEventListener("input", resetDelete);
+      $("del-end").addEventListener("input", resetDelete);
+
+      $("btn-del-find").addEventListener("click", async () => {
+        resetDelete();
+        const start = $("del-start").value;
+        const end = $("del-end").value;
+        if (!start || !end || start > end) {
+          showInlineAlert($("del-msg"), "Please pick a valid start and end date.");
+          return;
+        }
+        try {
+          const snap = await getDocs(query(
+            collection(db, "nominations"),
+            where("date", ">=", start),
+            where("date", "<=", end)
+          ));
+          // Ignore the result if the dates were changed while loading
+          if ($("del-start").value !== start || $("del-end").value !== end) return;
+          pendingDelete = snap.docs.filter((d) => d.data().source !== "legacy").map((d) => d.ref);
+          const n = pendingDelete.length;
+          showInlineAlert($("del-msg"), `${n} non-imported nomination(s) dated ${formatDisplayDate(start)} to ${formatDisplayDate(end)}.`, "warn");
+          $("btn-del-confirm").textContent = `Permanently delete ${n}`;
+          $("btn-del-confirm").classList.toggle("hidden", n === 0);
+        } catch (err) {
+          console.error(err);
+          showInlineAlert($("del-msg"), "Could not check nominations. Check your Admin permissions.");
+        }
+      });
+
+      $("btn-del-confirm").addEventListener("click", async () => {
+        const refs = pendingDelete;
+        const btn = $("btn-del-confirm");
+        if (!refs.length) return;
+        btn.disabled = true;
+        btn.textContent = "Deleting…";
+        let done = 0;
+        try {
+          for (let i = 0; i < refs.length; i += FIRESTORE_BATCH_SIZE) {
+            const chunk = refs.slice(i, i + FIRESTORE_BATCH_SIZE);
+            const batch = writeBatch(db);
+            chunk.forEach((ref) => batch.delete(ref));
+            await batch.commit();
+            done += chunk.length;
+          }
+          resetDelete();
+          showInlineAlert($("del-msg"), `Deleted ${done} nomination(s).`, "ok");
+        } catch (err) {
+          console.error(err);
+          resetDelete();
+          showInlineAlert($("del-msg"), `Stopped after deleting ${done} of ${refs.length}. Check again to delete the rest.`);
+        } finally {
+          btn.disabled = false;
         }
       });
 
