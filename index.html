@@ -266,6 +266,8 @@
           <!-- Warning if part of a multi-name phrase was unmatched -->
           <div id="unmatched-warning" class="hidden mt-4 p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs sm:text-sm"></div>
 
+          <div id="choice-list"></div>
+
           <!-- Alternative matches / Add-student search panel -->
           <div id="alts-panel" class="hidden mt-4 p-4 rounded-2xl bg-slate-50 border border-slate-200">
             <div class="flex items-center justify-between gap-2 mb-2">
@@ -573,6 +575,7 @@
                 <option value="teacher">Teacher</option>
                 <option value="yearHead">Year Head</option>
                 <option value="admin">Admin</option>
+                <option value="disabled">No access (left school)</option>
               </select>
             </div>
             <div>
@@ -708,6 +711,7 @@
       let altPanelMode = "replace";  // "replace" | "add"
       let lastAltCandidates = [];
       let selectedTag = "";
+      let pendingChoices = [];       // Names the teacher still needs to pick
       let pendingCsvRoster = null;
       let pendingLegacyImport = null;
       let currentExportCsv = "";
@@ -1001,7 +1005,7 @@
           };
         }
 
-        const dashMatch = cleaned.match(/^(.+?)\s*[-–—:]\s*(.+)$/);
+        const dashMatch = cleaned.match(/^(.+?)(?:\s+-\s+|\s*[–—:]\s*)(.+)$/);
         if (dashMatch) {
           return {
             namePart: dashMatch[1].replace(/[.,;]+$/, "").trim(),
@@ -1115,6 +1119,12 @@
           if (snap.exists()) staffDoc = snap.data();
         } catch (err) {
           console.warn("Staff lookup error:", err);
+        }
+
+        if (staffDoc && staffDoc.role === "disabled") {
+          $("blocked-msg").textContent = `Access for ${email} has been removed. Contact an admin if this is a mistake.`;
+          showTopScreen("blocked-view");
+          return;
         }
 
         // Block student accounts ending in YY@stcolmcilles.ie unless overridden in staff collection
@@ -1303,6 +1313,7 @@
         const unmatchedNames = [];
         const seenKeys = new Set();
         const altCandidates = [];
+        const unsure = [];
 
         for (const fragment of rawNames) {
           const matches = matchStudents(fragment, 6);
@@ -1312,7 +1323,12 @@
           }
           const top = matches[0].student;
           const k = studentKey(top);
-          if (!seenKeys.has(k)) {
+          // Auto-select only a strong match that is clearly ahead of the next one
+          const sure = matches[0].score >= 0.85 &&
+            (!matches[1] || matches[0].score - matches[1].score >= 0.08);
+          if (!sure) {
+            unsure.push({ fragment, options: matches.slice(0, 4).map((m) => m.student) });
+          } else if (!seenKeys.has(k)) {
             seenKeys.add(k);
             matchedEntries.push({ student: top, matchedFrom: fragment });
           }
@@ -1323,11 +1339,11 @@
           });
         }
 
-        if (!matchedEntries.length) {
+        if (!matchedEntries.length && !unsure.length) {
           showInlineAlert($("input-error"), `Couldn't find a student matching "${namePart}". Try checking the spelling or click "Or pick from a class list".`);
           return;
         }
-        openConfirmCard(matchedEntries, reasonPart, altCandidates, unmatchedNames);
+        openConfirmCard(matchedEntries, reasonPart, altCandidates, unmatchedNames, unsure);
       }
 
       $("btn-parse").addEventListener("click", handleParse);
@@ -1336,14 +1352,18 @@
       });
 
       function renderConfirmStudents() {
-        if (!selectedStudents.length) {
+        if (!selectedStudents.length && !pendingChoices.length) {
           resetTeacherFlow(true);
           return;
         }
         const isMulti = selectedStudents.length > 1;
-        $("single-student-display").classList.toggle("hidden", isMulti);
+        $("single-student-display").classList.toggle("hidden", selectedStudents.length !== 1);
         $("multi-students-wrap").classList.toggle("hidden", !isMulti);
-        $("btn-toggle-alts").classList.toggle("hidden", isMulti);
+        $("btn-toggle-alts").classList.toggle("hidden", selectedStudents.length !== 1);
+        if (!selectedStudents.length) {
+          $("btn-save").textContent = "Confirm & Save";
+          return;
+        }
 
         if (!isMulti) {
           const { student, matchedFrom } = selectedStudents[0];
@@ -1397,7 +1417,8 @@
         }
       }
 
-      function openConfirmCard(matchedEntries, reason, altStudents, unmatchedNames = []) {
+      function openConfirmCard(matchedEntries, reason, altStudents, unmatchedNames = [], unsure = []) {
+        pendingChoices = unsure;
         selectedStudents = matchedEntries.slice();
         lastAltCandidates = altStudents.slice();
         $("confirm-reason").value = reason || "";
@@ -1414,6 +1435,7 @@
         }
 
         renderConfirmStudents();
+        renderChoices();
         renderTagChips();
         $("alts-panel").classList.add("hidden");
         $("alt-search").value = "";
@@ -1424,6 +1446,31 @@
         $("step-confirm").classList.remove("hidden");
 
         if (!reason) $("confirm-reason").focus();
+      }
+
+      function renderChoices() {
+        const box = $("choice-list");
+        const btnClass = "px-3 py-2 rounded-xl bg-white border border-amber-300 text-sm font-semibold min-h-[40px]";
+        box.innerHTML = pendingChoices.map((c, i) => `
+          <div class="mt-4 p-3 rounded-xl bg-amber-50 border border-amber-200">
+            <p class="text-sm font-semibold text-amber-900 mb-2">Who did you mean by "${escapeHtml(c.fragment)}"?</p>
+            <div class="flex flex-wrap gap-2">
+              ${c.options.map((s, j) => `<button type="button" data-i="${i}" data-j="${j}" class="${btnClass}">${escapeHtml(s.name)} · ${escapeHtml(s.studentClass)}</button>`).join("")}
+              <button type="button" data-i="${i}" class="px-3 py-2 text-sm underline">None of these</button>
+            </div>
+          </div>`).join("");
+        box.querySelectorAll("button").forEach((b) => {
+          b.addEventListener("click", () => {
+            const [choice] = pendingChoices.splice(Number(b.dataset.i), 1);
+            const st = choice.options[b.dataset.j];
+            if (st && !selectedStudents.some((e) => studentKey(e.student) === studentKey(st))) {
+              selectedStudents.push({ student: st, matchedFrom: choice.fragment });
+            }
+            hideInlineAlert($("confirm-error"));
+            renderChoices();
+            renderConfirmStudents();
+          });
+        });
       }
 
       function renderTagChips() {
@@ -1521,6 +1568,10 @@
         hideInlineAlert($("confirm-error"));
         const reason = $("confirm-reason").value.trim().slice(0, 500);
         const date = $("confirm-date").value;
+        if (pendingChoices.length) {
+          showInlineAlert($("confirm-error"), "Please choose who you meant, or tap \"None of these\".");
+          return;
+        }
         if (!selectedStudents.length) return;
         if (selectedStudents.length > FIRESTORE_BATCH_SIZE) {
           showInlineAlert($("confirm-error"), `Please save up to ${FIRESTORE_BATCH_SIZE} students at a time.`);
@@ -1584,6 +1635,8 @@
         $("class-picker").classList.add("hidden");
         classPickedStudents = [];
         selectedStudents = [];
+        pendingChoices = [];
+        renderChoices();
         updateClassMultiBar();
         if ($("class-select").value) renderClassStudentList($("class-select").value);
         $("unmatched-warning").classList.add("hidden");
@@ -1685,13 +1738,14 @@
           return [toISO(new Date(y, m - 1, 1)), toISO(new Date(y, m, 0))];
         }
         if (preset === "thisTerm") {
-          if (m >= 8) return [`${y}-09-01`, toISO(now)];
+          const newYear = now >= new Date(y, 7, 20);
+          if (newYear) return [`${y}-08-20`, toISO(now)];
           if (m <= 2) return [`${y}-01-01`, toISO(now)];
           return [`${y}-04-01`, toISO(now)];
         }
         if (preset === "schoolYear") {
-          const startYear = m >= 8 ? y : y - 1;
-          return [`${startYear}-09-01`, toISO(now)];
+          const startYear = now >= new Date(y, 7, 20) ? y : y - 1;
+          return [`${startYear}-08-20`, toISO(now)];
         }
         return [$("yh-start").value, $("yh-end").value];
       }
@@ -2602,10 +2656,11 @@
         }
         tbody.innerHTML = staffCache.map((r) => {
           const badgeStyle =
+            r.role === "disabled" ? "bg-rose-100 text-rose-800" :
             r.role === "admin" ? "bg-indigo-100 text-indigo-800" :
             r.role === "yearHead" ? "bg-amber-100 text-amber-800" :
             "bg-slate-100 text-slate-700";
-          const roleText = r.role === "yearHead" ? "Year Head" : (r.role || "teacher").charAt(0).toUpperCase() + (r.role || "teacher").slice(1);
+          const roleText = r.role === "disabled" ? "No access" : r.role === "yearHead" ? "Year Head" : (r.role || "teacher").charAt(0).toUpperCase() + (r.role || "teacher").slice(1);
           const isSelf = r.email === currentUser.email;
           const confirming = deleteConfirmEmail === r.email;
 
@@ -2663,6 +2718,10 @@
 
         if (!new RegExp(`^[^@]+@${SCHOOL_DOMAIN.replace(/\./g, "\\.")}$`).test(email)) {
           showInlineAlert($("staff-msg"), `Email must be a valid @${SCHOOL_DOMAIN} address.`);
+          return;
+        }
+        if (email === currentUser.email && role !== "admin") {
+          showInlineAlert($("staff-msg"), "You can't remove your own Admin role. Ask another admin.");
           return;
         }
         try {
