@@ -1323,9 +1323,9 @@
           }
           const top = matches[0].student;
           const k = studentKey(top);
-          // Auto-select only a strong match that is clearly ahead of the next one
-          const sure = matches[0].score >= 0.85 &&
-            (!matches[1] || matches[0].score - matches[1].score >= 0.08);
+          // Pick the closest match; ask only if it is weak or tied with another student
+          const sure = matches[0].score >= 0.7 &&
+            (!matches[1] || matches[0].score - matches[1].score > 0.001);
           if (!sure) {
             unsure.push({ fragment, options: matches.slice(0, 4).map((m) => m.student) });
           } else if (!seenKeys.has(k)) {
